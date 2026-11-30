@@ -1,24 +1,20 @@
-<!doctype html><html lang="de" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Website-Patterns</title>
-<link rel="stylesheet" href="tokens.css"><style>
-body{margin:0;font-family:var(--font-sans);background:var(--surface);color:var(--ink);display:grid;grid-template-columns:260px 1fr;height:100vh}
-nav{background:var(--surface-subtle);border-right:1px solid var(--border);overflow:auto;padding:16px 10px}
-nav h1{font-size:18px;margin:0 6px 4px} nav p{font-size:12px;color:var(--ink-muted);margin:0 6px 12px}
-.g{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);margin:14px 6px 4px}
-nav a{display:block;padding:5px 6px;border-radius:4px;color:var(--ink);text-decoration:none;font-size:13px}
-nav a b{font-family:var(--font-mono);font-size:11px;background:var(--accent);color:var(--on-accent);padding:0 4px;border-radius:3px;margin-right:4px}
-nav a.on{background:var(--accent-subtle);color:var(--accent);font-weight:600}
-main{display:flex;flex-direction:column;min-width:0}
-header{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--border)}
-header h2{margin:0;font-size:16px;flex:1} header a{font-size:12px;color:var(--accent)}
-button{font:inherit;font-size:12px;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);border-radius:4px;padding:4px 10px;cursor:pointer}
-iframe{flex:1;border:0;width:100%}
-</style></head><body>
-<nav><h1>Website-Patterns</h1><p>Live-Vorschauen aller Bausteine. Regeln und Codes: Ordner <code>design-system/</code>.</p><div class="g">A · Seitenaufbau</div><a href="#A1_Spalten" data-c="A1_Spalten"><b>A1</b> Spalten</a><a href="#A2_Inhaltsraster" data-c="A2_Inhaltsraster"><b>A2</b> Inhaltsraster</a><a href="#A3_AppGeruest" data-c="A3_AppGeruest"><b>A3</b> App-Gerüst</a><a href="#A4_Header" data-c="A4_Header"><b>A4</b> Header</a><a href="#A5_Hero" data-c="A5_Hero"><b>A5</b> Hero</a><a href="#A6_Footer" data-c="A6_Footer"><b>A6</b> Footer</a><div class="g">B · Navigation</div><a href="#B1_Menues" data-c="B1_Menues"><b>B1</b> Menüs</a><a href="#B2_Seitenleiste" data-c="B2_Seitenleiste"><b>B2</b> Seitenleiste</a><a href="#B3_MobileNavigation" data-c="B3_MobileNavigation"><b>B3</b> Mobile Navigation</a><a href="#B4_Orientierung" data-c="B4_Orientierung"><b>B4</b> Orientierung</a><div class="g">C · Buttons</div><a href="#C1_Buttons" data-c="C1_Buttons"><b>C1</b> Buttons</a><a href="#C2_ButtonStile" data-c="C2_ButtonStile"><b>C2</b> Button-Stile</a><div class="g">D · Formulare</div><a href="#D1_Textfelder" data-c="D1_Textfelder"><b>D1</b> Textfelder</a><a href="#D2_Auswahlfelder" data-c="D2_Auswahlfelder"><b>D2</b> Auswahlfelder</a><a href="#D3_Fehleranzeige" data-c="D3_Fehleranzeige"><b>D3</b> Fehleranzeige</a><div class="g">E · Icons</div><a href="#E1_Icons" data-c="E1_Icons"><b>E1</b> Icons</a><a href="#E2_Iconset" data-c="E2_Iconset"><b>E2</b> Iconset</a><div class="g">F · Toolbars</div><a href="#F1_Toolbar" data-c="F1_Toolbar"><b>F1</b> Toolbar</a><a href="#F2_Filterleiste" data-c="F2_Filterleiste"><b>F2</b> Filterleiste</a><div class="g">G · Einstellungen</div><a href="#G1_Einstellungsseite" data-c="G1_Einstellungsseite"><b>G1</b> Einstellungsseite</a><a href="#G2_Einstellungszeilen" data-c="G2_Einstellungszeilen"><b>G2</b> Einstellungszeilen</a><div class="g">H · Dialoge & Meldungen</div><a href="#H1_Dialoge" data-c="H1_Dialoge"><b>H1</b> Dialoge</a><a href="#H2_Meldungen" data-c="H2_Meldungen"><b>H2</b> Meldungen</a></nav>
-<main><header><h2 id="t"></h2><a id="doc" target="_blank" rel="noopener">Richtlinien (README)</a><button id="th">Dunkel</button></header><iframe id="f" title="Vorschau"></iframe></main>
-<script>
-var cur=null,theme="light";
-function show(c){cur=c;document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.dataset.c===c)});document.getElementById("t").textContent=c.replace("_"," · ");document.getElementById("f").src="components/"+c+"/index.html?theme="+theme;document.getElementById("doc").href="https://github.com/Nechus0/website-patterns/blob/main/design-system/components/"+c+"/README.md";}
-window.addEventListener("hashchange",function(){show(location.hash.slice(1))});
-document.getElementById("th").onclick=function(){theme=theme==="light"?"dark":"light";document.documentElement.dataset.theme=theme;this.textContent=theme==="light"?"Dunkel":"Hell";show(cur)};
-show(location.hash.slice(1)||"A1_Spalten");
-</script></body></html>
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website-Patterns</title>
+<meta name="description" content="Pattern-Bibliothek für Websites und Web-Apps: Bausteine mit festen Variantencodes, Regeln, Entscheidungshilfe und Live-Vorschauen.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1b19" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='12' height='12' rx='2.5' fill='%231c1b19'/%3E%3Crect x='14' width='12' height='5' rx='1.5' fill='%232453b8'/%3E%3Crect x='14' y='7' width='12' height='5' rx='1.5' fill='%23e8eefb' stroke='%232453b8'/%3E%3Crect y='14' width='5' height='12' rx='1.5' fill='%238a857c'/%3E%3Crect x='7' y='14' width='19' height='12' rx='2.5' fill='%23ebe9e5' stroke='%238a857c'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("wp:theme");t=t?JSON.parse(t):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<noscript><p style="padding:24px;font-family:system-ui">Diese Seite braucht JavaScript. Die Richtlinien liegen auch als Markdown im Ordner <code>design-system/</code> des Repositorys.</p></noscript>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

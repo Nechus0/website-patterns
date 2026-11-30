@@ -8,5 +8,6 @@ Dieses Repository ist eine Pattern-Bibliothek („Website-Patterns“). Inhalte 
 - **preview.html** ist ein Fragment: Zeile 1 `<!-- @dsCard group="…" … -->`, dann Markup + optional ein `<script>`. Nur Token-Variablen verwenden (`var(--surface)`, `var(--ink)`, `var(--accent)` …), keine festen Farben.
 - **Tokens** stehen in `design-system/tokens.json` (Listenform `{"tokens":[{"name","value","usage"}]}`); `tokens.css` daraus neu erzeugen, wenn sich Tokens ändern.
 - **Bereichsseiten** `design-system/NN-*.md` fassen Komponenten zusammen (Code-Tabelle, Bild, Regeln). Bilder sind eingebettete JPEGs.
-- **Neue Komponente:** auch in `docs/` eine Seite `docs/components/<Name>/index.html` anlegen (Vorlage: bestehende Seite) und im Menü von `docs/index.html` eintragen.
+- **Neue Komponente:** auch in `docs/` eine Vorschau `docs/components/<Name>/index.html` anlegen (Vorlage: bestehende Seite) und im Kategorien-Abschnitt der Haupt-`README.md` eintragen.
+- **Pages-Seite** (`docs/index.html` + `docs/assets/`): Texte und Codes kommen aus den Markdown-Dateien. Nach jeder Änderung an `design-system/` (READMEs, Entscheidungshilfe, Grundregeln, Quellen, Tokens) `python3 tools/build-site.py` ausführen und `docs/assets/data.js` mit committen. `data.js` nie von Hand bearbeiten. Gestaltung in `docs/assets/site.css` nur mit Token-Variablen.
 - Kontrast: Text mind. 4.5:1 in Hell **und** Dunkel prüfen.
