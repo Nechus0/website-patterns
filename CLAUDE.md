@@ -10,6 +10,8 @@ Dieses Repository ist eine Pattern-Bibliothek („Website-Patterns“). Inhalte 
 - **Bereichsseiten** `design-system/NN-*.md` fassen Komponenten zusammen (Code-Tabelle, Bild, Regeln). Bilder sind eingebettete JPEGs.
 - **Neue Komponente:** auch in `docs/` eine Vorschau `docs/components/<Name>/index.html` anlegen (Vorlage: bestehende Seite) und im Kategorien-Abschnitt der Haupt-`README.md` eintragen.
 - **Pages-Seite** (`docs/index.html` + `docs/assets/`): Texte und Codes kommen aus den Markdown-Dateien. Nach jeder Änderung an `design-system/` (READMEs, Entscheidungshilfe, Grundregeln, Quellen, Tokens) `python3 tools/build-site.py` ausführen und `docs/assets/data.js` mit committen. `data.js` nie von Hand bearbeiten. Gestaltung in `docs/assets/site.css` nur mit Token-Variablen.
+- **Illustrationen** (`docs/assets/art.js`): Jede Variante hat ein kleines SVG-Bild (Funktion je Präfix, z. B. `A.HD`). Neue Variante oder neues Präfix → dort mitzeichnen, nur mit den Klassen aus `site.css` (Token-Farben). Keine Bilddateien für Vorschaubilder.
+- **Entscheidungshilfe** ist ein Assistent: Schritte, Empfehlungen, „Passt gut zusammen“ und „Widerspricht sich“ liest `build-site.py` aus `00-entscheidungshilfe.md` (Tabellen und Liste). Codes dort immer ausschreiben (`HD-3`, Bereiche als `FF-1–FF-6`), dann prüft der Assistent sie automatisch.
 - Kontrast: Text mind. 4.5:1 in Hell **und** Dunkel prüfen.
 - **`stack/README.md`** ist das Nachschlagewerk zum Zusammenspiel von GitHub, Cloudflare, Supabase und Claude Code. Schaubilder stehen dort als ```text-Block direkt nach einer Zeile `<!-- diagram: NAME -->`; die Pages-Seite zeichnet sie als SVG (`DIAGRAMS` in `docs/assets/app.js`). Wird ein Schaubild inhaltlich geändert, Textfassung **und** SVG anpassen.
 

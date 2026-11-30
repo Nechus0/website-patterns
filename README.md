@@ -4,7 +4,7 @@ Ein neutrales Nachschlagewerk für die Gestaltung von Websites und Web-Apps: Bau
 
 ## Ansehen
 
-- **Website:** `docs/` ist eine statische Seite mit Startseite, Entscheidungshilfe, allen Komponenten (Live-Vorschau hell/dunkel, Desktop/Tablet/Mobil), Grundregeln und Tokens, Suche (⌘K / Strg+K) und einer Auswahl, aus der die Code-Zeile entsteht. Lokal ansehen: `python3 -m http.server 8765 -d docs`, dann `http://localhost:8765` öffnen. Veröffentlichen über GitHub Pages (Branch `main`, Ordner `/docs`).
+- **Website:** `docs/` ist eine statische Seite. Die **Entscheidungshilfe** ist ein Assistent, der Schritt für Schritt (Stilrichtung → 12 Bereiche → Ergebnis) zur fertigen Code-Zeile führt und Widersprüche meldet. Die **Bibliothek** zeigt alle Komponenten nach Bereichen, jede mit Reitern für Varianten (mit Bild), Live-Vorschau, Einsatz & Regeln und Referenzen. Dazu Grundlagen, Zusammenspiel und Suche (⌘K / Strg+K). Lokal ansehen: `python3 -m http.server 8765 -d docs`, dann `http://localhost:8765` öffnen. Veröffentlichen über GitHub Pages (Branch `main`, Ordner `/docs`).
 - **Seite aktualisieren:** nach Änderungen in `design-system/` einmal `python3 tools/build-site.py` ausführen – das erzeugt `docs/assets/data.js` neu.
 - **Regeln und Codes:** `design-system/README.md` ist die Übersicht; jeder Bereich hat eine eigene Seite (`design-system/00-…` bis `13-…`).
 - **Technik-Zusammenspiel:** [`stack/README.md`](stack/README.md) erklärt GitHub, Cloudflare, Supabase und Claude Code im Zusammenspiel – mit Schaubildern (als Text), Schlüssel-Regeln, Repository-Vorlage, Checkliste und **verbindlichen Regeln für Claude Code** in anderen Projekten.
@@ -28,7 +28,7 @@ design-system/
     E2_Iconset/icons-*.js   Icon-Daten (8 Stile) + LICENSES.txt
 docs/                       statische Website (für GitHub Pages)
   index.html                Einstieg; Inhalte werden aus assets/data.js gerendert
-  assets/                   app.js, site.css, data.js (erzeugt), stilrichtungen.jpg
+  assets/                   app.js, art.js (Illustrationen), site.css, data.js (erzeugt)
   components/<Name>/        Live-Vorschau je Komponente
 stack/
   README.md                 Zusammenspiel GitHub · Cloudflare · Supabase · Claude Code

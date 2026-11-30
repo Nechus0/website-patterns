@@ -256,7 +256,73 @@ def read_decision(md_path: Path) -> dict:
             if len(cells) >= 4:
                 rows.append({"area": re.sub(r"\*", "", cells[0]),
                              "S1": cells[1], "S2": cells[2], "S3": cells[3]})
-    return {"styles": styles, "rows": rows}
+    good = []
+    gm = re.search(r"## Passt gut zusammen[^\n]*\n\s*((?:- .*\n)+)", md)
+    if gm:
+        for line in gm.group(1).splitlines():
+            cs = codes_in(line)
+            if len(cs) >= 2:
+                text = line.split("–", 1)[1].strip() if "–" in line else ""
+                good.append({"codes": cs, "text": text.rstrip(".")})
+    conflicts = []
+    cm = re.search(r"## Widerspricht sich[^\n]*\n\s*((?:\|.*\n)+)", md)
+    if cm:
+        for line in cm.group(1).splitlines()[2:]:
+            cells = split_row(line)
+            if len(cells) < 3 or " + " not in cells[0]:
+                continue
+            left, right = cells[0].split(" + ", 1)
+            a, b = codes_in(left, prefixes=True), codes_in(right, prefixes=True)
+            if a and b and set(a) != set(b):
+                conflicts.append({"a": a, "b": b, "label": cells[0], "why": cells[1], "instead": cells[2]})
+    return {"styles": styles, "rows": rows, "good": good, "conflicts": conflicts}
+
+
+PREFIXES: set[str] = set()
+
+
+def codes_in(text: str, prefixes: bool = False) -> list[str]:
+    """Codes aus einem Text lesen; Bereiche wie FF-1–FF-6 werden ausgeschrieben."""
+    out: list[str] = []
+    for m in re.finditer(r"\b([A-Z]{2})-(\d+)(?:\s*–\s*(?:\1-)?(\d+))?", text):
+        start, end = int(m.group(2)), int(m.group(3) or m.group(2))
+        for n in range(start, end + 1):
+            c = f"{m.group(1)}-{n}"
+            if c not in out:
+                out.append(c)
+    if prefixes:
+        for m in re.finditer(r"\b([A-Z]{2})\b(?!-)", text):
+            if m.group(1) in PREFIXES and m.group(1) not in out:
+                out.append(m.group(1))
+    return out
+
+
+def read_icons() -> dict:
+    """Kleine Icon-Auswahl je Stil für die Vorschaubilder der Seite."""
+    d = DS / "components" / "E2_Iconset"
+
+    def load(name: str) -> dict:
+        s = (d / f"icons-{name}.js").read_text(encoding="utf-8")
+        return json.loads(s[s.index("=", s.index("]") if name != "meta" else 0) + 1:].strip().rstrip(";"))
+
+    meta = load("meta")
+    pick = ["list", "gear", "bell", "heart", "trash", "user"]
+    sets = []
+    for st in meta["sets"]:
+        data = load(st["key"])["svg"]
+        icons = []
+        for n in pick:
+            p = data.get(n)
+            if isinstance(p, dict):
+                p = p.get("regular")
+            icons.append(p or "")
+        sets.append({"code": st["code"], "name": st["name"], "attrs": st["attrs"], "icons": icons})
+    ph = load("phosphor")["svg"]
+    alts = [{"code": a[0], "label": a[1], "icons": [(ph.get(n) or {}).get("regular", "") for n in a[2][:3]]}
+            for a in meta["alts"]]
+    nav = ["house", "magnifying-glass", "bell", "user", "pencil-simple", "share-network", "trash", "gear"]
+    phosphor = {n: {w: (ph.get(n) or {}).get(w, "") for w in ("regular", "fill")} for n in nav}
+    return {"sets": sets, "alts": alts, "ph": phosphor}
 
 
 # ------------------------------------------------------------- Main ---------
@@ -278,9 +344,13 @@ def main() -> int:
             c["sections"].append({"title": s["title"], "kind": kind, "id": slug(s["title"]),
                                   "html": link_codes(md_to_html(s["md"]), known)})
 
+    for c in comps.values():
+        PREFIXES.update(c["prefixes"])
     decision = read_decision(DS / "00-entscheidungshilfe.md")
     for r in decision["rows"]:
+        r["codes"] = {}
         for k in ("S1", "S2", "S3"):
+            r["codes"][k] = [c for c in codes_in(r[k]) if c in codes]
             r[k] = link_codes(inline(r[k]), known)
 
     tokens = json.loads((DS / "tokens.json").read_text(encoding="utf-8"))
@@ -303,6 +373,7 @@ def main() -> int:
             "zusammenspiel": read_page(ROOT / "stack" / "README.md", known),
         },
         "tokens": tokens,
+        "icons": read_icons(),
         "image": "assets/stilrichtungen.jpg" if has_img else None,
         "stats": {
             "components": len(comps),

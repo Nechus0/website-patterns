@@ -53,7 +53,7 @@
     var b = $("#themeBtn"); if (b) { b.innerHTML = ic(t === "dark" ? "sun" : "moon"); b.setAttribute("aria-label", t === "dark" ? "Helles Design" : "Dunkles Design"); }
     $$("iframe[data-preview]").forEach(function (f) { f.dataset.theme = t; });
     $$("[data-t]").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.t === t); });
-    $$("iframe[data-preview], iframe[data-thumb]").forEach(syncFrameTheme);
+    $$("iframe[data-preview]").forEach(syncFrameTheme);
   }
   function syncFrameTheme(f) {
     var t = f.dataset.theme || theme;
@@ -77,8 +77,11 @@
       picked.push(code);
     }
     picked.sort(codeSort); store.set("picked", picked); renderTray();
-    $$('[data-pick="' + code + '"]').forEach(function (b) { b.setAttribute("aria-pressed", picked.indexOf(code) >= 0); });
-    $$("[data-style-pick]").forEach(function (b) { b.setAttribute("aria-pressed", picked.indexOf(b.dataset.stylePick) >= 0); });
+    syncPicks();
+  }
+  function syncPicks() {
+    $$("[data-pick]").forEach(function (b) { b.setAttribute("aria-pressed", picked.indexOf(b.dataset.pick) >= 0); });
+    if (typeof wizRefresh === "function") wizRefresh();
   }
   function renderTray() {
     var t = $("#tray");
@@ -104,7 +107,7 @@
   var NAV = [
     { id: "start", href: "#/", label: "Start" },
     { id: "entscheidungshilfe", href: "#/entscheidungshilfe", label: "Entscheidungshilfe" },
-    { id: "komponenten", href: "#/komponenten", label: "Komponenten" },
+    { id: "komponenten", href: "#/komponenten", label: "Bibliothek" },
     { id: "grundlagen", href: "#/grundlagen", label: "Grundlagen" },
     { id: "zusammenspiel", href: "#/zusammenspiel", label: "Zusammenspiel" },
     { id: "quellen", href: "#/quellen", label: "Quellen" }
@@ -132,7 +135,7 @@
       '<main id="main" tabindex="-1"></main>' +
       '<footer class="footer"><div class="wrap"><div class="cols">' +
         '<div><a class="brand" href="#/">' + LOGO + '<span>Website-Patterns</span></a><p>Neutrales Nachschlagewerk für Websites und Web-Apps: Bausteine mit festen Codes, Regeln und Live-Vorschauen.</p></div>' +
-        '<div><h5>Einstieg</h5><a href="#/entscheidungshilfe">Entscheidungshilfe</a><a href="#/komponenten">Alle Komponenten</a><a href="#/grundlagen">Grundregeln &amp; Tokens</a></div>' +
+        '<div><h5>Einstieg</h5><a href="#/entscheidungshilfe">Entscheidungshilfe</a><a href="#/komponenten">Bibliothek</a><a href="#/grundlagen">Grundregeln &amp; Tokens</a></div>' +
         '<div><h5>Bereiche</h5>' + WP.categories.slice(0, 4).map(function (c) { return '<a href="#/komponenten/' + c.letter + '">' + c.letter + " · " + esc(c.name) + "</a>"; }).join("") + "</div>" +
         '<div><h5>&nbsp;</h5>' + WP.categories.slice(4).map(function (c) { return '<a href="#/komponenten/' + c.letter + '">' + c.letter + " · " + esc(c.name) + "</a>"; }).join("") + "</div>" +
       '</div><div class="bottom"><span>Icons: Phosphor, Tabler, Heroicons, Iconoir, Bootstrap (MIT) · Lucide (ISC) · Material Symbols (Apache 2.0)</span><a href="#/quellen" style="display:inline;padding:0">Quellen &amp; Lizenzen</a></div></div></footer>' +
@@ -158,6 +161,20 @@
       r("gray", 0, 332, 320, 54, 480, "FT-2", "t-mut") + "</svg></div>";
   }
 
+  var art = function (code) { return window.WPArt ? WPArt.variant(code) : ""; };
+  var firstCode = function (id) { var v = comp(id).variants[0]; return v ? v.code : ""; };
+  var compArt = function (id) { return window.WPArt ? WPArt.component(id, firstCode(id)) : ""; };
+  var styleArt = function (s) { return window.WPArt ? WPArt.style(s) : ""; };
+  var tabsHtml = function (items, cur) {
+    return '<nav class="tabs" aria-label="Unterbereiche">' + items.map(function (t) {
+      return '<a href="' + t[0] + '"' + (t[2] === cur ? ' aria-current="page"' : "") + ">" + esc(t[1]) + (t[3] != null ? '<span class="n">' + t[3] + "</span>" : "") + "</a>";
+    }).join("") + "</nav>";
+  };
+  var subpager = function (prev, next) {
+    return '<nav class="subpager" aria-label="Blättern">' + (prev ? '<a href="' + prev[0] + '"><span>← Zurück</span><b>' + esc(prev[1]) + "</b></a>" : "") +
+      (next ? '<a class="next" href="' + next[0] + '"><span>Weiter →</span><b>' + esc(next[1]) + "</b></a>" : "") + "</nav>";
+  };
+
   function viewHome() {
     var s = WP.stats;
     var line = ["S1", "LY-2", "HD-3", "MN-2", "FT-2", "BS-1", "IS-1"];
@@ -165,8 +182,8 @@
       '<section class="hero"><div class="wrap"><div>' +
         '<p class="eyebrow">Pattern-Bibliothek für Websites &amp; Web-Apps</p>' +
         "<h1>Bausteine mit Codes.<br><em>Entscheidungen</em> mit Begründung.</h1>" +
-        '<p class="lead">Ein neutrales Nachschlagewerk: ' + s.components + " Komponenten mit " + s.variants + " Varianten, jede mit festem Code, klaren Regeln und Live-Vorschau – plus eine Entscheidungshilfe, was zusammenpasst und was nicht.</p>" +
-        '<div class="ctas"><a class="btn primary" href="#/entscheidungshilfe">Stilrichtung wählen ' + ic("arrow") + '</a><a class="btn tertiary" href="#/komponenten">Komponenten ansehen</a></div>' +
+        '<p class="lead">Ein neutrales Nachschlagewerk: ' + s.components + " Komponenten mit " + s.variants + " Varianten, jede mit festem Code, klaren Regeln und Live-Vorschau – plus ein Assistent, der dich Schritt für Schritt zur passenden Auswahl führt.</p>" +
+        '<div class="ctas"><a class="btn primary" href="#/entscheidungshilfe">Assistent starten ' + ic("arrow") + '</a><a class="btn tertiary" href="#/komponenten">Bibliothek ansehen</a></div>' +
         '<div class="codeline"><span class="lbl">Eine Seite als Code-Zeile:</span>' + line.map(function (c, i) { return '<a class="chip" style="animation-delay:' + (500 + i * 70) + 'ms" href="#/code/' + c + '">' + c + "</a>"; }).join("") + "</div>" +
       "</div>" + heroArt() + "</div>" +
       '<div class="wrap"><div class="stats">' +
@@ -176,32 +193,29 @@
         '<div class="stat"><b>' + s.styles + "</b><span>Stilrichtungen S1–S3</span></div>" +
       "</div></div></section>" +
 
-      '<section class="section"><div class="wrap"><div class="section-head"><div><p class="eyebrow">So gehst du vor</p><h2>In drei Schritten zur fertigen Code-Zeile</h2></div></div>' +
-        '<div class="steps">' +
-          '<div class="step"><h3>Stilrichtung wählen</h3><p>Informationsseite, Kampagne oder Werkzeug? Die Entscheidungshilfe ordnet dein Projekt S1, S2 oder S3 zu.</p></div>' +
-          '<div class="step"><h3>Varianten auswählen</h3><p>Pro Bereich die empfohlenen Codes ansehen, live vergleichen und mit <b>+</b> in die Auswahl übernehmen.</p></div>' +
-          '<div class="step"><h3>Code-Zeile festhalten</h3><p>Die Auswahl als Zeile kopieren – z. B. <code>S1 · LY-2 · HD-3</code>. Damit lässt sich die Seite später genau so bauen.</p></div>' +
-        "</div></div></section>" +
-
-      '<section class="section"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Entscheidungshilfe</p><h2>Drei Stilrichtungen</h2><p>Nicht jede Variante passt zu jeder anderen. Jede Stilrichtung bündelt Bausteine, die zusammengehören.</p></div><a class="btn ghost" href="#/entscheidungshilfe">Alle Empfehlungen ' + ic("arrow") + "</a></div>" +
+      '<section class="section"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Entscheidungshilfe</p><h2>Womit fängst du an?</h2><p>Wähle die Stilrichtung, die zu deinem Projekt passt. Der Assistent führt dich danach Bereich für Bereich zur fertigen Code-Zeile.</p></div></div>' +
         '<div class="styles">' + WP.decision.styles.map(function (st) {
-          return '<a class="style-card" href="#/entscheidungshilfe/' + st.id + '"><span class="chip solid">' + st.id + "</span><h3>" + esc(st.name) + "</h3><p>" + esc(st.question) + '</p><span class="more">Empfehlungen ansehen ' + ic("arrow") + "</span></a>";
-        }).join("") + "</div>" +
-        (WP.image ? '<figure class="figure"><img src="' + WP.image + '" alt="Drei Stilrichtungen im Vergleich: S1 Klassisch-ruhig, S2 Modern-markant, S3 App-kompakt" loading="lazy" width="760" height="350"></figure>' : "") +
-      "</div></section>" +
+          return '<a class="style-card" href="#/entscheidungshilfe/stil/' + st.id + '">' + styleArt(st.id) + '<span class="chip solid">' + st.id + "</span><h3>" + esc(st.name) + "</h3><p>" + esc(st.question) + '</p><span class="more">Damit starten ' + ic("arrow") + "</span></a>";
+        }).join("") + "</div></div></section>" +
+
+      '<section class="section"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Bibliothek</p><h2>Acht Bereiche, ' + s.components + ' Bausteine</h2><p>Jede Komponente mit Varianten, Live-Vorschau, Einsatzregeln und Quellen.</p></div><a class="btn ghost" href="#/komponenten">Alle ansehen ' + ic("arrow") + "</a></div>" +
+        catTiles() + "</div></section>" +
 
       '<section class="section"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Zusammenspiel</p><h2>Von der Idee bis live</h2><p>Wie GitHub, Cloudflare, Supabase und Claude Code zusammenarbeiten – mit Schaubildern, Regeln und einer Vorlage für neue Projekte.</p></div><a class="btn ghost" href="#/zusammenspiel">Ganz ansehen ' + ic("arrow") + "</a></div>" +
-        '<figure class="diagram home-dg" data-diagram="overview"></figure></div></section>' +
+        '<figure class="diagram home-dg" data-diagram="overview"></figure></div></section></div>';
+  }
 
-      '<section class="section"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Komponenten</p><h2>Alle Bausteine auf einen Blick</h2><p>Jede Komponente mit Live-Vorschau in Hell und Dunkel, Varianten, Einsatzregeln und Quellen.</p></div><a class="btn ghost" href="#/komponenten">Filtern &amp; suchen ' + ic("arrow") + "</a></div>" +
-        WP.categories.map(catBlock).join("") +
-      "</div></section></div>";
+  function catTiles() {
+    return '<div class="tiles">' + WP.categories.map(function (c) {
+      return '<a class="tile" href="#/komponenten/' + c.letter + '">' + compArt(c.items[0]) + '<div class="tb"><span class="letter">' + c.letter + "</span><div><h4>" + esc(c.name) + "</h4><small>" +
+        c.items.map(function (id) { return esc(comp(id).name); }).join(" · ") + "</small></div></div></a>";
+    }).join("") + "</div>";
   }
 
   function card(id) {
     var c = comp(id);
     var vs = c.variants.filter(function (v) { return v.kind !== "iv"; });
-    return '<a class="card" href="#/k/' + id + '"><div class="thumb"><iframe data-thumb src="components/' + id + "/index.html?theme=" + theme + '" loading="lazy" tabindex="-1" aria-hidden="true" title="" data-theme-sync></iframe></div>' +
+    return '<a class="card" href="#/k/' + id + '"><div class="thumb">' + compArt(id) + "</div>" +
       '<div class="card-body"><div class="top"><span class="key">' + c.key + "</span>" + c.prefixes.map(function (p) { return '<span class="chip">' + p + "</span>"; }).join("") + "</div>" +
       "<h4>" + esc(c.name) + "</h4><p>" + stripTags(c.summary) + '</p><div class="meta">' + vs.length + " Varianten</div></div></a>";
   }
@@ -212,17 +226,20 @@
   function stripTags(h) { var d = document.createElement("div"); d.innerHTML = h; return esc(d.textContent); }
 
   function viewComponents(letter) {
+    var cat = letter && catOf(letter);
     return '<div class="view"><div class="wrap"><div class="content">' +
-      '<div class="page-head"><p class="eyebrow">Komponenten</p><h1>Alle Bausteine</h1><p class="lead">' + WP.stats.components + " Komponenten in acht Bereichen. Nach Bereich filtern oder nach Name, Code und Beschreibung suchen.</p></div>" +
-      '<div class="filterbar" style="margin-top:32px"><label class="field">' + ic("search") + '<span class="sr-only">Filtern</span><input id="cf" type="search" placeholder="Filtern, z. B. „Dialog“ oder „BS“"></label>' +
-        '<div class="seg" role="group" aria-label="Bereich"><button type="button" data-cat="" aria-pressed="' + !letter + '">Alle</button>' +
+      '<div class="page-head"><p class="eyebrow">Bibliothek</p><h1>' + (cat ? cat.letter + " · " + esc(cat.name) : "Alle Bereiche") + '</h1><p class="lead">' +
+        (cat ? cat.items.length + " Komponenten. Karte öffnen für Varianten, Vorschau und Regeln." : WP.stats.components + " Komponenten in acht Bereichen. Bereich wählen oder nach Name, Code und Beschreibung suchen.") + "</p></div>" +
+      '<div class="filterbar" style="margin-top:32px"><label class="field">' + ic("search") + '<span class="sr-only">Suchen</span><input id="cf" type="search" placeholder="Suchen, z. B. „Dialog“ oder „BS-3“"></label>' +
+        '<div class="seg" role="group" aria-label="Bereich"><button type="button" data-cat="" aria-pressed="' + !letter + '">Übersicht</button>' +
         WP.categories.map(function (c) { return '<button type="button" data-cat="' + c.letter + '" aria-pressed="' + (letter === c.letter) + '">' + c.letter + " · " + esc(c.name) + "</button>"; }).join("") + "</div></div>" +
       '<div id="clist"></div></div></div></div>';
   }
   function filterComponents() {
     var q = ($("#cf").value || "").trim().toLowerCase();
-    var letter = ($('.seg [aria-pressed="true"]') || {}).dataset ? $('.seg [aria-pressed="true"]').dataset.cat : "";
-    var cats = WP.categories.filter(function (c) { return !letter || c.letter === letter; }).map(function (c) {
+    var on = $('.seg [aria-pressed="true"]'), letter = on ? on.dataset.cat : "";
+    if (!q && !letter) { $("#clist").innerHTML = catTiles(); return; }
+    var cats = WP.categories.filter(function (c) { return q || c.letter === letter; }).map(function (c) {
       return { letter: c.letter, name: c.name, items: c.items.filter(function (id) {
         if (!q) return true; var k = comp(id);
         var hay = [k.key, k.name, k.category, stripTags(k.summary), k.prefixes.join(" "), k.variants.map(function (v) { return v.code + " " + v.title; }).join(" ")].join(" ").toLowerCase();
@@ -245,113 +262,213 @@
       }).join("") + "</aside>";
   }
 
-  function viewComponent(id, focusCode) {
+  function vcard(v) {
+    var on = picked.indexOf(v.code) >= 0;
+    return '<div class="variant has-art" id="v-' + v.code + '"><div class="vart">' + art(v.code) + '</div><div class="vbody"><div class="vtop"><a class="chip" href="#/code/' + v.code + '">' + v.code + "</a><h4>" + esc(v.title) + "</h4>" +
+      '<button class="pick" type="button" data-pick="' + v.code + '" aria-pressed="' + on + '" title="' + v.code + ' zur Auswahl hinzufügen" aria-label="' + v.code + ' zur Auswahl">' + ic("plus") + "</button></div>" +
+      (v.desc ? "<p>" + esc(v.desc) + "</p>" : "") + "</div></div>";
+  }
+
+  function viewComponent(id, tab) {
     var c = comp(id); if (!c) return viewNotFound();
     var i = ORDER.indexOf(id), prev = ORDER[i - 1], next = ORDER[i + 1];
-    var vs = c.variants;
     var secs = c.sections;
     var by = function (k) { return secs.filter(function (s) { return s.kind === k; })[0]; };
     var doS = by("do"), dontS = by("dont"), whenS = by("when"), refS = by("refs");
     var others = secs.filter(function (s) { return s.kind === "other"; });
-    var toc = [["vorschau", "Live-Vorschau"], ["varianten", "Varianten"]];
-    if (whenS) toc.push(["wann", "Wann einsetzen"]);
-    if (doS || dontS) toc.push(["regeln", "Do & Don't"]);
-    others.forEach(function (s) { toc.push([s.id, s.title]); });
-    if (refS) toc.push(["referenzen", "Referenzen"]);
-    var std = vs.filter(function (v) { return v.kind !== "iv"; }), iv = vs.filter(function (v) { return v.kind === "iv"; });
-
-    var vcard = function (v) {
-      var on = picked.indexOf(v.code) >= 0;
-      return '<div class="variant" id="v-' + v.code + '"><div class="vtop"><a class="chip" href="#/code/' + v.code + '">' + v.code + "</a><h4>" + esc(v.title) + "</h4>" +
-        '<button class="pick" type="button" data-pick="' + v.code + '" aria-pressed="' + on + '" title="' + v.code + ' zur Auswahl hinzufügen" aria-label="' + v.code + ' zur Auswahl">' + ic("plus") + "</button></div>" +
-        (v.desc ? "<p>" + esc(v.desc) + "</p>" : "") + "</div>";
-    };
-
-    return '<div class="view"><div class="doc with-toc">' + sidenav(id) +
-      '<article class="content">' +
-        '<nav class="crumbs" aria-label="Brotkrumen"><a href="#/komponenten">Komponenten</a><span>/</span><a href="#/komponenten/' + c.letter + '">' + c.letter + " · " + esc(c.category) + "</a><span>/</span><span>" + esc(c.name) + "</span></nav>" +
-        '<header class="page-head"><h1>' + esc(c.name) + '</h1><p class="lead">' + c.summary + "</p>" +
-          '<div class="meta"><span class="chip neutral">' + c.key + "</span>" + c.prefixes.map(function (p) { return '<span class="chip">' + p + "</span>"; }).join("") + "<span>" + std.length + " Varianten" + (iv.length ? " · " + iv.length + " Formvarianten" : "") + "</span></div>" +
-          '<div class="actions"><a class="btn sm tertiary" href="' + ghUrl("design-system/components/" + id + "/README.md") + '" target="_blank" rel="noopener">' + ic("doc") + "Richtlinie auf GitHub</a>" +
-          '<a class="btn sm ghost" href="components/' + id + '/index.html" target="_blank" rel="noopener">' + ic("ext") + "Vorschau einzeln öffnen</a></div></header>" +
-
-        '<section class="preview" id="vorschau" aria-label="Live-Vorschau"><div class="preview-bar"><span class="title"><span class="dot"></span>Live-Vorschau</span><span class="sp"></span>' +
+    var std = c.variants.filter(function (v) { return v.kind !== "iv"; }), iv = c.variants.filter(function (v) { return v.kind === "iv"; });
+    var base = "#/k/" + id;
+    var tabs = [[base, "Varianten", "varianten", std.length], [base + "/vorschau", "Live-Vorschau", "vorschau"]];
+    if (whenS || doS || dontS || others.length) tabs.push([base + "/einsatz", "Einsatz & Regeln", "einsatz"]);
+    if (refS) tabs.push([base + "/quellen", "Referenzen", "quellen"]);
+    var body = "";
+    if (tab === "vorschau") {
+      body = '<section class="preview" style="margin-top:0" aria-label="Live-Vorschau"><div class="preview-bar"><span class="title"><span class="dot"></span>Live-Vorschau</span><span class="sp"></span>' +
           '<div class="segbox w" role="group" aria-label="Breite"><button type="button" data-w="100%" aria-pressed="true">' + ic("desktop") + 'Desktop</button><button type="button" data-w="768px" aria-pressed="false">' + ic("tablet") + 'Tablet</button><button type="button" data-w="390px" aria-pressed="false">' + ic("phone") + "Mobil</button></div>" +
           '<div class="segbox" role="group" aria-label="Darstellung"><button type="button" data-t="light" aria-pressed="' + (theme === "light") + '">' + ic("sun") + 'Hell</button><button type="button" data-t="dark" aria-pressed="' + (theme === "dark") + '">' + ic("moon") + "Dunkel</button></div>" +
-        '</div><div class="stage"><div class="frame"><iframe data-preview src="components/' + id + "/index.html?theme=" + theme + '" title="Live-Vorschau ' + esc(c.name) + '"></iframe></div></div></section>' +
-
-        '<h2 class="sec-title" id="varianten">Varianten <span class="count">' + std.length + "</span></h2>" +
-        '<p style="margin:0;color:var(--ink-muted);font-size:14px">Mit <b>+</b> übernimmst du eine Variante in deine Auswahl; unten erscheint die fertige Code-Zeile.</p>' +
-        '<div class="variants">' + std.map(vcard).join("") + "</div>" +
-        (iv.length ? '<h3 style="font-size:17px;margin:32px 0 0">Formvarianten (IV)</h3><div class="variants">' + iv.map(vcard).join("") + "</div>" : "") +
-
-        (whenS ? '<h2 class="sec-title" id="wann">Wann einsetzen</h2><div class="prose">' + whenS.html + "</div>" : "") +
-        (doS || dontS ? '<h2 class="sec-title" id="regeln">Do &amp; Don\'t</h2><div class="dodont">' +
+          '<a class="btn sm ghost" href="components/' + id + '/index.html" target="_blank" rel="noopener" title="In neuem Fenster öffnen">' + ic("ext") + "</a>" +
+        '</div><div class="stage capped"><div class="frame"><iframe data-preview src="components/' + id + "/index.html?theme=" + theme + '" title="Live-Vorschau ' + esc(c.name) + '"></iframe></div></div></section>';
+    } else if (tab === "einsatz") {
+      body = (whenS ? '<h2 class="sec-title" style="margin-top:0">Wann einsetzen</h2><div class="prose">' + whenS.html + "</div>" : "") +
+        (doS || dontS ? '<h2 class="sec-title">Do &amp; Don\'t</h2><div class="dodont">' +
           (doS ? '<div class="dd do"><h3>' + ic("check") + "Do</h3>" + doS.html + "</div>" : "") +
           (dontS ? '<div class="dd dont"><h3>' + ic("x") + "Don't</h3>" + dontS.html + "</div>" : "") + "</div>" : "") +
-        others.map(function (s) { return '<h2 class="sec-title" id="' + s.id + '">' + esc(s.title) + '</h2><div class="prose">' + s.html + "</div>"; }).join("") +
-        (refS ? '<h2 class="sec-title" id="referenzen">Referenzen</h2><div class="prose refs">' + refS.html + "</div>" : "") +
-
+        others.map(function (s) { return '<h2 class="sec-title">' + esc(s.title) + '</h2><div class="prose">' + s.html + "</div>"; }).join("");
+    } else if (tab === "quellen") {
+      body = '<div class="prose refs">' + refS.html + "</div>";
+    } else {
+      body = '<p style="margin:0;color:var(--ink-muted);font-size:14px">Mit <b>+</b> übernimmst du eine Variante in deine Auswahl; unten erscheint die fertige Code-Zeile. Im Reiter <a href="' + base + '/vorschau">Live-Vorschau</a> siehst du alle Varianten echt gerendert.</p>' +
+        '<div class="variants big">' + std.map(vcard).join("") + "</div>" +
+        (iv.length ? '<h3 style="font-size:17px;margin:32px 0 0">Formvarianten (IV)</h3><p style="margin:4px 0 0;color:var(--ink-muted);font-size:14px">Für dieselbe Bedeutung gibt es mehrere Formen – pro Projekt eine festlegen (a, b, c …).</p><div class="variants big">' + iv.map(vcard).join("") + "</div>" : "");
+    }
+    return '<div class="view"><div class="doc">' + sidenav(id) +
+      '<article class="content">' +
+        '<nav class="crumbs" aria-label="Brotkrumen"><a href="#/komponenten">Bibliothek</a><span>/</span><a href="#/komponenten/' + c.letter + '">' + c.letter + " · " + esc(c.category) + "</a><span>/</span><span>" + esc(c.name) + "</span></nav>" +
+        '<header class="page-head"><h1>' + esc(c.name) + '</h1><p class="lead">' + c.summary + "</p>" +
+          '<div class="meta"><span class="chip neutral">' + c.key + "</span>" + c.prefixes.map(function (p) { return '<span class="chip">' + p + "</span>"; }).join("") +
+          '<a class="btn sm ghost" href="' + ghUrl("design-system/components/" + id + "/README.md") + '" target="_blank" rel="noopener">' + ic("doc") + "Richtlinie auf GitHub</a></div></header>" +
+        tabsHtml(tabs, tab || "varianten") + body +
         '<nav class="pager" aria-label="Blättern">' +
           (prev ? '<a href="#/k/' + prev + '"><span>← Zurück</span><b>' + comp(prev).key + " " + esc(comp(prev).name) + "</b></a>" : "") +
           (next ? '<a class="next" href="#/k/' + next + '"><span>Weiter →</span><b>' + comp(next).key + " " + esc(comp(next).name) + "</b></a>" : "") +
-        "</nav></article>" + tocHtml(toc) + "</div></div>";
-  }
-  function tocHtml(items) {
-    return '<nav class="toc" aria-label="Auf dieser Seite"><p>Auf dieser Seite</p>' + items.map(function (t) { return '<a href="#' + t[0] + '" data-toc="' + t[0] + '">' + esc(t[1]) + "</a>"; }).join("") + "</nav>";
+        "</nav></article></div></div>";
   }
 
-  function viewDecision(style) {
-    var pg = WP.pages.entscheidungshilfe, d = WP.decision;
-    var rest = pg.sections.filter(function (s) { return !/^Schritt [12]/.test(s.title); });
-    var col = function (k) { return style === k ? ' class="on"' : ""; };
-    var toc = [["stil", "Stilrichtung wählen"], ["codes", "Codes übernehmen"]].concat(rest.map(function (s) { return [s.id, s.title]; }));
-    return '<div class="view"><div class="doc with-toc">' + sidenav("entscheidungshilfe") + '<article class="content">' +
-      '<header class="page-head"><p class="eyebrow">Einstieg</p><h1>' + esc(pg.title) + '</h1><div class="lead">' + pg.intro.replace(/<\/?p>/g, "") + "</div></header>" +
-      '<h2 class="sec-title" id="stil">Schritt 1 · Stilrichtung wählen</h2><p style="margin:0 0 16px;color:var(--ink-muted)">Wähle die Frage, die am besten zu deinem Projekt passt. Die Empfehlungen unten werden hervorgehoben und die Stilrichtung landet in deiner Auswahl.</p>' +
-      '<div class="styles">' + d.styles.map(function (st) {
-        return '<button class="style-card" type="button" data-style-pick="' + st.id + '" aria-pressed="' + (picked.indexOf(st.id) >= 0 || style === st.id) + '"><span class="chip solid">' + st.id + "</span><h3>" + esc(st.name) + "</h3><p>" + esc(st.question) + "</p></button>";
-      }).join("") + "</div>" +
-      (WP.image ? '<figure class="figure"><img src="' + WP.image + '" alt="Drei Stilrichtungen im Vergleich" loading="lazy" width="760" height="350"></figure>' : "") +
-      '<h2 class="sec-title" id="codes">Schritt 2 · Codes übernehmen</h2>' +
-      '<div class="callout">' + ic("info") + "<span>Klick auf einen Code öffnet die Variante in ihrer Komponente – dort kannst du sie live ansehen und mit <b>+</b> übernehmen.</span></div>" +
-      '<div class="table-wrap decision-table"><table><thead><tr><th>Bereich</th><th' + col("S1") + ">S1 Klassisch-ruhig</th><th" + col("S2") + ">S2 Modern-markant</th><th" + col("S3") + ">S3 App-kompakt</th></tr></thead><tbody>" +
-        d.rows.map(function (r) { return "<tr><td>" + esc(r.area) + "</td><td" + col("S1") + ">" + r.S1 + "</td><td" + col("S2") + ">" + r.S2 + "</td><td" + col("S3") + ">" + r.S3 + "</td></tr>"; }).join("") +
-      "</tbody></table></div>" +
-      '<div class="prose wide">' + rest.map(function (s) { return '<h2 id="' + s.id + '">' + esc(s.title) + "</h2>" + s.html; }).join("") + "</div>" +
-      "</article>" + tocHtml(toc) + "</div></div>";
+  /* ------------------------------------------------------- Assistent --- */
+  var D = WP.decision;
+  var ROUND = D.rows.filter(function (r) { return /^Rundung/.test(r.area); })[0];
+  var STEPS = [{ id: "stil", title: "Stilrichtung", short: "Stilrichtung" }].concat(D.rows.filter(function (r) {
+    return r.codes && (r.codes.S1.length + r.codes.S2.length + r.codes.S3.length);
+  }).map(function (r) {
+    var t = r.area.replace(/^[A-H]\s*·\s*/, "");
+    return { id: slugify(t), title: t, area: r.area, row: r };
+  })).concat([{ id: "ergebnis", title: "Ergebnis", short: "Ergebnis" }]);
+  function slugify(s) { return s.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+  var seen = store.get("seen", []);
+  function curStyle() { return picked.filter(function (c) { return /^S[1-3]$/.test(c); })[0] || null; }
+  function stepCandidates(st) {
+    var r = st.row, all = [];
+    ["S1", "S2", "S3"].forEach(function (k) { r.codes[k].forEach(function (c) { if (all.indexOf(c) < 0) all.push(c); }); });
+    return all;
+  }
+  function stepMore(st) {
+    var cand = stepCandidates(st), pre = [];
+    cand.forEach(function (c) { var p = c.slice(0, 2); if (pre.indexOf(p) < 0) pre.push(p); });
+    return Object.keys(WP.codes).filter(function (c) { return pre.indexOf(c.slice(0, 2)) >= 0 && cand.indexOf(c) < 0 && !/[a-z]$/.test(c); }).sort(function (a, b) { return a.localeCompare(b, "de", { numeric: true }); });
+  }
+  function stepPicked(st) {
+    if (st.id === "stil") return curStyle() ? [curStyle()] : [];
+    if (!st.row) return [];
+    var pool = stepCandidates(st).concat(stepMore(st));
+    return picked.filter(function (c) { return pool.indexOf(c) >= 0; });
+  }
+  function hasCode(x) { return picked.some(function (c) { return x.length === 2 ? c.indexOf(x + "-") === 0 : c === x; }); }
+  function activeConflicts() { return (D.conflicts || []).filter(function (k) { return k.a.some(hasCode) && k.b.some(hasCode); }); }
+  function wizSteps(cur) {
+    return '<aside class="wiz-steps" aria-label="Schritte"><ol>' + STEPS.map(function (st, i) {
+      var p = stepPicked(st), done = p.length > 0, skip = !done && seen.indexOf(st.id) >= 0 && st.id !== "ergebnis" && st.id !== cur;
+      return '<li><a href="#/entscheidungshilfe/' + st.id + '" class="' + (done ? "done" : skip ? "skipped" : "") + '"' + (st.id === cur ? ' aria-current="step"' : "") + '><span class="no">' + (done ? ic("check") : i + 1) + "</span><span>" + esc(st.title) +
+        (done ? "<small>" + p.join(" · ") + "</small>" : skip ? "<small>übersprungen</small>" : "") + "</span></a></li>";
+    }).join("") + '</ol><p style="margin:24px 10px 0;font-size:13px"><a href="#/entscheidungshilfe/regeln">' + ic("info") + " Alle Kombinationsregeln</a></p></aside>";
+  }
+  function optCard(code, rec) {
+    var v = WP.codes[code]; if (!v) return "";
+    return '<button type="button" class="opt" data-pick="' + code + '" aria-pressed="' + (picked.indexOf(code) >= 0) + '">' + art(code) + '<span class="tick">' + ic("check") + "</span>" +
+      '<span class="ob"><span class="ot"><span class="chip">' + code + "</span>" + (rec ? '<span class="rec">empfohlen</span>' : "") + "</span><b>" + esc(v.title) + "</b>" + (v.desc ? "<p>" + esc(v.desc) + "</p>" : "") + "</span></button>";
+  }
+  function stepNotes(st) {
+    var out = "", cand = st.row ? stepCandidates(st).concat(stepMore(st)) : [];
+    activeConflicts().forEach(function (k) {
+      if (st.id !== "ergebnis" && !k.a.concat(k.b).some(function (x) { return cand.some(function (c) { return x.length === 2 ? c.indexOf(x + "-") === 0 : c === x; }); })) return;
+      out += '<div class="wiz-note warn">' + ic("x") + "<span><b>Widerspricht sich: " + esc(k.label) + "</b> – " + esc(k.why) + ". Stattdessen: " + esc(k.instead) + ".</span></div>";
+    });
+    (D.good || []).forEach(function (g) {
+      var have = g.codes.filter(function (c) { return picked.indexOf(c) >= 0; });
+      if (st.id === "ergebnis") { if (have.length === g.codes.length) out += '<div class="wiz-note good">' + ic("check") + "<span><b>Passt gut zusammen:</b> " + g.codes.join(" + ") + " – " + esc(g.text) + ".</span></div>"; return; }
+      var missing = g.codes.filter(function (c) { return picked.indexOf(c) < 0 && cand.indexOf(c) >= 0; });
+      if (have.length && missing.length) out += '<div class="wiz-note good">' + ic("info") + "<span><b>Tipp:</b> " + missing.join(", ") + " passt gut zu " + have.join(", ") + " – " + esc(g.text) + ".</span></div>";
+    });
+    return out;
+  }
+  function wizNav(i) {
+    var prev = STEPS[i - 1], next = STEPS[i + 1];
+    return '<div class="wiz-nav">' + (prev ? '<a class="btn tertiary" href="#/entscheidungshilfe/' + prev.id + '">← ' + esc(prev.title) + "</a>" : "") +
+      '<span class="sp"></span><span class="sel" id="wizSel">' + (picked.length ? picked.length + " gewählt" : "noch nichts gewählt") + "</span>" +
+      (next ? '<a class="btn primary" href="#/entscheidungshilfe/' + next.id + '">' + (next.id === "ergebnis" ? "Zum Ergebnis" : "Weiter: " + esc(next.title)) + " " + ic("arrow") + "</a>" : "") + "</div>";
+  }
+  function viewWizard(stepId) {
+    var i = Math.max(0, STEPS.map(function (s) { return s.id; }).indexOf(stepId || "stil")), st = STEPS[i], style = curStyle();
+    if (seen.indexOf(st.id) < 0) { seen.push(st.id); store.set("seen", seen); }
+    var pct = Math.round(i / (STEPS.length - 1) * 100), body = "";
+    var kicker = '<p class="wiz-kicker">Schritt ' + (i + 1) + " von " + STEPS.length + "</p>";
+    if (st.id === "stil") {
+      body = kicker + "<h1>Welche Art von Projekt ist es?</h1><p class=\"lead\">Die Stilrichtung bündelt Bausteine, die zusammenpassen. Danach schlägt der Assistent in jedem Bereich die passenden Varianten vor – du kannst immer abweichen.</p>" +
+        '<div class="opts" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">' + D.styles.map(function (s) {
+          return '<button type="button" class="opt style" data-pick="' + s.id + '" aria-pressed="' + (style === s.id) + '">' + styleArt(s.id) + '<span class="tick">' + ic("check") + '</span><span class="ob"><span class="ot"><span class="chip solid">' + s.id + "</span></span><b>" + esc(s.name) + "</b><p>" + esc(s.question) + "</p>" +
+            (ROUND ? '<p style="margin-top:6px"><b style="font-size:12.5px">Rundung:</b> ' + stripTags(ROUND[s.id]) + "</p>" : "") + "</span></button>";
+        }).join("") + "</div>";
+    } else if (st.id === "ergebnis") {
+      var rows = STEPS.slice(0, -1).map(function (s) {
+        var p = stepPicked(s);
+        return '<div class="sum-row"><span class="area">' + esc(s.title) + '</span><span class="codes">' + (p.length ? p.map(function (c) { return '<a class="chip" href="#/code/' + c + '">' + c + "</a>"; }).join("") + '<span>' + p.map(function (c) { return esc((WP.codes[c] || {}).title || (D.styles.filter(function (x) { return x.id === c; })[0] || {}).name || ""); }).join(" · ") + "</span>" : "–") +
+          '</span><a class="edit" href="#/entscheidungshilfe/' + s.id + '">Ändern</a></div>';
+      }).join("");
+      body = kicker + "<h1>Deine Auswahl</h1><p class=\"lead\">Die Code-Zeile beschreibt die Seite vollständig. Gib sie an Claude oder ins Team weiter – damit lässt sich die Seite genau so bauen.</p>" +
+        '<div class="codebox"><code id="wizLine">' + (picked.length ? picked.join(" · ") : "noch nichts gewählt") + '</code><button class="btn sm" type="button" data-copy-line>' + ic("copy") + "Kopieren</button></div>" +
+        '<div id="wizNotes">' + stepNotes(st) + "</div>" + '<div class="sum">' + rows + "</div>" +
+        '<div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap"><a class="btn tertiary" href="#/entscheidungshilfe/stil">Von vorn durchgehen</a><button class="btn ghost" type="button" data-clear>' + ic("x") + "Auswahl leeren</button></div>";
+    } else {
+      var rec = style ? st.row.codes[style] : [], cand = stepCandidates(st), rest = cand.filter(function (c) { return rec.indexOf(c) < 0; }).concat(stepMore(st));
+      body = kicker + '<h1>' + esc(st.title) + "</h1>" +
+        '<p class="lead">' + (style ? "Empfohlen für " + style + " " + esc((D.styles.filter(function (x) { return x.id === style; })[0] || {}).name) + ". " : "Noch keine Stilrichtung gewählt – alle Vorschläge werden gezeigt. ") + "Eine oder mehrere Varianten antippen; mit „Weiter“ geht es zum nächsten Bereich. Nichts passend? Einfach weiter.</p>" +
+        '<div id="wizNotes">' + stepNotes(st) + "</div>" +
+        (style && !rec.length ? '<div class="wiz-note info">' + ic("info") + "<span>Für " + style + " sieht die Entscheidungshilfe hier nichts vor (" + stripTags(st.row[style]) + "). Überspringen oder unten trotzdem etwas wählen.</span></div>" : "") +
+        (rec.length ? '<div class="opts">' + rec.map(function (c) { return optCard(c, true); }).join("") + "</div>" : "") +
+        (st.id === "button-stile" && ROUND && style ? '<div class="wiz-note info" style="margin-top:16px">' + ic("info") + "<span><b>Rundung für " + style + ":</b> " + stripTags(ROUND[style]) + " – für alle Buttons und Felder gleich.</span></div>" : "") +
+        (rest.length ? (rec.length ? '<details class="wiz-more"' + (rest.some(function (c) { return picked.indexOf(c) >= 0; }) ? " open" : "") + "><summary>Weitere Varianten (" + rest.length + ")</summary>" : "") +
+          '<div class="opts">' + rest.map(function (c) { return optCard(c, !style && cand.indexOf(c) >= 0 && false); }).join("") + "</div>" + (rec.length ? "</details>" : "") : "");
+    }
+    return '<div class="view"><div class="wiz">' + wizSteps(st.id) + '<article class="wiz-main"><div class="wiz-progress" aria-hidden="true"><span style="width:' + pct + '%"></span></div>' + body + wizNav(i) + "</article></div></div>";
+  }
+  function wizRefresh() {
+    var main = $(".wiz"); if (!main) return;
+    var cur = ($(".wiz-steps [aria-current=step]") || {}).getAttribute ? $(".wiz-steps [aria-current=step]").getAttribute("href").split("/").pop() : "stil";
+    var st = STEPS.filter(function (s) { return s.id === cur; })[0];
+    var tmp = document.createElement("div"); tmp.innerHTML = wizSteps(cur); $(".wiz-steps").replaceWith(tmp.firstChild);
+    var n = $("#wizNotes"); if (n && st) n.innerHTML = stepNotes(st);
+    var s = $("#wizSel"); if (s) s.textContent = picked.length ? picked.length + " gewählt" : "noch nichts gewählt";
+    var l = $("#wizLine"); if (l) l.textContent = picked.length ? picked.join(" · ") : "noch nichts gewählt";
+  }
+  function viewRules() {
+    var pg = WP.pages.entscheidungshilfe;
+    var rest = pg.sections.filter(function (s) { return !/^Schritt/.test(s.title); });
+    return '<div class="view"><div class="doc">' + sidenav("entscheidungshilfe") + '<article class="content">' +
+      '<nav class="crumbs"><a href="#/entscheidungshilfe">Entscheidungshilfe</a><span>/</span><span>Kombinationsregeln</span></nav>' +
+      '<header class="page-head"><h1>Kombinationsregeln</h1><p class="lead">Was gut zusammenpasst und was sich widerspricht. Der Assistent prüft deine Auswahl automatisch gegen diese Regeln.</p>' +
+      '<div class="actions"><a class="btn sm primary" href="#/entscheidungshilfe">Assistent starten ' + ic("arrow") + "</a></div></header>" +
+      '<div class="prose wide">' + rest.map(function (s) { return "<h2>" + esc(s.title) + "</h2>" + s.html; }).join("") +
+      "<h2>Empfehlungen je Stilrichtung</h2>" + '<div class="table-wrap decision-table"><table><thead><tr><th>Bereich</th><th>S1 Klassisch-ruhig</th><th>S2 Modern-markant</th><th>S3 App-kompakt</th></tr></thead><tbody>' +
+        D.rows.map(function (r) { return "<tr><td>" + esc(r.area) + "</td><td>" + r.S1 + "</td><td>" + r.S2 + "</td><td>" + r.S3 + "</td></tr>"; }).join("") + "</tbody></table></div></div>" +
+      "</article></div></div>";
   }
 
+  /* ------------------------------------------------------- Grundlagen --- */
   function hexToRgb(h) { h = h.replace("#", ""); if (h.length === 3) h = h.split("").map(function (c) { return c + c; }).join(""); var n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
   function lum(h) { return hexToRgb(h).map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }).reduce(function (a, v, i) { return a + v * [0.2126, 0.7152, 0.0722][i]; }, 0); }
   function contrast(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
 
-  function viewFoundations() {
-    var pg = WP.pages.grundregeln, t = WP.tokens;
-    var surf = (t.color.tokens.filter(function (x) { return x.name === "surface"; })[0] || {}).value || { light: "#fff", dark: "#000" };
-    var isHex = function (v) { return /^#[0-9a-f]{3,8}$/i.test(v); };
-    var sw = t.color.tokens.map(function (tk) {
-      var v = tk.value, l = v.light, dk = v.dark;
-      var txt = function (bg) { return isHex(bg) && lum(bg) > 0.35 ? "#1c1b19" : "#f4f2ee"; };
-      var forText = !/^surface|subtle$|^border$|^scrim|^on-accent/.test(tk.name);
-      var r = isHex(l) && forText ? contrast(l, surf.light) : null;
-      return '<div class="swatch"><div class="sw"><div style="background:' + l + ";color:" + txt(l) + '">' + esc(l) + '</div><div style="background:' + dk + ";color:" + txt(dk) + '">' + esc(dk) + "</div></div>" +
-        '<div class="info"><b>--' + esc(tk.name) + (r ? '<span class="ratio" title="Kontrast zu surface (hell)">' + r.toFixed(1) + ":1</span>" : "") + "</b><p>" + esc(tk.usage) + "</p></div></div>";
-    }).join("");
-    var typeGroups = (t.type && t.type.groups) || [];
-    var typeRows = [["display", "Website-Patterns"], ["h1", "Überschrift erster Ordnung"], ["h2", "Abschnitt mit Überschrift"], ["body", "Fließtext für Beschreibungen und Regeln – gut lesbar."], ["small", "Kleiner Text für Metadaten"], ["label", "Beschriftung"], ["code", "HD-1 · BS-12 · IS-3"]];
-    var space = t.spacing.tokens.map(function (s) { return '<div class="scale-row"><code>--' + s.name + "</code><span>" + s.value + '</span><div><div class="bar" style="width:' + s.value + '"></div></div></div>'; }).join("");
-    var radii = t.radius.tokens.map(function (r) { return '<div style="border-radius:' + r.value + '">' + r.name.replace("radius-", "") + " · " + r.value + "</div>"; }).join("");
-    var toc = pg.sections.map(function (s) { return [s.id, s.title]; }).concat([["farben", "Farben"], ["schrift", "Schrift"], ["abstaende", "Abstände"], ["radien", "Radien"]]);
-    return '<div class="view"><div class="doc with-toc">' + sidenav("grundlagen") + '<article class="content">' +
+  var FTABS = [["regeln", "Grundregeln"], ["farben", "Farben"], ["schrift", "Schrift"], ["masse", "Abstände & Radien"]];
+  function viewFoundations(tab) {
+    tab = FTABS.some(function (t) { return t[0] === tab; }) ? tab : "regeln";
+    var pg = WP.pages.grundregeln, t = WP.tokens, body = "";
+    if (tab === "regeln") body = '<div class="prose">' + pg.sections.map(function (s) { return '<h2 id="' + s.id + '">' + esc(s.title) + "</h2>" + s.html; }).join("") + "</div>";
+    if (tab === "farben") {
+      var surf = (t.color.tokens.filter(function (x) { return x.name === "surface"; })[0] || {}).value || { light: "#fff", dark: "#000" };
+      var isHex = function (v) { return /^#[0-9a-f]{3,8}$/i.test(v); };
+      body = '<p style="margin:0;color:var(--ink-muted);font-size:14px">Links Hell, rechts Dunkel. Die Zahl zeigt den Kontrast zu <code>surface</code> im hellen Design (Text braucht mindestens 4.5:1).</p><div class="swatches">' + t.color.tokens.map(function (tk) {
+        var v = tk.value, l = v.light, dk = v.dark;
+        var txt = function (bg) { return isHex(bg) && lum(bg) > 0.35 ? "#1c1b19" : "#f4f2ee"; };
+        var forText = !/^surface|subtle$|^border$|^scrim|^on-accent/.test(tk.name);
+        var r = isHex(l) && forText ? contrast(l, surf.light) : null;
+        return '<div class="swatch"><div class="sw"><div style="background:' + l + ";color:" + txt(l) + '">' + esc(l) + '</div><div style="background:' + dk + ";color:" + txt(dk) + '">' + esc(dk) + "</div></div>" +
+          '<div class="info"><b>--' + esc(tk.name) + (r ? '<span class="ratio" title="Kontrast zu surface (hell)">' + r.toFixed(1) + ":1</span>" : "") + "</b><p>" + esc(tk.usage) + "</p></div></div>";
+      }).join("") + "</div>";
+    }
+    if (tab === "schrift") {
+      var typeRows = [["display", "Website-Patterns"], ["h1", "Überschrift erster Ordnung"], ["h2", "Abschnitt mit Überschrift"], ["body", "Fließtext für Beschreibungen und Regeln – gut lesbar."], ["small", "Kleiner Text für Metadaten"], ["label", "Beschriftung"], ["code", "HD-1 · BS-12 · IS-3"]];
+      body = '<div style="margin:0 0 32px">' + typeRows.map(function (r) { return '<div class="typerow"><code>.' + r[0] + '</code><div class="' + r[0] + '">' + r[1] + "</div></div>"; }).join("") + "</div>";
+    }
+    if (tab === "masse") {
+      body = '<h2 class="sec-title" style="margin-top:0">Abstände</h2><div class="scale">' + t.spacing.tokens.map(function (s) { return '<div class="scale-row"><code>--' + s.name + "</code><span>" + s.value + '</span><div><div class="bar" style="width:' + s.value + '"></div></div></div>'; }).join("") + "</div>" +
+        '<h2 class="sec-title">Radien</h2><div class="radii">' + t.radius.tokens.map(function (r) { return '<div style="border-radius:' + r.value + '">' + r.name.replace("radius-", "") + " · " + r.value + "</div>"; }).join("") + "</div>";
+    }
+    var i = FTABS.map(function (x) { return x[0]; }).indexOf(tab);
+    var link = function (x) { return x ? ["#/grundlagen/" + x[0], x[1]] : null; };
+    return '<div class="view"><div class="doc">' + sidenav("grundlagen") + '<article class="content">' +
       '<header class="page-head"><p class="eyebrow">Grundlagen</p><h1>Grundregeln &amp; Tokens</h1><div class="lead">' + pg.intro.replace(/<\/?p>/g, "") + '</div>' +
       '<div class="actions"><a class="btn sm tertiary" href="tokens.css" download>' + ic("copy") + 'tokens.css herunterladen</a><a class="btn sm ghost" href="' + ghUrl("design-system/tokens.json") + '" target="_blank" rel="noopener">' + ic("ext") + "tokens.json auf GitHub</a></div></header>" +
-      '<div class="prose">' + pg.sections.map(function (s) { return '<h2 id="' + s.id + '">' + esc(s.title) + "</h2>" + s.html; }).join("") + "</div>" +
-      '<h2 class="sec-title" id="farben">Farben</h2><p style="margin:0;color:var(--ink-muted);font-size:14px">Links Hell, rechts Dunkel. Die Zahl zeigt den Kontrast zu <code>surface</code> im hellen Design.</p><div class="swatches">' + sw + "</div>" +
-      '<h2 class="sec-title" id="schrift">Schrift</h2><div style="margin:16px 0 32px">' + typeRows.map(function (r) { return '<div class="typerow"><code>.' + r[0] + '</code><div class="' + r[0] + '">' + r[1] + "</div></div>"; }).join("") + "</div>" +
-      '<h2 class="sec-title" id="abstaende">Abstände</h2><div class="scale">' + space + "</div>" +
-      '<h2 class="sec-title" id="radien">Radien</h2><div class="radii">' + radii + "</div>" +
-      "</article>" + tocHtml(toc) + "</div></div>";
+      tabsHtml(FTABS.map(function (x) { return ["#/grundlagen/" + x[0], x[1], x[0]]; }), tab) + body + subpager(link(FTABS[i - 1]), link(FTABS[i + 1])) +
+      "</article></div></div>";
   }
 
   function viewPage(key, eyebrow) {
@@ -360,6 +477,9 @@
       '<header class="page-head"><p class="eyebrow">' + eyebrow + "</p><h1>" + esc(pg.title) + '</h1><div class="lead">' + pg.intro.replace(/<\/?p>/g, " ") + "</div></header>" +
       '<div class="prose wide">' + pg.sections.map(function (s) { return '<h2 id="' + s.id + '">' + esc(s.title) + "</h2>" + s.html; }).join("") + "</div>" +
       "</article>" + tocHtml(pg.sections.map(function (s) { return [s.id, s.title]; })) + "</div></div>";
+  }
+  function tocHtml(items) {
+    return '<nav class="toc" aria-label="Auf dieser Seite"><p>Auf dieser Seite</p>' + items.map(function (t) { return '<a href="#' + t[0] + '" data-toc="' + t[0] + '">' + esc(t[1]) + "</a>"; }).join("") + "</nav>";
   }
 
   function viewNotFound() {
@@ -375,23 +495,38 @@
     sb: { name: "Supabase", c: "var(--success)" },
     web: { name: "Browser", c: "var(--border-strong)" }
   };
-  function viewStack() {
-    var pg = WP.pages.zusammenspiel;
-    var roles = [
-      ["gh", "Das Gedächtnis", "Code, Verlauf, Branches"],
-      ["cf", "Das Schaufenster", "liefert die App aus"],
-      ["sb", "Der Tresor", "Anmeldung, Daten, Rechte"],
-      ["cc", "Die Werkstatt", "setzt Aufträge um"]
+  var SGROUPS = (function () {
+    var g = [
+      { id: "ueberblick", title: "Überblick", secs: ["kurz-gesagt", "ueberblick", "die-vier-bausteine"] },
+      { id: "ablaeufe", title: "Abläufe", secs: ["weg-einer-anfrage", "von-der-idee-bis-live"] },
+      { id: "datenbank", title: "Datenbank", secs: ["datenbank-aendern", "rechte-in-der-datenbank-rls"] },
+      { id: "schluessel", title: "Schlüssel & Geheimnisse", secs: ["schluessel-und-geheimnisse"] },
+      { id: "neues-projekt", title: "Neues Projekt", secs: ["repository-vorlage", "checkliste-neues-projekt"] },
+      { id: "regeln", title: "Regeln für Claude Code", secs: ["regeln-fuer-claude-code", "haeufige-fehler"] },
+      { id: "begriffe", title: "Begriffe", secs: ["begriffe"] }
     ];
-    return '<div class="view"><div class="doc with-toc">' + sidenav("zusammenspiel") + '<article class="content">' +
+    var all = WP.pages.zusammenspiel.sections.map(function (s) { return s.id; }), used = [];
+    g.forEach(function (x) { x.secs = x.secs.filter(function (id) { return all.indexOf(id) >= 0; }); used = used.concat(x.secs); });
+    var rest = all.filter(function (id) { return used.indexOf(id) < 0; });
+    if (rest.length) g.push({ id: "weiteres", title: "Weiteres", secs: rest });
+    return g.filter(function (x) { return x.secs.length; });
+  })();
+  function stackGroupOf(id) { return SGROUPS.filter(function (g) { return g.id === id || g.secs.indexOf(id) >= 0; })[0]; }
+  function viewStack(sub) {
+    var pg = WP.pages.zusammenspiel, g = stackGroupOf(sub) || SGROUPS[0], i = SGROUPS.indexOf(g);
+    var roles = [["gh", "Das Gedächtnis", "Code, Verlauf, Branches"], ["cf", "Das Schaufenster", "liefert die App aus"], ["sb", "Der Tresor", "Anmeldung, Daten, Rechte"], ["cc", "Die Werkstatt", "setzt Aufträge um"]];
+    var secs = pg.sections.filter(function (s) { return g.secs.indexOf(s.id) >= 0; });
+    var link = function (x) { return x ? ["#/zusammenspiel/" + x.id, x.title] : null; };
+    return '<div class="view"><div class="doc">' + sidenav("zusammenspiel") + '<article class="content">' +
       '<header class="page-head"><p class="eyebrow">Technik im Überblick</p><h1>So spielen die Dienste zusammen</h1>' +
-      '<p class="lead">GitHub, Cloudflare, Supabase und Claude Code – wer was macht, wie eine Anfrage läuft und wie eine Änderung live geht. Kompakt erklärt, mit Schaubildern.</p>' +
+      '<p class="lead">GitHub, Cloudflare, Supabase und Claude Code – wer was macht, wie eine Anfrage läuft und wie eine Änderung live geht.</p>' +
       '<div class="actions"><a class="btn sm tertiary" href="' + ghUrl("stack/README.md") + '" target="_blank" rel="noopener">' + ic("doc") + "Als Markdown (für KI)</a></div></header>" +
-      '<div class="roles">' + roles.map(function (r) {
+      tabsHtml(SGROUPS.map(function (x) { return ["#/zusammenspiel/" + x.id, x.title, x.id]; }), g.id) +
+      (g.id === "ueberblick" ? '<div class="roles">' + roles.map(function (r) {
         return '<div class="role" style="--svc:' + SVC[r[0]].c + '"><span class="dot"></span><b>' + SVC[r[0]].name + "</b><span>" + r[1] + "</span><small>" + r[2] + "</small></div>";
-      }).join("") + "</div>" +
-      '<div class="prose wide stack">' + pg.intro.replace(/^<p>.*?<\/p>/, "") + pg.sections.map(function (s) { return '<h2 id="' + s.id + '">' + esc(s.title) + "</h2>" + s.html; }).join("") + "</div>" +
-      "</article>" + tocHtml(pg.sections.map(function (s) { return [s.id, s.title]; })) + "</div></div>";
+      }).join("") + "</div>" : "") +
+      '<div class="prose wide stack">' + (g.id === "ueberblick" ? pg.intro.replace(/^<p>.*?<\/p>/, "") : "") + secs.map(function (s) { return '<h2 id="' + s.id + '">' + esc(s.title) + "</h2>" + s.html; }).join("") + "</div>" +
+      subpager(link(SGROUPS[i - 1]), link(SGROUPS[i + 1])) + "</article></div></div>";
   }
 
   /* SVG-Bausteine: nur Token-Farben, damit Hell/Dunkel automatisch stimmt. */
@@ -530,33 +665,49 @@
   function route() {
     var h = location.hash.replace(/^#\/?/, "");
     if (/^[a-z0-9-]+$/i.test(h) && document.getElementById(h)) return; // Sprung innerhalb der Seite
-    var parts = h.split("/"), main = $("#main"), nav = "start", html, after = null, title = "";
+    var parts = h.split("/"), main = $("#main"), nav = "start", html, after = null, title = "", viewKey = null, wizard = false;
     var legacy = /^[A-H]\d_/.test(h) ? h : null; // alte Links (#A1_Spalten)
     if (legacy) { location.replace("#/k/" + legacy); return; }
+    var codeRe = /^[A-Z]{2}-\d+[a-z]?$/;
     if (parts[0] === "code" && parts[1]) {
       var code = decodeURIComponent(parts[1]);
-      if (/^S[1-3]$/.test(code)) { location.replace("#/entscheidungshilfe/" + code); return; }
+      if (/^S[1-3]$/.test(code)) { location.replace("#/entscheidungshilfe/stil/" + code); return; }
       var base = code.replace(/[a-z]$/, ""), hit = WP.codes[code] || WP.codes[base];
       if (hit) { location.replace("#/k/" + hit.comp + "/" + base); return; }
       html = viewNotFound();
     } else if (!parts[0]) { html = viewHome(); title = ""; after = renderDiagrams; }
-    else if (parts[0] === "komponenten") { nav = "komponenten"; html = viewComponents(parts[1] || ""); after = filterComponents; title = "Komponenten"; }
-    else if (parts[0] === "k") { nav = "komponenten"; var c = comp(parts[1]); html = viewComponent(parts[1], parts[2]); title = c ? c.name : ""; after = function () { initPreview(parts[2] ? function () { flash(parts[2]); } : null); }; }
-    else if (parts[0] === "entscheidungshilfe") { nav = "entscheidungshilfe"; html = viewDecision(parts[1]); title = "Entscheidungshilfe"; }
-    else if (parts[0] === "grundlagen") { nav = "grundlagen"; html = viewFoundations(); title = "Grundlagen"; }
+    else if (parts[0] === "komponenten") { nav = "komponenten"; html = viewComponents(parts[1] || ""); after = filterComponents; title = parts[1] && catOf(parts[1]) ? catOf(parts[1]).name : "Bibliothek"; }
+    else if (parts[0] === "k") {
+      nav = "komponenten"; var c = comp(parts[1]), focus = codeRe.test(parts[2] || "") ? parts[2] : null, tab = focus ? "varianten" : (parts[2] || "varianten");
+      html = viewComponent(parts[1], tab); title = c ? c.name : ""; viewKey = "k/" + parts[1] + "/" + tab;
+      after = function () { if (tab === "vorschau") initPreview(); if (focus) setTimeout(function () { flash(focus); }, 60); };
+    }
+    else if (parts[0] === "entscheidungshilfe") {
+      nav = "entscheidungshilfe"; title = "Entscheidungshilfe";
+      if (/^S[1-3]$/.test(parts[1] || "")) { location.replace("#/entscheidungshilfe/stil/" + parts[1]); return; }
+      if (parts[1] === "stil" && /^S[1-3]$/.test(parts[2] || "")) { if (curStyle() !== parts[2]) togglePick(parts[2]); location.replace("#/entscheidungshilfe/stil"); return; }
+      if (parts[1] === "regeln") { html = viewRules(); title = "Kombinationsregeln"; }
+      else { html = viewWizard(parts[1]); wizard = true; }
+    }
+    else if (parts[0] === "grundlagen") { nav = "grundlagen"; html = viewFoundations(parts[1]); title = "Grundlagen"; }
     else if (parts[0] === "quellen") { nav = "quellen"; html = viewPage("quellen", "Hintergrund"); title = "Quellen"; }
-    else if (parts[0] === "zusammenspiel") { nav = "zusammenspiel"; html = viewStack(); title = "Zusammenspiel"; after = function () { renderDiagrams(); var t = parts[1] && document.getElementById(parts[1]); if (t) setTimeout(function () { t.scrollIntoView(); }, 30); }; }
+    else if (parts[0] === "zusammenspiel") {
+      nav = "zusammenspiel"; title = "Zusammenspiel"; var g = stackGroupOf(parts[1]);
+      html = viewStack(parts[1]); viewKey = "zusammenspiel/" + (g ? g.id : "");
+      after = function () { renderDiagrams(); var t = parts[1] && g && g.id !== parts[1] && document.getElementById(parts[1]); if (t) setTimeout(function () { t.scrollIntoView(); }, 30); };
+    }
     else html = viewNotFound();
 
-    var key = parts.slice(0, 2).join("/");
+    var key = viewKey || parts.join("/");
     var sameView = key === current && parts[0] === "k";
     current = key;
     if (!sameView) {
       main.innerHTML = html;
       if (after) after();
-      if (!parts[2]) window.scrollTo(0, 0);
+      window.scrollTo(0, 0);
       initToc();
-    } else if (parts[2]) flash(parts[2]);
+    } else if (after) after();
+    document.body.classList.toggle("mini-tray-hide", wizard);
     document.title = (title ? title + " · " : "") + "Website-Patterns";
     $$("[data-nav]").forEach(function (a) { if (a.dataset.nav === nav) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     closeDrawer();
@@ -615,14 +766,17 @@
   var INDEX = [];
   function buildIndex() {
     INDEX = [
-      { t: "Entscheidungshilfe", s: "Stilrichtung wählen, Codes übernehmen", h: "#/entscheidungshilfe", g: "Seiten", i: "compass" },
-      { t: "Alle Komponenten", s: "Übersicht mit Filter", h: "#/komponenten", g: "Seiten", i: "grid" },
+      { t: "Entscheidungshilfe", s: "Assistent: Schritt für Schritt zur Code-Zeile", h: "#/entscheidungshilfe", g: "Seiten", i: "compass" },
+      { t: "Bibliothek", s: "Alle Bereiche und Komponenten", h: "#/komponenten", g: "Seiten", i: "grid" },
       { t: "Grundregeln & Tokens", s: "Farben, Schrift, Abstände, Barrierefreiheit", h: "#/grundlagen", g: "Seiten", i: "swatch" },
       { t: "Zusammenspiel", s: "GitHub, Cloudflare, Supabase und Claude Code erklärt", h: "#/zusammenspiel", g: "Seiten", i: "stack" },
       { t: "Quellen", s: "Herkunft der Regeln und Icons", h: "#/quellen", g: "Seiten", i: "book" }
     ];
+    STEPS.forEach(function (st, i) { if (i) INDEX.push({ t: "Assistent: " + st.title, s: "Entscheidungshilfe, Schritt " + (i + 1), h: "#/entscheidungshilfe/" + st.id, g: "Entscheidungshilfe", i: "compass" }); });
+    INDEX.push({ t: "Kombinationsregeln", s: "Passt gut zusammen, widerspricht sich", h: "#/entscheidungshilfe/regeln", g: "Entscheidungshilfe", i: "compass" });
+    FTABS.forEach(function (x) { INDEX.push({ t: x[1], s: "Grundlagen", h: "#/grundlagen/" + x[0], g: "Grundlagen", i: "swatch" }); });
     WP.pages.zusammenspiel.sections.forEach(function (s) { INDEX.push({ t: s.title, s: "Zusammenspiel", h: "#/zusammenspiel/" + s.id, g: "Zusammenspiel", i: "stack" }); });
-    WP.decision.styles.forEach(function (s) { INDEX.push({ t: s.id + " · " + s.name, s: s.question, h: "#/entscheidungshilfe/" + s.id, g: "Stilrichtungen", i: "compass", code: s.id }); });
+    WP.decision.styles.forEach(function (s) { INDEX.push({ t: s.id + " · " + s.name, s: s.question, h: "#/entscheidungshilfe/stil/" + s.id, g: "Stilrichtungen", i: "compass", code: s.id }); });
     ORDER.forEach(function (id) { var c = comp(id); INDEX.push({ t: c.key + " " + c.name, s: stripTags(c.summary), h: "#/k/" + id, g: "Komponenten", i: "grid", extra: c.prefixes.join(" ") + " " + c.category }); });
     Object.keys(WP.codes).forEach(function (code) { var v = WP.codes[code]; INDEX.push({ t: code + " · " + v.title, s: comp(v.comp).name + (v.desc ? " – " + v.desc : ""), h: "#/code/" + code, g: "Varianten", i: "hash", code: code }); });
   }
@@ -673,17 +827,11 @@
       if ((b = t.closest("#searchBtn"))) return openPalette();
       if ((b = t.closest("[data-close]"))) { closeDrawer(); closePalette(); return; }
       if ((b = t.closest("[data-pick]"))) return togglePick(b.dataset.pick);
-      if ((b = t.closest("[data-style-pick]"))) {
-        var id = b.dataset.stylePick; if (picked.indexOf(id) < 0) togglePick(id);
-        location.hash = "#/entscheidungshilfe/" + id; return;
-      }
       if ((b = t.closest("[data-unpick]"))) return togglePick(b.dataset.unpick);
-      if ((b = t.closest("[data-clear]"))) { picked = []; store.set("picked", picked); renderTray(); $$("[data-pick],[data-style-pick]").forEach(function (x) { x.setAttribute("aria-pressed", "false"); }); return; }
+      if ((b = t.closest("[data-clear]"))) { picked = []; store.set("picked", picked); renderTray(); syncPicks(); return; }
       if ((b = t.closest("[data-copy-line]"))) return copy(picked.join(" · "), "Code-Zeile kopiert: " + picked.join(" · "));
       if ((b = t.closest("[data-cat]"))) {
-        $$("[data-cat]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
-        history.replaceState(null, "", "#/komponenten" + (b.dataset.cat ? "/" + b.dataset.cat : "")); current = "komponenten/" + b.dataset.cat;
-        return filterComponents();
+        location.hash = "#/komponenten" + (b.dataset.cat ? "/" + b.dataset.cat : ""); return;
       }
       if ((b = t.closest("#pres a"))) { closePalette(); }
     });
@@ -703,7 +851,6 @@
       if (e.key === "Escape") closeDrawer();
       if (e.key === "/" && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); openPalette(); }
     });
-    document.addEventListener("load", function (e) { if (e.target.matches && e.target.matches("iframe[data-thumb]")) syncFrameTheme(e.target); }, true);
     window.addEventListener("hashchange", route);
     if (window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (e) { if (!store.get("theme", null)) applyTheme(e.matches ? "dark" : "light"); });
   }
