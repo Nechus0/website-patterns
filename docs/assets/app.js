@@ -33,7 +33,8 @@
     compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/>',
     swatch: '<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="15.5" cy="10" r="1.2"/><path d="M12 21a2.5 2.5 0 0 1 0-5h1.5a2 2 0 0 0 0-4"/>',
     book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M4 19V5M8 7h7"/>',
-    hash: '<path d="M5 9h14M5 15h14M10 3 8 21M16 3l-2 18"/>'
+    hash: '<path d="M5 9h14M5 15h14M10 3 8 21M16 3l-2 18"/>',
+    stack: '<path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/>'
   };
   var ic = function (n, cls) { return '<svg class="ic ' + (cls || "") + '" viewBox="0 0 24 24" aria-hidden="true">' + (P[n] || "") + "</svg>"; };
   var LOGO = '<svg viewBox="0 0 26 26" aria-hidden="true"><rect x="0" y="0" width="12" height="12" rx="2.5" fill="var(--ink)"/><rect x="14" y="0" width="12" height="5" rx="1.5" fill="var(--accent)"/><rect x="14" y="7" width="12" height="5" rx="1.5" fill="var(--accent-subtle)" stroke="var(--accent)"/><rect x="0" y="14" width="5" height="12" rx="1.5" fill="var(--border-strong)"/><rect x="7" y="14" width="19" height="12" rx="2.5" fill="var(--surface-muted)" stroke="var(--border-strong)"/></svg>';
@@ -105,6 +106,7 @@
     { id: "entscheidungshilfe", href: "#/entscheidungshilfe", label: "Entscheidungshilfe" },
     { id: "komponenten", href: "#/komponenten", label: "Komponenten" },
     { id: "grundlagen", href: "#/grundlagen", label: "Grundlagen" },
+    { id: "zusammenspiel", href: "#/zusammenspiel", label: "Zusammenspiel" },
     { id: "quellen", href: "#/quellen", label: "Quellen" }
   ];
   function shell() {
@@ -188,6 +190,9 @@
         (WP.image ? '<figure class="figure"><img src="' + WP.image + '" alt="Drei Stilrichtungen im Vergleich: S1 Klassisch-ruhig, S2 Modern-markant, S3 App-kompakt" loading="lazy" width="760" height="350"></figure>' : "") +
       "</div></section>" +
 
+      '<section class="section"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Zusammenspiel</p><h2>Von der Idee bis live</h2><p>Wie GitHub, Cloudflare, Supabase und Claude Code zusammenarbeiten – mit Schaubildern, Regeln und einer Vorlage für neue Projekte.</p></div><a class="btn ghost" href="#/zusammenspiel">Ganz ansehen ' + ic("arrow") + "</a></div>" +
+        '<figure class="diagram home-dg" data-diagram="overview"></figure></div></section>' +
+
       '<section class="section"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Komponenten</p><h2>Alle Bausteine auf einen Blick</h2><p>Jede Komponente mit Live-Vorschau in Hell und Dunkel, Varianten, Einsatzregeln und Quellen.</p></div><a class="btn ghost" href="#/komponenten">Filtern &amp; suchen ' + ic("arrow") + "</a></div>" +
         WP.categories.map(catBlock).join("") +
       "</div></section></div>";
@@ -231,6 +236,7 @@
     return '<aside class="sidenav" aria-label="Komponenten"><div class="grp">Einstieg</div>' +
       '<a href="#/entscheidungshilfe"' + (current === "entscheidungshilfe" ? ' aria-current="page"' : "") + ">" + ic("compass") + " Entscheidungshilfe</a>" +
       '<a href="#/grundlagen"' + (current === "grundlagen" ? ' aria-current="page"' : "") + ">" + ic("swatch") + " Grundlagen</a>" +
+      '<a href="#/zusammenspiel"' + (current === "zusammenspiel" ? ' aria-current="page"' : "") + ">" + ic("stack") + " Zusammenspiel</a>" +
       '<a href="#/quellen"' + (current === "quellen" ? ' aria-current="page"' : "") + ">" + ic("book") + " Quellen</a>" +
       WP.categories.map(function (c) {
         return '<div class="grp">' + c.letter + " · " + esc(c.name) + "</div>" + c.items.map(function (id) {
@@ -360,6 +366,165 @@
     return '<div class="view"><div class="wrap"><div class="content" style="padding:96px 0;text-align:center"><p class="eyebrow">404</p><h1 style="font-size:36px">Diese Seite gibt es nicht</h1><p class="lead" style="margin:16px auto 32px">Vielleicht hilft die Suche weiter.</p><a class="btn primary" href="#/">Zur Startseite</a></div></div></div>';
   }
 
+  /* ---------------------------------------------------- Zusammenspiel --- */
+  var SVC = {
+    you: { name: "Du", c: "var(--ink-muted)" },
+    cc: { name: "Claude Code", c: "var(--accent)" },
+    gh: { name: "GitHub", c: "var(--ink)" },
+    cf: { name: "Cloudflare", c: "var(--warning)" },
+    sb: { name: "Supabase", c: "var(--success)" },
+    web: { name: "Browser", c: "var(--border-strong)" }
+  };
+  function viewStack() {
+    var pg = WP.pages.zusammenspiel;
+    var roles = [
+      ["gh", "Das Gedächtnis", "Code, Verlauf, Branches"],
+      ["cf", "Das Schaufenster", "liefert die App aus"],
+      ["sb", "Der Tresor", "Anmeldung, Daten, Rechte"],
+      ["cc", "Die Werkstatt", "setzt Aufträge um"]
+    ];
+    return '<div class="view"><div class="doc with-toc">' + sidenav("zusammenspiel") + '<article class="content">' +
+      '<header class="page-head"><p class="eyebrow">Technik im Überblick</p><h1>So spielen die Dienste zusammen</h1>' +
+      '<p class="lead">GitHub, Cloudflare, Supabase und Claude Code – wer was macht, wie eine Anfrage läuft und wie eine Änderung live geht. Kompakt erklärt, mit Schaubildern.</p>' +
+      '<div class="actions"><a class="btn sm tertiary" href="' + ghUrl("stack/README.md") + '" target="_blank" rel="noopener">' + ic("doc") + "Als Markdown (für KI)</a></div></header>" +
+      '<div class="roles">' + roles.map(function (r) {
+        return '<div class="role" style="--svc:' + SVC[r[0]].c + '"><span class="dot"></span><b>' + SVC[r[0]].name + "</b><span>" + r[1] + "</span><small>" + r[2] + "</small></div>";
+      }).join("") + "</div>" +
+      '<div class="prose wide stack">' + pg.intro.replace(/^<p>.*?<\/p>/, "") + pg.sections.map(function (s) { return '<h2 id="' + s.id + '">' + esc(s.title) + "</h2>" + s.html; }).join("") + "</div>" +
+      "</article>" + tocHtml(pg.sections.map(function (s) { return [s.id, s.title]; })) + "</div></div>";
+  }
+
+  /* SVG-Bausteine: nur Token-Farben, damit Hell/Dunkel automatisch stimmt. */
+  var T = function (x, y, txt, cls, anchor) { return '<text x="' + x + '" y="' + y + '" class="' + cls + '"' + (anchor ? ' text-anchor="' + anchor + '"' : "") + ">" + esc(txt) + "</text>"; };
+  function dsvg(w, h, label, body) {
+    return '<svg class="dg" viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="' + esc(label) + '"><defs>' +
+      '<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="dg-head"/></marker></defs>' + body + "</svg>";
+  }
+  function dbox(x, y, w, h, svc, title, sub) {
+    var s = SVC[svc] || SVC.web, lines = [].concat(sub || []);
+    var ty = y + h / 2 - (lines.length * 8) + 5;
+    return '<g class="dg-node"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10" class="dg-box"/>' +
+      '<rect x="' + x + '" y="' + y + '" width="6" height="' + h + '" rx="3" style="fill:' + s.c + '"/>' +
+      T(x + 20, ty, title, "dg-t") + lines.map(function (l, i) { return T(x + 20, ty + 18 + i * 16, l, "dg-s"); }).join("") + "</g>";
+  }
+  function darrow(pts, label, lx, ly, anchor) {
+    var d = "M" + pts.map(function (p) { return p[0] + " " + p[1]; }).join(" L");
+    var lab = "";
+    if (label) {
+      var w = label.length * 6.6 + 14, ax = anchor === "start" ? lx : anchor === "end" ? lx - w : lx - w / 2;
+      lab = '<rect x="' + ax + '" y="' + (ly - 13) + '" width="' + w + '" height="19" rx="4" class="dg-lbg"/>' + T(ax + w / 2, ly + 1, label, "dg-l", "middle");
+    }
+    return '<path d="' + d + '" class="dg-line" marker-end="url(#ah)"/>' + lab;
+  }
+  function dsteps(items, perRow, label) {
+    var W = 760, gap = 28, bw = (W - gap * (perRow - 1)) / perRow, bh = 108, rowGap = 46;
+    var rows = Math.ceil(items.length / perRow), H = rows * bh + (rows - 1) * rowGap + 8, body = "";
+    items.forEach(function (it, i) {
+      var r = Math.floor(i / perRow), c = i % perRow, x = c * (bw + gap), y = 4 + r * (bh + rowGap);
+      var s = SVC[it[0]];
+      body += '<g class="dg-node"><rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + bh + '" rx="10" class="dg-box"/>' +
+        '<rect x="' + x + '" y="' + y + '" width="' + bw + '" height="5" rx="2" style="fill:' + s.c + '"/>' +
+        '<circle cx="' + (x + 22) + '" cy="' + (y + 28) + '" r="11" style="fill:' + s.c + '"/>' + T(x + 22, y + 32, String(i + 1), "dg-n", "middle") +
+        T(x + 40, y + 32, it[1], "dg-t") + [].concat(it[2] || []).map(function (l, k) { return T(x + 14, y + 56 + k * 16, l, "dg-s"); }).join("") +
+        T(x + bw - 12, y + bh - 10, s.name, "dg-o", "end") + "</g>";
+      if (i < items.length - 1) {
+        if (c < perRow - 1) body += darrow([[x + bw + 2, y + bh / 2], [x + bw + gap - 3, y + bh / 2]]);
+        else { var yb = y + bh, ym = yb + rowGap / 2; body += darrow([[x + bw / 2, yb + 2], [x + bw / 2, ym], [bw / 2, ym], [bw / 2, yb + rowGap - 3]]); }
+      }
+    });
+    return dsvg(W, H, label, body);
+  }
+  var DIAGRAMS = {
+    overview: function () {
+      var b = "";
+      b += '<rect x="10" y="8" width="480" height="404" rx="14" class="dg-zone"/>' + T(26, 30, "ENTWICKLUNG", "dg-z");
+      b += '<rect x="510" y="8" width="240" height="404" rx="14" class="dg-zone"/>' + T(526, 30, "BETRIEB", "dg-z");
+      b += dbox(30, 46, 200, 64, "you", "Du", "Auftrag in Worten");
+      b += dbox(30, 178, 200, 76, "cc", "Claude Code", ["arbeitet im Repository", "nach CLAUDE.md"]);
+      b += dbox(270, 178, 200, 76, "gh", "GitHub", ["Code, Migrationen,", "Verlauf"]);
+      b += dbox(530, 46, 200, 76, "cf", "Cloudflare", ["liefert die App aus", "(statische Dateien)"]);
+      b += dbox(530, 178, 200, 76, "web", "Browser", "der Nutzer");
+      b += dbox(530, 316, 200, 80, "sb", "Supabase", ["Datenbank, Anmeldung,", "Rechte (RLS)"]);
+      b += darrow([[130, 112], [130, 175]], "Auftrag", 130, 148);
+      b += darrow([[232, 216], [267, 216]]);
+      b += T(250, 270, "commit & push", "dg-l", "middle");
+      b += darrow([[370, 176], [370, 84], [527, 84]], "main ⇒ live", 448, 84);
+      b += darrow([[130, 256], [130, 356], [527, 356]], "Migrationen (SQL)", 300, 356);
+      b += darrow([[630, 176], [630, 125]], "lädt App", 630, 154);
+      b += darrow([[630, 256], [630, 313]], "Login & Daten", 630, 288);
+      return dsvg(760, 420, "Überblick: Du gibst Claude Code einen Auftrag. Claude Code pusht nach GitHub, Cloudflare veröffentlicht main automatisch, Migrationen gehen an Supabase. Der Browser lädt die App von Cloudflare und spricht für Login und Daten direkt mit Supabase.", b);
+    },
+    request: function () {
+      var lanes = [["web", "Browser", 84], ["cf", "Cloudflare", 276], ["sb", "Supabase Auth", 468], ["sb", "Supabase DB", 660]], b = "";
+      lanes.forEach(function (l) {
+        b += '<line x1="' + l[2] + '" y1="62" x2="' + l[2] + '" y2="400" class="dg-life"/>';
+        b += '<rect x="' + (l[2] - 78) + '" y="8" width="156" height="46" rx="10" class="dg-box"/><rect x="' + (l[2] - 78) + '" y="8" width="156" height="5" rx="2" style="fill:' + SVC[l[0]].c + '"/>' + T(l[2], 37, l[1], "dg-t", "middle");
+      });
+      var msg = function (from, to, y, label) {
+        var x1 = lanes[from][2], x2 = lanes[to][2], dir = x2 > x1 ? 1 : -1;
+        return darrow([[x1 + dir * 4, y], [x2 - dir * 6, y]]) + T((x1 + x2) / 2, y - 8, label, "dg-l", "middle");
+      };
+      b += msg(0, 1, 98, "1 · Seite öffnen");
+      b += msg(1, 0, 142, "2 · index.html, app.js");
+      b += msg(0, 2, 192, "3 · Anmelden (E-Mail, Passwort)");
+      b += msg(2, 0, 236, "4 · Sitzung (JWT)");
+      b += msg(0, 3, 286, "5 · Abfrage + JWT + öffentlicher Schlüssel");
+      b += '<rect x="572" y="304" width="176" height="44" rx="8" class="dg-hl"/>' + T(660, 323, "6 · RLS prüft", "dg-t", "middle") + T(660, 340, "Person und Rolle", "dg-s", "middle");
+      b += msg(3, 0, 384, "7 · nur erlaubte Zeilen");
+      return dsvg(760, 404, "Weg einer Anfrage in sieben Schritten: Seite von Cloudflare laden, bei Supabase anmelden, mit Sitzung Daten abfragen, Datenbank prüft per RLS und liefert nur erlaubte Zeilen.", b);
+    },
+    workflow: function () {
+      return dsteps([
+        ["you", "Auftrag", ["Was, für wen, warum –", "in normalen Worten"]],
+        ["cc", "Branch", ["eigene Arbeitslinie,", "main bleibt sauber"]],
+        ["cc", "Ändern", ["Code, Doku und", "ggf. Migration"]],
+        ["cc", "Prüfen", ["Typen · Tests · Build", "müssen grün sein"]],
+        ["cc", "Commit", ["Nachricht aus", "Nutzersicht"]],
+        ["gh", "Push", ["zu GitHub; optional", "Vorschau-Adresse"]],
+        ["gh", "Merge in main", ["die bewusste Freigabe –", "nach deinem OK"]],
+        ["cf", "Live", ["Cloudflare baut und", "veröffentlicht"]]
+      ], 4, "Von der Idee bis live in acht Schritten");
+    },
+    migration: function () {
+      return dsteps([
+        ["cc", "Migration", ["neue SQL-Datei", "in migrations/"]],
+        ["cc", "Test-DB", ["in leere Postgres-", "Instanz einspielen"]],
+        ["cc", "RLS-Tests", ["je Rolle prüfen –", "alles grün?"]],
+        ["gh", "Commit", ["Schema-Verlauf", "im Repository"]],
+        ["sb", "Einspielen", ["in Produktion –", "nur nach OK"]]
+      ], 5, "Datenbank ändern in fünf Schritten");
+    },
+    rls: function () {
+      return dsteps([
+        ["web", "Abfrage", ["mit Sitzung (JWT):", "select * from buchungen"]],
+        ["sb", "Regel prüft", ["created_by = auth.uid()", "oder ist_admin()"]],
+        ["sb", "Ergebnis", ["nur eigene Zeilen –", "Admin sieht alle"]]
+      ], 3, "Row Level Security: Jede Abfrage wird gegen die Regel der Tabelle geprüft");
+    },
+    secrets: function () {
+      var cols = [
+        ["success", "Öffentlich", "darf ins Repo und in den Browser", ["Supabase-Projekt-URL", "publishable / anon key", "Name des Workers"]],
+        ["warning", "Geheim", "nur auf dem Server, als Secret", ["Supabase secret /", "service_role key", "API-Schlüssel fremder Dienste", "→ Edge Function oder", "  wrangler secret put"]],
+        ["danger", "Nie", "an keiner Stelle im Projekt", ["Passwörter in Code oder Chat", "Geheimnisse in Git –", "auch nicht kurz", "echte Personendaten in Tests"]]
+      ], b = "", w = 236, gap = 26;
+      cols.forEach(function (c, i) {
+        var x = i * (w + gap);
+        b += '<rect x="' + x + '" y="4" width="' + w + '" height="200" rx="12" class="dg-box"/>' +
+          '<rect x="' + x + '" y="4" width="' + w + '" height="62" rx="12" style="fill:var(--' + c[0] + '-subtle)"/><rect x="' + x + '" y="52" width="' + w + '" height="14" style="fill:var(--' + c[0] + '-subtle)"/>' +
+          T(x + 18, 32, c[1], "dg-h", null).replace('class="dg-h"', 'class="dg-h" style="fill:var(--' + c[0] + ')"') + T(x + 18, 52, c[2], "dg-s") +
+          c[3].map(function (l, k) { return T(x + 18, 94 + k * 24, (l.charAt(0) === " " || l.charAt(0) === "→" ? "" : "• ") + l.trim(), "dg-s dg-li"); }).join("");
+      });
+      return dsvg(760, 208, "Schlüssel und Geheimnisse: öffentlich sind URL und publishable key; geheim und nur auf dem Server sind service_role key und fremde API-Schlüssel; nie ins Projekt gehören Passwörter, Geheimnisse in Git und echte Personendaten.", b);
+    }
+  };
+  function renderDiagrams() {
+    $$("figure.diagram[data-diagram]").forEach(function (f) {
+      var fn = DIAGRAMS[f.dataset.diagram]; if (!fn) return;
+      var pre = f.querySelector("pre");
+      f.innerHTML = '<div class="dg-wrap">' + fn() + "</div>" + (pre ? '<details><summary>Als Text anzeigen</summary>' + pre.outerHTML + "</details>" : "");
+    });
+  }
+
   /* ----------------------------------------------------------- Router --- */
   var current = "";
   function route() {
@@ -374,12 +539,13 @@
       var base = code.replace(/[a-z]$/, ""), hit = WP.codes[code] || WP.codes[base];
       if (hit) { location.replace("#/k/" + hit.comp + "/" + base); return; }
       html = viewNotFound();
-    } else if (!parts[0]) { html = viewHome(); title = ""; }
+    } else if (!parts[0]) { html = viewHome(); title = ""; after = renderDiagrams; }
     else if (parts[0] === "komponenten") { nav = "komponenten"; html = viewComponents(parts[1] || ""); after = filterComponents; title = "Komponenten"; }
     else if (parts[0] === "k") { nav = "komponenten"; var c = comp(parts[1]); html = viewComponent(parts[1], parts[2]); title = c ? c.name : ""; after = function () { initPreview(parts[2] ? function () { flash(parts[2]); } : null); }; }
     else if (parts[0] === "entscheidungshilfe") { nav = "entscheidungshilfe"; html = viewDecision(parts[1]); title = "Entscheidungshilfe"; }
     else if (parts[0] === "grundlagen") { nav = "grundlagen"; html = viewFoundations(); title = "Grundlagen"; }
     else if (parts[0] === "quellen") { nav = "quellen"; html = viewPage("quellen", "Hintergrund"); title = "Quellen"; }
+    else if (parts[0] === "zusammenspiel") { nav = "zusammenspiel"; html = viewStack(); title = "Zusammenspiel"; after = function () { renderDiagrams(); var t = parts[1] && document.getElementById(parts[1]); if (t) setTimeout(function () { t.scrollIntoView(); }, 30); }; }
     else html = viewNotFound();
 
     var key = parts.slice(0, 2).join("/");
@@ -452,8 +618,10 @@
       { t: "Entscheidungshilfe", s: "Stilrichtung wählen, Codes übernehmen", h: "#/entscheidungshilfe", g: "Seiten", i: "compass" },
       { t: "Alle Komponenten", s: "Übersicht mit Filter", h: "#/komponenten", g: "Seiten", i: "grid" },
       { t: "Grundregeln & Tokens", s: "Farben, Schrift, Abstände, Barrierefreiheit", h: "#/grundlagen", g: "Seiten", i: "swatch" },
+      { t: "Zusammenspiel", s: "GitHub, Cloudflare, Supabase und Claude Code erklärt", h: "#/zusammenspiel", g: "Seiten", i: "stack" },
       { t: "Quellen", s: "Herkunft der Regeln und Icons", h: "#/quellen", g: "Seiten", i: "book" }
     ];
+    WP.pages.zusammenspiel.sections.forEach(function (s) { INDEX.push({ t: s.title, s: "Zusammenspiel", h: "#/zusammenspiel/" + s.id, g: "Zusammenspiel", i: "stack" }); });
     WP.decision.styles.forEach(function (s) { INDEX.push({ t: s.id + " · " + s.name, s: s.question, h: "#/entscheidungshilfe/" + s.id, g: "Stilrichtungen", i: "compass", code: s.id }); });
     ORDER.forEach(function (id) { var c = comp(id); INDEX.push({ t: c.key + " " + c.name, s: stripTags(c.summary), h: "#/k/" + id, g: "Komponenten", i: "grid", extra: c.prefixes.join(" ") + " " + c.category }); });
     Object.keys(WP.codes).forEach(function (code) { var v = WP.codes[code]; INDEX.push({ t: code + " · " + v.title, s: comp(v.comp).name + (v.desc ? " – " + v.desc : ""), h: "#/code/" + code, g: "Varianten", i: "hash", code: code }); });

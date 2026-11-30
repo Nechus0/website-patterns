@@ -11,3 +11,7 @@ Dieses Repository ist eine Pattern-Bibliothek („Website-Patterns“). Inhalte 
 - **Neue Komponente:** auch in `docs/` eine Vorschau `docs/components/<Name>/index.html` anlegen (Vorlage: bestehende Seite) und im Kategorien-Abschnitt der Haupt-`README.md` eintragen.
 - **Pages-Seite** (`docs/index.html` + `docs/assets/`): Texte und Codes kommen aus den Markdown-Dateien. Nach jeder Änderung an `design-system/` (READMEs, Entscheidungshilfe, Grundregeln, Quellen, Tokens) `python3 tools/build-site.py` ausführen und `docs/assets/data.js` mit committen. `data.js` nie von Hand bearbeiten. Gestaltung in `docs/assets/site.css` nur mit Token-Variablen.
 - Kontrast: Text mind. 4.5:1 in Hell **und** Dunkel prüfen.
+- **`stack/README.md`** ist das Nachschlagewerk zum Zusammenspiel von GitHub, Cloudflare, Supabase und Claude Code. Schaubilder stehen dort als ```text-Block direkt nach einer Zeile `<!-- diagram: NAME -->`; die Pages-Seite zeichnet sie als SVG (`DIAGRAMS` in `docs/assets/app.js`). Wird ein Schaubild inhaltlich geändert, Textfassung **und** SVG anpassen.
+
+## Für andere Projekte
+Wer dieses Repository als Referenz liest: Gestaltung → `design-system/README.md` und `00-entscheidungshilfe.md`; Technik und Arbeitsregeln → `stack/README.md` (Abschnitt „Regeln für Claude Code“).

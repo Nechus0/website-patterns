@@ -61,6 +61,7 @@ def md_to_html(md: str) -> str:
     lines = md.splitlines()
     i = 0
     para: list[str] = []
+    diagram = None  # Name aus <!-- diagram: NAME --> für den nächsten Codeblock
 
     def flush() -> None:
         if para:
@@ -72,11 +73,19 @@ def md_to_html(md: str) -> str:
         s = line.strip()
         if not s:
             flush(); i += 1; continue
+        dm = re.match(r"^<!--\s*diagram:\s*([a-z0-9-]+)\s*-->$", s)
+        if dm:
+            flush(); diagram = dm.group(1); i += 1; continue
         if s.startswith("```"):
             flush(); buf = []; i += 1
             while i < len(lines) and not lines[i].strip().startswith("```"):
                 buf.append(lines[i]); i += 1
-            out.append(f"<pre><code>{html.escape(chr(10).join(buf))}</code></pre>")
+            pre = f"<pre><code>{html.escape(chr(10).join(buf))}</code></pre>"
+            if diagram:
+                # Die Seite ersetzt den Textblock durch ein Schaubild; der Text bleibt als Rückfall.
+                pre = f'<figure class="diagram" data-diagram="{diagram}">{pre}</figure>'
+                diagram = None
+            out.append(pre)
             i += 1; continue
         m = re.match(r"^(#{1,4})\s+(.*)$", s)
         if m:
@@ -291,6 +300,7 @@ def main() -> int:
             "entscheidungshilfe": read_page(DS / "00-entscheidungshilfe.md", known),
             "grundregeln": read_page(DS / "00b-grundregeln.md", known),
             "quellen": read_page(DS / "quellen.md", known),
+            "zusammenspiel": read_page(ROOT / "stack" / "README.md", known),
         },
         "tokens": tokens,
         "image": "assets/stilrichtungen.jpg" if has_img else None,
