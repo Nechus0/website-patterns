@@ -1,0 +1,43 @@
+{
+  "v": 3,
+  "assetGroups": {},
+  "blobs": {},
+  "createdOnFiles": {
+    "at": "2026-11-26T11:11:41Z",
+    "v": 1
+  },
+  "docs": {
+    "readme": "project/README.md",
+    "sections": [
+      "project/00-entscheidungshilfe.md",
+      "project/00b-grundregeln.md",
+      "project/01-seitenaufteilung.md",
+      "project/02-header.md",
+      "project/03-hero.md",
+      "project/04-footer.md",
+      "project/05-menues.md",
+      "project/06-navigation.md",
+      "project/07-buttons.md",
+      "project/07b-button-stile.md",
+      "project/08-formulare.md",
+      "project/09-icons.md",
+      "project/09-iconset.md",
+      "project/10-toolbars.md",
+      "project/11-einstellungen.md",
+      "project/12-dialoge.md",
+      "project/13-meldungen.md"
+    ]
+  },
+  "groups": [],
+  "lastChange": {
+    "at": "2026-11-26T20:39:11Z",
+    "by": "Joscha Pocha",
+    "note": "Iconset mit 8 eigenständigen Stilen + Formvarianten (E2), 20 Button-Stile (C2), Entscheidungshilfe mit Stilrichtungen S1–S3, Übersicht als Menü, Grundregeln eigene Seite",
+    "via": "Claude (chat)"
+  },
+  "layout": "files",
+  "libraries": [],
+  "namespace": "WebsitePatterns",
+  "sections": {},
+  "title": "Website-Patterns"
+}

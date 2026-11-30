@@ -1,0 +1,43 @@
+<!doctype html><html lang="de" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>B4_Orientierung</title><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../../bundle.css"><style>body{margin:0;background:var(--surface);}</style><script>try{var t=new URLSearchParams(location.search).get("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script></head><body>
+<!-- @dsCard group="B · Navigation" height=120 width=760 subtitle="Orientierung innerhalb eines Bereichs" -->
+<div class="wp">
+  <div style="display:flex;flex-direction:column;gap:var(--space-4)">
+    <div class="wp-variant">
+      <div class="wp-label"><b class="wp-code">NV-1</b> Breadcrumbs <span>zeigt, wo man in der Hierarchie ist</span></div>
+      <div class="wp-frame auto" style="padding:10px 12px">
+        <nav aria-label="Brotkrumen" style="display:flex;gap:6px;align-items:center;color:var(--ink-muted)"><a style="color:var(--accent);text-decoration:underline">Start</a>›<a style="color:var(--accent);text-decoration:underline">Themen</a>›<a style="color:var(--accent);text-decoration:underline">Gesundheit</a>›<span style="color:var(--ink)" aria-current="page">Aktuelle Seite</span></nav>
+      </div>
+    </div>
+    <div class="wp-variant">
+      <div class="wp-label"><b class="wp-code">NV-2</b> Tabs <span>Ansichten desselben Inhalts wechseln</span></div>
+      <div class="wp-frame auto">
+        <div style="display:flex;gap:16px;padding:0 12px;border-bottom:1px solid var(--border)">
+          <span style="padding:9px 0;color:var(--ink);font-weight:600;border-bottom:2px solid var(--accent);margin-bottom:-1px">Übersicht</span>
+          <span style="padding:9px 0;color:var(--ink-muted)">Details</span>
+          <span style="padding:9px 0;color:var(--ink-muted)">Verlauf</span>
+          <span style="padding:9px 0;color:var(--ink-muted)">Dateien <span class="wp-badge">4</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="wp-grid" style="--cols:2">
+      <div class="wp-variant">
+        <div class="wp-label"><b class="wp-code">NV-3</b> Segmentierter Umschalter <span>2–4 gleichwertige Optionen</span></div>
+        <div class="wp-frame auto" style="padding:10px 12px">
+          <div style="display:inline-flex;border:1px solid var(--border-strong);border-radius:var(--radius-sm);overflow:hidden;align-self:flex-start">
+            <span style="padding:4px 10px;background:var(--accent);color:var(--on-accent);font-weight:600">Liste</span><span style="padding:4px 10px;border-left:1px solid var(--border-strong)">Karten</span><span style="padding:4px 10px;border-left:1px solid var(--border-strong)">Kalender</span>
+          </div>
+        </div>
+      </div>
+      <div class="wp-variant">
+        <div class="wp-label"><b class="wp-code">NV-4</b> Seitennummerierung <span>lange Listen</span></div>
+        <div class="wp-frame auto" style="padding:10px 12px">
+          <div style="display:flex;gap:4px;align-items:center">
+            <span class="wp-btn ghost">‹ Zurück</span><span class="wp-btn quiet">1</span><span class="wp-btn">2</span><span class="wp-btn quiet">3</span><span style="color:var(--ink-muted)">…</span><span class="wp-btn quiet">9</span><span class="wp-btn ghost">Weiter ›</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body></html>

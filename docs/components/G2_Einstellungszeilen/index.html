@@ -1,0 +1,45 @@
+<!doctype html><html lang="de" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>G2_Einstellungszeilen</title><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../../bundle.css"><style>body{margin:0;background:var(--surface);}</style><script>try{var t=new URLSearchParams(location.search).get("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script></head><body>
+<!-- @dsCard group="G · Einstellungen" height=120 width=760 subtitle="Bausteine einer Einstellung – zum Ausprobieren" -->
+<div class="wp">
+  <div style="max-width:560px;display:flex;flex-direction:column;gap:var(--space-2)">
+    <div class="wp-label">Zeilenmuster: Bezeichnung + Hilfetext links, Steuerelement rechts</div>
+    <div class="wp-frame auto" style="font-size:12px;line-height:16px">
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid var(--border)">
+        <div style="flex:1"><b class="wp-code">SC-1</b><b>E-Mail-Benachrichtigungen</b><div class="wp-note">Zusammenfassung einmal pro Woche.</div></div>
+        <button class="wp-toggle on" role="switch" aria-checked="true" aria-label="E-Mail-Benachrichtigungen" style="border:0;cursor:pointer"></button>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid var(--border)">
+        <div style="flex:1"><b class="wp-code">SC-1</b><b>Erinnerungen</b><div class="wp-note">Vor anstehenden Terminen.</div></div>
+        <button class="wp-toggle" role="switch" aria-checked="false" aria-label="Erinnerungen" style="border:0;cursor:pointer"></button>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid var(--border)">
+        <div style="flex:1"><b class="wp-code">SC-2</b><b>Sprache</b><div class="wp-note">Gilt für die gesamte Oberfläche.</div></div>
+        <span class="wp-input" style="width:120px;justify-content:space-between;color:var(--ink)">Deutsch <span>▾</span></span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid var(--border)">
+        <div style="flex:1"><b class="wp-code">SC-3</b><b>Darstellung</b></div>
+        <div style="display:inline-flex;border:1px solid var(--border-strong);border-radius:var(--radius-sm);overflow:hidden" role="radiogroup" aria-label="Darstellung">
+          <span style="padding:3px 9px">Hell</span><span style="padding:3px 9px;border-left:1px solid var(--border-strong)">Dunkel</span><span style="padding:3px 9px;border-left:1px solid var(--border-strong);background:var(--accent);color:var(--on-accent);font-weight:600">System</span>
+        </div>
+      </div>
+      <div style="padding:10px 12px;background:var(--surface-subtle)">
+        <b class="wp-code">SC-4</b><b style="color:var(--danger)">Gefahrenzone</b>
+        <div style="display:flex;align-items:center;gap:12px;margin-top:6px">
+          <div style="flex:1" class="wp-note">Konto und alle Daten dauerhaft löschen. Kann nicht rückgängig gemacht werden.</div>
+          <span class="wp-btn danger">Konto löschen …</span>
+        </div>
+      </div>
+    </div>
+    <div class="wp-note">Schalter wirken sofort (kein Speichern-Button nötig). Die Schalter oben lassen sich anklicken.</div>
+  </div>
+</div>
+<script>
+  document.querySelectorAll('button.wp-toggle').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var on = b.classList.toggle('on');
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+  });
+</script>
+
+</body></html>

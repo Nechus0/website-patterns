@@ -1,0 +1,36 @@
+<!-- @dsCard height=288 -->
+<style>
+  html, body { margin: 0; }
+  .cv { position: relative; width: 960px; height: 288px; background: var(--surface); font-family: var(--font-sans); overflow: hidden; }
+  .cv svg { position: absolute; inset: 0; }
+  .cv rect { rx: var(--radius-md); }
+  .ink { fill: var(--ink); }
+  .acc { fill: var(--accent); }
+  .accs { fill: var(--accent-subtle); stroke: var(--accent); stroke-width: 1; }
+  .gray { fill: var(--border); }
+  .txt { position: absolute; left: 40px; bottom: 36px; max-width: 440px; }
+  .name { font-size: 80px; line-height: .95; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin: 0; }
+  .tag { margin: 16px 0 0; font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+</style>
+<div class="cv">
+  <svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+    <!-- blocks: ink (2x2 + 1), accent (2-wide), accent-subtle (2), border-grey tiles; 64px tiles = space-4 x 4, gap space-3 (12px)
+         arrangement: modular grid right of x=480, wireframe-like, some tiles merged two-wide
+         pattern row: "geometric, modular, dense UI" - the library is about page building blocks, so tiles read as layout regions
+         scales: gap space-3, tile 4 x space-4, corners radius-md -->
+    <rect class="ink" x="496" y="24" width="140" height="140"/>
+    <rect class="gray" x="648" y="24" width="64" height="64"/>
+    <rect class="acc" x="724" y="24" width="140" height="64"/>
+    <rect class="gray" x="876" y="24" width="64" height="64"/>
+    <rect class="accs" x="648" y="100" width="64" height="64"/>
+    <rect class="gray" x="724" y="100" width="64" height="64"/>
+    <rect class="gray" x="800" y="100" width="140" height="140"/>
+    <rect class="gray" x="496" y="176" width="64" height="64"/>
+    <rect class="accs" x="572" y="176" width="140" height="64"/>
+    <rect class="ink" x="724" y="176" width="64" height="64"/>
+  </svg>
+  <div class="txt">
+    <p class="name">Website-<br>Patterns</p>
+    <p class="tag">Bausteine für Seiten, Navigation und Einstellungen.</p>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+<!doctype html><html lang="de" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>D2_Auswahlfelder</title><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../../bundle.css"><style>body{margin:0;background:var(--surface);}</style><script>try{var t=new URLSearchParams(location.search).get("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script></head><body>
+<!-- @dsCard group="D · Formulare" height=120 width=760 subtitle="Auswahl: Radio-Gruppe und Checkboxen" -->
+<style>
+  .f { display:flex; flex-direction:column; gap:4px; }
+  .f label, .f legend { font-size:12px; font-weight:600; color:var(--ink); padding:0; }
+  .f .hint { font-size:11px; color:var(--ink-muted); }
+  .f input, .f select, .f textarea { font:inherit; font-size:12px; color:var(--ink); background:var(--surface); border:1px solid var(--border-strong); border-radius:var(--radius-sm); padding:6px 8px; }
+  .f input:focus, .f select:focus, .f textarea:focus { outline:2px solid var(--accent); outline-offset:1px; }
+  .opt { display:flex; gap:6px; align-items:center; font-size:12px; }
+  .opt input { accent-color: var(--accent); margin:0; }
+  fieldset { border:0; margin:0; padding:0; }
+</style>
+<div class="wp">
+  <div class="wp-grid" style="--cols:2;gap:var(--space-6)">
+    <fieldset class="f"><legend><b class="wp-code">FF-5</b>Wie möchten Sie kontaktiert werden?</legend><span class="hint">Eine Option wählen.</span>
+      <label class="opt" style="font-weight:400"><input type="radio" name="k" checked> E-Mail</label>
+      <label class="opt" style="font-weight:400"><input type="radio" name="k"> Telefon</label>
+      <label class="opt" style="font-weight:400"><input type="radio" name="k"> Post</label>
+    </fieldset>
+    <fieldset class="f"><legend><b class="wp-code">FF-6</b>Interessen</legend><span class="hint">Mehrere möglich.</span>
+      <label class="opt" style="font-weight:400"><input type="checkbox" checked> Veranstaltungen</label>
+      <label class="opt" style="font-weight:400"><input type="checkbox"> Newsletter</label>
+      <label class="opt" style="font-weight:400"><input type="checkbox"> Presse</label>
+    </fieldset>
+  </div>
+  <div class="wp-note" style="margin-top:14px;border-top:1px solid var(--border);padding-top:8px">Radio = genau eine Option · Checkbox = mehrere · Ein/Aus-Schalter für sofort wirksame Einstellungen: siehe G2 (SC-1).</div>
+</div>
+
+</body></html>

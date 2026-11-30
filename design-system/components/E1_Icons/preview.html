@@ -1,0 +1,63 @@
+<!-- @dsCard group="E · Icons" height=120 width=760 subtitle="Icon-Stile, Größen und Beschriftung" -->
+<style>
+  .ic-row { display:flex; gap:14px; align-items:center; color:var(--ink); }
+  .ic-row svg { width:20px; height:20px; }
+  .fill { fill: currentColor; stroke: none; }
+  .sz { display:flex; gap:18px; align-items:flex-end; }
+  .sz div { display:flex; flex-direction:column; align-items:center; gap:4px; font-size:10px; color:var(--ink-muted); }
+</style>
+<div class="wp">
+  <div class="wp-grid" style="--cols:2;gap:var(--space-6)">
+    <div class="wp-variant">
+      <div class="wp-label"><b class="wp-code">IC-1</b> Linien-Icons <span>Standard für UI</span></div>
+      <div class="wp-frame auto" style="padding:12px">
+        <div class="ic-row">
+          <svg class="wp-ic" viewBox="0 0 16 16"><path d="M2 7 8 2l6 5v7H2z"/></svg>
+          <svg class="wp-ic" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>
+          <svg class="wp-ic" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg>
+          <svg class="wp-ic" viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="2.8"/><path d="M2.5 14.5a5.5 5.5 0 0 1 11 0"/></svg>
+          <svg class="wp-ic" viewBox="0 0 16 16"><path d="M4 11V7a4 4 0 0 1 8 0v4l1 1H3zM6.5 13.5a1.5 1.5 0 0 0 3 0"/></svg>
+          <svg class="wp-ic" viewBox="0 0 16 16"><path d="M2.5 3.5h11v7h-6l-3 3v-3h-2z"/></svg>
+        </div>
+      </div>
+      <div class="wp-note">Eine Strichstärke für alle Icons; ruhig, passt zu Text.</div>
+    </div>
+    <div class="wp-variant">
+      <div class="wp-label"><b class="wp-code">IC-2</b> Gefüllt für „aktiv“ <span>Linie ↔ Fläche</span></div>
+      <div class="wp-frame auto" style="padding:12px">
+        <div class="ic-row">
+          <span style="display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--ink-muted);font-size:10px"><svg class="wp-ic" viewBox="0 0 16 16"><path d="M2 7 8 2l6 5v7H2z"/></svg>inaktiv</span>
+          <span style="display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--accent);font-size:10px;font-weight:700"><svg viewBox="0 0 16 16"><path class="fill" d="M2 7 8 2l6 5v7H2z"/></svg>aktiv</span>
+          <span class="wp-sep" style="height:26px"></span>
+          <span style="display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--ink-muted);font-size:10px"><svg class="wp-ic" viewBox="0 0 16 16"><path d="M8 13.5S2 10 2 6a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 4-6 7.5-6 7.5z"/></svg>Merken</span>
+          <span style="display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--accent);font-size:10px;font-weight:700"><svg viewBox="0 0 16 16"><path class="fill" d="M8 13.5S2 10 2 6a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 4-6 7.5-6 7.5z"/></svg>Gemerkt</span>
+        </div>
+      </div>
+      <div class="wp-note">Gleiches Icon, gefüllt = gewählt. Immer zusätzlich Farbe/Text.</div>
+    </div>
+    <div class="wp-variant">
+      <div class="wp-label"><b class="wp-code">IC-3</b> Icon + Text <span>Navigation, Buttons</span></div>
+      <div class="wp-frame auto" style="padding:12px;flex-direction:row;gap:8px;align-items:center">
+        <span class="wp-btn ghost" style="height:28px"><svg class="wp-ic" viewBox="0 0 16 16"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11"/></svg>Herunterladen</span>
+        <span class="wp-item on" style="height:28px"><svg class="wp-ic" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12"/></svg>Termine</span>
+      </div>
+      <div class="wp-note">Icon links vom Text, Abstand space-1/space-2, gleiche Farbe wie Text.</div>
+    </div>
+    <div class="wp-variant">
+      <div class="wp-label"><b class="wp-code">IC-4</b> Nur Icon + Tooltip <span>Toolbars, wenig Platz</span></div>
+      <div class="wp-frame auto" style="padding:12px 12px 30px;flex-direction:row;gap:4px;position:relative">
+        <button class="wp-iconbtn on" aria-label="Fett" style="font-weight:800">B</button>
+        <button class="wp-iconbtn" aria-label="Link einfügen"><svg class="wp-ic" viewBox="0 0 16 16"><path d="M7 9a3 3 0 0 0 4.2 0l2-2a3 3 0 0 0-4.2-4.2l-.7.7M9 7a3 3 0 0 0-4.2 0l-2 2A3 3 0 0 0 7 13.2l.7-.7"/></svg></button>
+        <span style="position:absolute;left:40px;top:40px;background:var(--ink);color:var(--surface);padding:2px 7px;border-radius:var(--radius-sm);font-size:10px">Link einfügen (Strg+K)</span>
+      </div>
+      <div class="wp-note">Unbekannte Icons immer mit Tooltip und aria-label.</div>
+    </div>
+  </div>
+  <div class="wp-label" style="margin-top:var(--space-6)">Größen</div>
+  <div class="sz" style="margin-top:8px">
+    <div><svg class="wp-ic" viewBox="0 0 16 16" style="width:16px;height:16px"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>16 px · im Text, Toolbar</div>
+    <div><svg class="wp-ic" viewBox="0 0 16 16" style="width:20px;height:20px"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>20 px · Navigation</div>
+    <div><svg class="wp-ic" viewBox="0 0 16 16" style="width:24px;height:24px"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>24 px · Tab-Leiste mobil</div>
+    <div><svg class="wp-ic" viewBox="0 0 16 16" style="width:40px;height:40px;stroke-width:1.2"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>40 px+ · leere Zustände</div>
+  </div>
+</div>

@@ -1,0 +1,41 @@
+<!-- @dsCard group="A · Seitenaufbau" height=120 width=760 subtitle="Grundgerüst für Web-Apps und Dashboards" -->
+<div class="wp">
+  <div class="wp-grid" style="--cols:2">
+    <div class="wp-variant">
+      <div class="wp-label"><b class="wp-code">AS-1</b> Kopfzeile + Seitenleiste <span>klassische Web-App</span></div>
+      <div class="wp-frame" style="--h:200px">
+        <div class="wp-hdr"><span class="wp-logo">App</span><span class="wp-spacer"></span><span class="wp-input" style="width:100px"><svg class="wp-ic" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>Suche</span><button class="wp-iconbtn" aria-label="Benachrichtigungen"><svg class="wp-ic" viewBox="0 0 16 16"><path d="M4 11V7a4 4 0 0 1 8 0v4l1 1H3zM6.5 13.5a1.5 1.5 0 0 0 3 0"/></svg></button><span class="wp-avatar"></span></div>
+        <div style="flex:1;display:flex;min-height:0">
+          <div class="wp-side" style="width:26%"><a class="on">Übersicht</a><a>Projekte</a><a>Termine</a><a>Berichte</a><span class="wp-spacer"></span><a>Einstellungen</a></div>
+          <div style="flex:1;padding:10px;display:flex;flex-direction:column;gap:8px;background:var(--surface)">
+            <div style="display:flex;align-items:center;gap:6px"><div class="wp-line strong" style="--w:30%"></div><span class="wp-spacer"></span><span class="wp-btn">Neu</span></div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px"><div class="wp-card" style="height:36px"></div><div class="wp-card" style="height:36px"></div><div class="wp-card" style="height:36px"></div></div>
+            <div class="wp-card" style="flex:1"></div>
+          </div>
+        </div>
+      </div>
+      <div class="wp-note">Links Produkt, rechts global: Suche → Hinweise → Konto.</div>
+    </div>
+
+    <div class="wp-variant">
+      <div class="wp-label"><b class="wp-code">AS-2</b> Schmale Icon-Leiste (Rail) <span>viel Platz für Inhalt</span></div>
+      <div class="wp-frame" style="--h:200px">
+        <div style="flex:1;display:flex;min-height:0">
+          <div class="wp-side" style="width:42px;align-items:center;padding:8px 0;gap:6px">
+            <span class="wp-logo" style="font-size:0"></span>
+            <button class="wp-iconbtn on" aria-label="Übersicht"><svg class="wp-ic" viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg></button>
+            <button class="wp-iconbtn" aria-label="Kalender"><svg class="wp-ic" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg></button>
+            <button class="wp-iconbtn" aria-label="Dokumente"><svg class="wp-ic" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4zM9 1.5v3h3"/></svg></button>
+            <span class="wp-spacer"></span>
+            <button class="wp-iconbtn" aria-label="Einstellungen"><svg class="wp-ic" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"/></svg></button>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+            <div class="wp-hdr"><b>Übersicht</b><span class="wp-spacer"></span><span class="wp-avatar"></span></div>
+            <div style="flex:1;padding:10px;display:grid;grid-template-columns:2fr 1fr;gap:6px"><div class="wp-card"></div><div class="wp-card"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="wp-note">Icons brauchen Tooltips oder ausklappbare Beschriftung.</div>
+    </div>
+  </div>
+</div>

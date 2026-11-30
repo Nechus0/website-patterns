@@ -1,0 +1,55 @@
+<!doctype html><html lang="de" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>F1_Toolbar</title><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../../bundle.css"><style>body{margin:0;background:var(--surface);}</style><script>try{var t=new URLSearchParams(location.search).get("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script></head><body>
+<!-- @dsCard group="F · Toolbars" height=120 width=760 subtitle="Werkzeugleisten für Aktionen" -->
+<div class="wp">
+  <div style="display:flex;flex-direction:column;gap:var(--space-4)">
+    <div class="wp-variant">
+      <div class="wp-label"><b class="wp-code">TB-1</b> Editor-Toolbar mit Gruppen <span>Icons gruppiert, Trennlinien, Überlauf-Menü</span></div>
+      <div class="wp-frame auto">
+        <div style="display:flex;align-items:center;gap:2px;padding:4px 8px;border-bottom:1px solid var(--border);background:var(--surface-subtle)">
+          <button class="wp-iconbtn" aria-label="Rückgängig"><svg class="wp-ic" viewBox="0 0 16 16"><path d="M5 4 2 7l3 3M2 7h8a4 4 0 0 1 0 8H8"/></svg></button>
+          <button class="wp-iconbtn" aria-label="Wiederholen"><svg class="wp-ic" viewBox="0 0 16 16"><path d="m11 4 3 3-3 3M14 7H6a4 4 0 0 0 0 8h2"/></svg></button>
+          <span class="wp-sep"></span>
+          <span class="wp-input" style="height:22px;width:86px;justify-content:space-between">Absatz <span>▾</span></span>
+          <span class="wp-sep"></span>
+          <button class="wp-iconbtn on" aria-label="Fett" style="font-weight:800">B</button>
+          <button class="wp-iconbtn" aria-label="Kursiv" style="font-style:italic;font-family:serif">I</button>
+          <button class="wp-iconbtn" aria-label="Link"><svg class="wp-ic" viewBox="0 0 16 16"><path d="M7 9a3 3 0 0 0 4.2 0l2-2a3 3 0 0 0-4.2-4.2l-.7.7M9 7a3 3 0 0 0-4.2 0l-2 2A3 3 0 0 0 7 13.2l.7-.7"/></svg></button>
+          <span class="wp-sep"></span>
+          <button class="wp-iconbtn" aria-label="Liste"><svg class="wp-ic" viewBox="0 0 16 16"><path d="M6 4h8M6 8h8M6 12h8M2.5 4h.1M2.5 8h.1M2.5 12h.1"/></svg></button>
+          <button class="wp-iconbtn" aria-label="Bild einfügen"><svg class="wp-ic" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1.5"/><circle cx="6" cy="6.5" r="1.2"/><path d="m2.5 12 3.5-3.5 3 3 2-2 2.5 2.5"/></svg></button>
+          <span class="wp-spacer"></span>
+          <button class="wp-iconbtn" aria-label="Weitere Aktionen"><svg class="wp-ic" viewBox="0 0 16 16"><path d="M3.5 8h.1M8 8h.1M12.5 8h.1"/></svg></button>
+          <span class="wp-btn">Speichern</span>
+        </div>
+        <div style="padding:12px;display:flex;flex-direction:column;gap:6px"><div class="wp-line strong" style="--w:40%"></div><div class="wp-line" style="--w:95%"></div><div class="wp-line" style="--w:85%"></div></div>
+      </div>
+    </div>
+    <div class="wp-grid" style="--cols:2">
+      <div class="wp-variant">
+        <div class="wp-label"><b class="wp-code">TB-2</b> Seitenkopf mit Aktionen <span>Titel links, Aktionen rechts</span></div>
+        <div class="wp-frame auto" style="padding:10px 12px">
+          <div style="display:flex;align-items:center;gap:6px">
+            <div style="display:flex;flex-direction:column;gap:2px"><b style="font-size:13px">Projektbericht</b><span class="wp-note" style="white-space:nowrap">Zuletzt bearbeitet vor 2 Std.</span></div>
+            <span class="wp-spacer"></span>
+            <span class="wp-btn quiet">Teilen</span><span class="wp-btn ghost">Exportieren</span><span class="wp-btn">Veröffentlichen</span>
+          </div>
+        </div>
+        <div class="wp-note">Genau eine Primäraktion; seltene Aktionen ins „⋯“-Menü.</div>
+      </div>
+      <div class="wp-variant">
+        <div class="wp-label"><b class="wp-code">TB-3</b> Schwebende Toolbar <span>erscheint bei Auswahl</span></div>
+        <div class="wp-frame auto" style="padding:12px;align-items:center;background:var(--surface-subtle)">
+          <div style="display:inline-flex;align-items:center;gap:2px;padding:3px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-overlay)">
+            <button class="wp-iconbtn" aria-label="Kommentieren"><svg class="wp-ic" viewBox="0 0 16 16"><path d="M2.5 3.5h11v7h-6l-3 3v-3h-2z"/></svg></button>
+            <button class="wp-iconbtn" aria-label="Kopieren"><svg class="wp-ic" viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button>
+            <span class="wp-sep"></span>
+            <button class="wp-iconbtn" aria-label="Löschen" style="color:var(--danger)"><svg class="wp-ic" viewBox="0 0 16 16"><path d="M2.5 4h11M6 4V2.5h4V4M4 4l.7 9.5h6.6L12 4"/></svg></button>
+          </div>
+        </div>
+        <div class="wp-note">Kontextbezogen, wenige Aktionen, nah am ausgewählten Objekt.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body></html>

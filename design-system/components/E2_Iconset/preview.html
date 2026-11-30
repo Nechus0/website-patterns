@@ -1,0 +1,148 @@
+<!-- @dsCard group="E · Icons" height=120 width=760 subtitle="116 Icons in 8 eigenständigen Stilen + Formvarianten pro Bedeutung" -->
+<style>
+  .is-h { font-size:13px; font-weight:700; margin:18px 0 8px; display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+  .is-h span { font-weight:400; font-size:12px; color:var(--ink-muted); }
+  .is-sets { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
+  .is-set { font:inherit; text-align:left; border:1px solid var(--border-strong); border-radius:var(--radius-md); background:var(--surface); color:var(--ink); padding:8px 9px; cursor:pointer; display:flex; flex-direction:column; gap:5px; }
+  .is-set[aria-pressed="true"] { border:2px solid var(--accent); padding:7px 8px; background:var(--accent-subtle); }
+  .is-set .t { font-size:12.5px; font-weight:700; display:flex; align-items:center; gap:2px; }
+  .is-set .d { font-size:10.5px; line-height:13px; color:var(--ink-muted); }
+  .is-set .s { display:flex; gap:8px; color:var(--ink); }
+  .is-set .s svg { width:18px; height:18px; }
+  .is-bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:10px; }
+  .is-seg { display:inline-flex; border:1px solid var(--border-strong); border-radius:var(--radius-sm); overflow:hidden; }
+  .is-seg button { font:inherit; font-size:12px; border:0; border-left:1px solid var(--border-strong); background:var(--surface); color:var(--ink); padding:5px 9px; cursor:pointer; }
+  .is-seg button:first-child { border-left:0; }
+  .is-seg button[aria-pressed="true"] { background:var(--accent); color:var(--on-accent); font-weight:600; }
+  .is-search { font:inherit; font-size:12px; color:var(--ink); background:var(--surface); border:1px solid var(--border-strong); border-radius:var(--radius-sm); padding:5px 8px; width:160px; }
+  .is-note { font-size:11.5px; color:var(--ink-muted); }
+  .is-cmp { width:100%; border-collapse:collapse; font-size:11px; }
+  .is-cmp th, .is-cmp td { border-top:1px solid var(--border); padding:6px 4px; text-align:center; }
+  .is-cmp th { font-weight:600; background:var(--surface-subtle); font-size:10.5px; border-top:0; }
+  .is-cmp td:first-child, .is-cmp th:first-child { text-align:left; padding-left:8px; color:var(--ink-muted); }
+  .is-cmp svg { width:22px; height:22px; }
+  .is-cmpwrap { border:1px solid var(--border); border-radius:var(--radius-md); overflow:hidden; }
+  .is-alts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px 16px; }
+  .is-alt { display:flex; align-items:center; gap:6px; border-bottom:1px solid var(--border); padding:4px 0; }
+  .is-alt .lab { width:150px; font-size:12px; display:flex; align-items:center; }
+  .is-alt .opt { display:flex; flex-direction:column; align-items:center; gap:1px; font-size:9.5px; color:var(--ink-muted); padding:3px 6px; }
+  .is-alt .opt svg { width:22px; height:22px; color:var(--ink); }
+  .is-cat { margin:14px 0 6px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-muted); }
+  .is-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(84px,1fr)); gap:6px; }
+  .is-tile { border:1px solid var(--border); border-radius:var(--radius-sm); background:var(--surface); padding:10px 4px 6px; display:flex; flex-direction:column; align-items:center; gap:6px; font:inherit; color:var(--ink); cursor:pointer; }
+  .is-tile:hover { border-color:var(--accent); }
+  .is-tile.fb { border-style:dashed; }
+  .is-tile.fb svg { opacity:.55; }
+  .is-tile svg { width:var(--is,24px); height:var(--is,24px); }
+  .is-tile .de { font-size:10.5px; line-height:13px; text-align:center; }
+  .is-tile .en { font-family:var(--font-mono); font-size:9px; color:var(--ink-muted); text-align:center; word-break:break-all; }
+  .is-info { margin-top:10px; padding:8px 10px; border:1px solid var(--border); border-radius:var(--radius-md); background:var(--surface-subtle); font-size:12px; display:flex; gap:10px; align-items:center; min-height:40px; }
+  .is-info svg { width:24px; height:24px; flex-shrink:0; }
+  .is-info code { font-family:var(--font-mono); }
+</style>
+<div class="wp" id="is-root">
+  <div class="wp-label">Iconset <span>Acht eigenständige Icon-Stile mit denselben 116 Bedeutungen – Stil wählen, Icon anklicken für Name und Quelle</span></div>
+
+  <div class="is-h">1 · Stil wählen <span>jede Familie hat ihre eigene Formensprache</span></div>
+  <div class="is-sets" id="is-sets"><div class="is-note">Icons werden geladen …</div></div>
+  <div class="is-bar">
+    <span class="is-note" id="is-wlab">Strichstärke (nur Phosphor):</span>
+    <div class="is-seg" id="is-w"></div>
+    <div class="is-seg" id="is-s"></div>
+    <input class="is-search" id="is-q" type="search" placeholder="Icon suchen …" aria-label="Icon suchen">
+  </div>
+
+  <div class="is-h">2 · Stile vergleichen <span>gleiche Bedeutung, acht Formensprachen</span></div>
+  <div class="is-cmpwrap"><table class="is-cmp" id="is-cmp"></table></div>
+
+  <div class="is-h">3 · Formvarianten <span>eine Bedeutung, verschiedene Symbole – z. B. Menü als Linien oder Punkte (Code IV-1a … d)</span></div>
+  <div class="is-alts" id="is-alts"></div>
+
+  <div class="is-h">4 · Alle Icons im gewählten Stil</div>
+  <div class="is-info" id="is-info">Icon anklicken, um Bedeutung, Namen im Paket und Code zu sehen.</div>
+  <div id="is-list"></div>
+</div>
+<script>
+(function () {
+  var FILES = ["meta","phosphor","lucide","tabler","hero","iconoir","bootstrap","material","sharp"];
+  var WEIGHTS = [["thin","Thin"],["light","Light"],["regular","Regular"],["bold","Bold"],["fill","Fill"],["duotone","Duotone"]];
+  var SIZES = [16, 20, 24, 32];
+  var st = { set: "phosphor", w: "regular", s: 24, q: "" };
+  var M, S;
+  function setOf(k) { for (var i = 0; i < M.sets.length; i++) if (M.sets[i].key === k) return M.sets[i]; }
+  function ph(name, w) { var p = S.phosphor.svg[name]; return p ? '<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">' + p[w || "regular"] + '</svg>' : ""; }
+  function icon(name, key, w) {
+    key = key || st.set;
+    if (key === "phosphor") return ph(name, w || st.w);
+    if (!S[key].svg[name]) return ph(name, "regular");
+    return '<svg ' + setOf(key).attrs + ' aria-hidden="true">' + S[key].svg[name] + '</svg>';
+  }
+  function has(name, key) { return key === "phosphor" || !!S[key].svg[name]; }
+  function renderSets() {
+    document.getElementById("is-sets").innerHTML = M.sets.map(function (x) {
+      return '<button type="button" class="is-set" data-set="' + x.key + '" aria-pressed="' + (x.key === st.set) + '"><span class="t"><b class="wp-code">' + x.code + '</b> ' + x.name + '</span><span class="s">' +
+        ["list","gear","bell","heart","trash"].map(function (n) { return icon(n, x.key, "regular"); }).join("") + '</span><span class="d">' + x.desc + '</span></button>';
+    }).join("");
+    var isPh = st.set === "phosphor";
+    document.getElementById("is-wlab").style.display = isPh ? "" : "none";
+    var wEl = document.getElementById("is-w");
+    wEl.style.display = isPh ? "" : "none";
+    wEl.innerHTML = WEIGHTS.map(function (w) { return '<button type="button" data-w="' + w[0] + '" aria-pressed="' + (w[0] === st.w) + '">' + w[1] + '</button>'; }).join("");
+    document.getElementById("is-s").innerHTML = SIZES.map(function (s) { return '<button type="button" data-s="' + s + '" aria-pressed="' + (s === st.s) + '">' + s + ' px</button>'; }).join("");
+  }
+  function renderCmp() {
+    var rows = [["list","Menü"],["house","Startseite"],["gear","Einstellungen"],["user","Person"],["calendar","Kalender"],["trash","Löschen"],["warning","Warnung"]];
+    var h = '<tr><th>Bedeutung</th>' + M.sets.map(function (x) { return '<th>' + x.code + '<br>' + x.name.replace("Material ", "M. ").replace(" Icons", "") + '</th>'; }).join("") + '</tr>';
+    rows.forEach(function (r) { h += '<tr><td>' + r[1] + '</td>' + M.sets.map(function (x) { return '<td>' + icon(r[0], x.key, "regular") + '</td>'; }).join("") + '</tr>'; });
+    document.getElementById("is-cmp").innerHTML = h;
+  }
+  function renderAlts() {
+    var w = st.set === "phosphor" ? st.w : "regular";
+    document.getElementById("is-alts").innerHTML = M.alts.map(function (a) {
+      return '<div class="is-alt"><span class="lab"><b class="wp-code">' + a[0] + '</b>' + a[1] + '</span>' + a[2].map(function (n, i) {
+        return '<span class="opt" title="' + a[0] + "abcd"[i] + ' · ' + n + '">' + ph(n, w) + "abcd"[i] + '</span>';
+      }).join("") + '</div>';
+    }).join("");
+  }
+  function renderList() {
+    var q = st.q.trim().toLowerCase(), out = "", n = 0, fb = 0;
+    M.cats.forEach(function (c) {
+      var items = c[1].filter(function (it) { return !q || it[0].indexOf(q) > -1 || it[1].toLowerCase().indexOf(q) > -1; });
+      if (!items.length) return;
+      n += items.length;
+      out += '<div class="is-cat">' + c[0] + ' · ' + items.length + '</div><div class="is-grid">' + items.map(function (it) {
+        var ok = has(it[0], st.set); if (!ok) fb++;
+        var src = st.set === "phosphor" ? it[0] : (M.src[st.set][it[0]] || "");
+        return '<button type="button" class="is-tile' + (ok ? "" : " fb") + '" data-n="' + it[0] + '" data-de="' + it[1] + '" data-src="' + src + '" title="' + it[1] + (ok ? "" : " – nicht im Set, Ersatz aus Phosphor") + '">' + icon(it[0]) + '<span class="de">' + it[1] + '</span><span class="en">' + (ok ? src : "Ersatz") + '</span></button>';
+      }).join("") + '</div>';
+    });
+    var list = document.getElementById("is-list");
+    list.innerHTML = (fb ? '<div class="is-note" style="margin-top:8px">Gestrichelt: in diesem Stil nicht vorhanden (' + fb + '), ersetzt durch Phosphor.</div>' : '') + (n ? out : '<div class="is-note">Kein Icon gefunden.</div>');
+    list.style.setProperty("--is", st.s + "px");
+  }
+  function start() {
+    M = window.WP_ICONMETA; S = window.WP_ICONSETS;
+    document.getElementById("is-root").addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.set) { st.set = b.dataset.set; renderSets(); renderAlts(); renderList(); }
+      else if (b.dataset.w) { st.w = b.dataset.w; renderSets(); renderAlts(); renderList(); }
+      else if (b.dataset.s) { st.s = +b.dataset.s; renderSets(); renderList(); }
+      else if (b.dataset.n) {
+        var x = setOf(st.set), ok = has(b.dataset.n, st.set);
+        document.getElementById("is-info").innerHTML = icon(b.dataset.n) + '<span><b>' + b.dataset.de + '</b> · <b class="wp-code">' + x.code + '</b>' + x.name + (st.set === "phosphor" ? ' ' + st.w : '') + ' · Name im Paket: <code>' + (ok ? b.dataset.src : b.dataset.n + ' (Phosphor-Ersatz)') + '</code></span>';
+      }
+    });
+    document.getElementById("is-q").addEventListener("input", function (e) { st.q = e.target.value; renderList(); });
+    renderSets(); renderCmp(); renderAlts(); renderList();
+  }
+  var i = 0;
+  (function next() {
+    if (i >= FILES.length) return start();
+    var s = document.createElement("script");
+    s.src = "./icons-" + FILES[i++] + ".js";
+    s.onload = next;
+    s.onerror = function () { document.getElementById("is-sets").innerHTML = '<div class="is-note">Icon-Daten konnten nicht geladen werden.</div>'; };
+    document.head.appendChild(s);
+  })();
+})();
+</script>

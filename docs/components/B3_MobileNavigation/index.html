@@ -1,0 +1,45 @@
+<!doctype html><html lang="de" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>B3_MobileNavigation</title><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../../bundle.css"><style>body{margin:0;background:var(--surface);}</style><script>try{var t=new URLSearchParams(location.search).get("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script></head><body>
+<!-- @dsCard group="B · Navigation" height=120 width=760 subtitle="Navigation auf kleinen Bildschirmen" -->
+<div class="wp">
+  <div class="wp-grid" style="--cols:3">
+    <div class="wp-variant">
+      <div class="wp-label"><b class="wp-code">MB-1</b> Hamburger + Drawer</div>
+      <div class="wp-frame" style="--h:260px;width:150px">
+        <div class="wp-hdr"><button class="wp-iconbtn" aria-label="Menü schließen"><svg class="wp-ic" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></button><span class="wp-logo">Logo</span></div>
+        <div style="flex:1;display:flex;min-height:0">
+          <div class="wp-side" style="width:78%;border-right:1px solid var(--border);background:var(--surface)"><a class="on">Start</a><a>Angebot ▸</a><a>Über uns</a><a>Kontakt</a><span class="wp-spacer"></span><span class="wp-btn">Termin buchen</span></div>
+          <div style="flex:1;background:var(--scrim)"></div>
+        </div>
+      </div>
+      <div class="wp-note">Für Websites mit vielen Punkten; Icon mit Rahmen oder „Menü“-Text gut auffindbar.</div>
+    </div>
+    <div class="wp-variant">
+      <div class="wp-label"><b class="wp-code">MB-2</b> Untere Tab-Leiste</div>
+      <div class="wp-frame" style="--h:260px;width:150px">
+        <div class="wp-hdr center"><b>Termine</b></div>
+        <div style="flex:1;padding:8px;display:flex;flex-direction:column;gap:6px"><div class="wp-card" style="height:36px"></div><div class="wp-card" style="height:36px"></div><div class="wp-card" style="height:36px"></div></div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border);padding:5px 0;font-size:9px;text-align:center;color:var(--ink-muted)">
+          <span style="display:flex;flex-direction:column;align-items:center;gap:2px"><svg class="wp-ic" viewBox="0 0 16 16"><path d="M2 7 8 2l6 5v7H2z"/></svg>Start</span>
+          <span style="display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--accent);font-weight:700"><svg class="wp-ic" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12"/></svg>Termine</span>
+          <span style="display:flex;flex-direction:column;align-items:center;gap:2px"><svg class="wp-ic" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>Suche</span>
+          <span style="display:flex;flex-direction:column;align-items:center;gap:2px"><svg class="wp-ic" viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="2.8"/><path d="M2.5 14.5a5.5 5.5 0 0 1 11 0"/></svg>Profil</span>
+        </div>
+      </div>
+      <div class="wp-note">Für Apps mit 3–5 Hauptbereichen; immer sichtbar, Daumen-erreichbar.</div>
+    </div>
+    <div class="wp-variant">
+      <div class="wp-label"><b class="wp-code">MB-3</b> Vollbild-Menü</div>
+      <div class="wp-frame" style="--h:260px;width:150px">
+        <div class="wp-hdr"><span class="wp-logo">Logo</span><span class="wp-spacer"></span><button class="wp-iconbtn" aria-label="Menü schließen"><svg class="wp-ic" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+        <div style="flex:1;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:14px;font-weight:700">
+          <span>Start</span><span style="color:var(--accent)">Angebot</span><span>Über uns</span><span>Kontakt</span>
+          <span class="wp-spacer"></span>
+          <span style="font-size:11px;font-weight:400;color:var(--ink-muted)">Impressum · Datenschutz</span>
+        </div>
+      </div>
+      <div class="wp-note">Für kleine Websites mit wenigen Seiten; große, gut tippbare Ziele.</div>
+    </div>
+  </div>
+</div>
+
+</body></html>

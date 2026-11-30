@@ -1,0 +1,60 @@
+<!-- @dsCard group="G · Einstellungen" height=120 width=760 subtitle="Aufbau von Einstellungsseiten" -->
+<div class="wp">
+  <div class="wp-grid" style="--cols:2">
+    <div class="wp-variant">
+      <div class="wp-label"><b class="wp-code">ST-1</b> Kategorien links, Formular rechts <span>Desktop-Standard</span></div>
+      <div class="wp-frame" style="--h:200px;flex-direction:row">
+        <div class="wp-side" style="width:34%">
+          <b style="padding:4px 6px">Einstellungen</b>
+          <a class="on">Profil</a><a>Konto</a><a>Benachrichtigungen</a><a>Datenschutz</a><a>Darstellung</a>
+        </div>
+        <div style="flex:1;padding:12px;display:flex;flex-direction:column;gap:8px">
+          <b style="font-size:13px">Profil</b>
+          <span class="wp-note" style="margin-top:-4px">Wie andere dich sehen.</span>
+          <div style="display:flex;gap:8px;align-items:center"><span class="wp-avatar" style="width:28px;height:28px"></span><span class="wp-btn ghost">Bild ändern</span></div>
+          <div class="wp-input">Name</div><div class="wp-input">E-Mail</div>
+          <span class="wp-btn" style="align-self:flex-start">Speichern</span>
+        </div>
+      </div>
+    </div>
+    <div class="wp-variant">
+      <div class="wp-label"><b class="wp-code">ST-2</b> Übersichtsliste mit Status <span>Mobil / Apps</span></div>
+      <div class="wp-frame" style="--h:200px;width:62%">
+        <div class="wp-hdr center"><b>Einstellungen</b></div>
+        <div style="padding:6px 10px;display:flex;flex-direction:column">
+          <span class="grp" style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);padding:4px 0">Allgemein</span>
+          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border)"><span>Sprache</span><span style="color:var(--ink-muted)">Deutsch ›</span></div>
+          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border)"><span>Design</span><span style="color:var(--ink-muted)">System ›</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border)"><span>Push-Mitteilungen</span><span class="wp-toggle on"></span></div>
+          <span class="grp" style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);padding:8px 0 4px">Konto</span>
+          <div style="display:flex;justify-content:space-between;padding:6px 0"><span>Passwort</span><span style="color:var(--ink-muted)">›</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="wp-variant">
+      <div class="wp-label"><b class="wp-code">ST-3</b> Tabs oben, Abschnitte untereinander <span>wenige Kategorien</span></div>
+      <div class="wp-frame" style="--h:200px">
+        <div style="display:flex;gap:14px;padding:0 12px;border-bottom:1px solid var(--border)">
+          <span style="padding:8px 0;font-weight:600;border-bottom:2px solid var(--accent);margin-bottom:-1px">Allgemein</span><span style="padding:8px 0;color:var(--ink-muted)">Team</span><span style="padding:8px 0;color:var(--ink-muted)">Abrechnung</span>
+        </div>
+        <div style="padding:10px 12px;display:grid;grid-template-columns:1fr 1.4fr;gap:8px 14px">
+          <div><b>Name des Bereichs</b><div class="wp-note">Wird oben angezeigt.</div></div><div class="wp-input">Mein Bereich</div>
+          <div><b>Zeitzone</b><div class="wp-note">Für Termine und Erinnerungen.</div></div><div class="wp-input" style="justify-content:space-between">Europe/Berlin <span>▾</span></div>
+        </div>
+      </div>
+      <div class="wp-note">Zweispaltig: Erklärung links, Feld rechts – gut scannbar.</div>
+    </div>
+    <div class="wp-variant">
+      <div class="wp-label"><b class="wp-code">ST-4</b> Einstellung im Kontext <span>Popover direkt an der Funktion</span></div>
+      <div class="wp-frame" style="--h:200px;overflow:visible">
+        <div class="wp-hdr"><b>Kalender</b><span class="wp-spacer"></span><button class="wp-iconbtn on" aria-label="Ansichtsoptionen"><svg class="wp-ic" viewBox="0 0 16 16"><path d="M2 4h7M12 4h2M2 12h2M7 12h7M10.5 2.5v3M5.5 10.5v3"/></svg></button></div>
+        <div style="flex:1;padding:10px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px"><div class="wp-blk"></div><div class="wp-blk"></div><div class="wp-blk"></div><div class="wp-blk"></div><div class="wp-blk"></div></div>
+        <div style="position:absolute;top:34px;right:8px;width:170px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);box-shadow:var(--shadow-overlay);padding:8px;display:flex;flex-direction:column;gap:7px">
+          <div style="display:flex;justify-content:space-between;align-items:center"><span>Wochenende zeigen</span><span class="wp-toggle"></span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span>Kalenderwochen</span><span class="wp-toggle on"></span></div>
+        </div>
+      </div>
+      <div class="wp-note">Was nur eine Ansicht betrifft, gehört nicht auf die globale Einstellungsseite.</div>
+    </div>
+  </div>
+</div>

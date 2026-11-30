@@ -1,0 +1,74 @@
+<!doctype html><html lang="de" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>C1_Buttons</title><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../../bundle.css"><style>body{margin:0;background:var(--surface);}</style><script>try{var t=new URLSearchParams(location.search).get("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script></head><body>
+<!-- @dsCard group="C · Buttons" height=120 width=760 subtitle="Rollen, Gefahr-Varianten, Zustände und Gruppen" -->
+<style>
+  .b-row { display:flex; align-items:flex-start; gap:12px; flex-wrap:wrap; }
+  .b-col { display:flex; flex-direction:column; gap:6px; min-width:92px; }
+  .b-lg { height:32px; padding:0 14px; font-size:12.5px; justify-content:flex-start; }
+  .b-focus { outline:2px solid var(--accent); outline-offset:2px; }
+  .b-dis { opacity:.45; cursor:not-allowed; }
+  .b-cap { font-size:11.5px; line-height:15px; color:var(--ink-muted); }
+  .b-cap b { color:var(--ink); }
+  .b-grp { display:flex; gap:8px; }
+  .b-grp .wp-btn:not(.danger-ghost):not(.quiet) { min-width:100px; }
+  .b-box { border:1px solid var(--border); border-radius:var(--radius-md); padding:12px; display:flex; flex-direction:column; gap:10px; }
+</style>
+<div class="wp">
+  <div style="display:flex;flex-direction:column;gap:var(--space-6)">
+    <div class="wp-variant">
+      <div class="wp-label">Rollen <span>von laut nach leise – Rolle bestimmt das Aussehen, nicht umgekehrt</span></div>
+      <div class="b-row">
+        <div class="b-col"><span class="wp-btn b-lg">Termin buchen</span><span class="b-cap"><b class="wp-code">BT-1</b><b>Primär</b><br>1× pro Ansicht</span></div>
+        <div class="b-col"><span class="wp-btn secondary b-lg">Zurück</span><span class="b-cap"><b class="wp-code">BT-2</b><b>Sekundär</b><br>nur neben Primär, für Zurück/Abbrechen</span></div>
+        <div class="b-col"><span class="wp-btn tertiary b-lg">Vorlage laden</span><span class="b-cap"><b class="wp-code">BT-7</b><b>Tertiär</b><br>eigenständige Nebenaktion</span></div>
+        <div class="b-col"><span class="wp-btn quiet b-lg" style="color:var(--accent)">Abbrechen</span><span class="b-cap"><b class="wp-code">BT-3</b><b>Ghost</b><br>leiseste Aktion, Listen, Karten</span></div>
+        <div class="b-col"><span class="wp-btn b-lg"><svg class="wp-ic" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>Termin anlegen</span><span class="b-cap"><b class="wp-code">BT-5</b><b>Mit Icon</b><br>Icon links, nur wenn es hilft</span></div>
+        <div class="b-col" style="min-width:60px"><button class="wp-iconbtn" aria-label="Bearbeiten" title="Bearbeiten" style="border:1px solid var(--border-strong);width:32px;height:32px"><svg class="wp-ic" viewBox="0 0 16 16"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></button><span class="b-cap"><b class="wp-code">BT-6</b><b>Nur Icon</b><br>immer Tooltip</span></div>
+      </div>
+    </div>
+
+    <div class="wp-variant">
+      <div class="wp-label">Gefahr <span>für Löschen, Entfernen, Stoppen – nie nur als Icon</span></div>
+      <div class="b-row">
+        <div class="b-col"><span class="wp-btn danger-solid b-lg">Konto löschen</span><span class="b-cap"><b class="wp-code">BT-8</b><b>Gefahr primär</b><br>wenn Löschen der Hauptschritt ist</span></div>
+        <div class="b-col"><span class="wp-btn danger b-lg">Entfernen</span><span class="b-cap"><b class="wp-code">BT-4</b><b>Gefahr tertiär</b><br>eine Option unter mehreren</span></div>
+        <div class="b-col"><span class="wp-btn danger-ghost b-lg">Löschen</span><span class="b-cap"><b class="wp-code">BT-9</b><b>Gefahr ghost</b><br>leise, z. B. in Listenzeilen</span></div>
+      </div>
+    </div>
+
+    <div class="wp-variant">
+      <div class="wp-label">Zustände <span>gelten für alle Rollen</span></div>
+      <div class="b-row">
+        <div class="b-col"><span class="wp-btn b-lg">Speichern</span><span class="b-cap">Normal</span></div>
+        <div class="b-col"><span class="wp-btn b-lg" style="filter:brightness(.88)">Speichern</span><span class="b-cap">Hover</span></div>
+        <div class="b-col"><span class="wp-btn b-lg b-focus">Speichern</span><span class="b-cap">Tastaturfokus</span></div>
+        <div class="b-col"><span class="wp-btn b-lg b-dis"><svg class="wp-ic" viewBox="0 0 16 16" style="animation:spin 1s linear infinite"><path d="M8 2a6 6 0 1 1-6 6"/></svg>Speichert …</span><span class="b-cap">Lädt – dabei gesperrt</span></div>
+        <div class="b-col"><span class="wp-btn b-lg b-dis">Speichern</span><span class="b-cap">Deaktiviert</span></div>
+      </div>
+    </div>
+
+    <div class="wp-variant">
+      <div class="wp-label">Gruppen und Anordnung <span>gleiche Breite und Größe in einer Gruppe · max. 3 Buttons, mehr ins Menü</span></div>
+      <div class="wp-grid" style="--cols:2">
+        <div class="b-box">
+          <b style="font-size:12px">Auf einer Seite / im Formular <span style="font-weight:400;color:var(--ink-muted)">– linksbündig, Primär links</span></b>
+          <div class="b-grp" style="display:grid;grid-template-columns:repeat(2,max-content)"><span class="wp-btn b-lg" style="width:160px">Änderungen speichern</span><span class="wp-btn tertiary b-lg" style="width:160px">Vorschau</span></div>
+        </div>
+        <div class="b-box">
+          <b style="font-size:12px">Im Dialog / Assistenten <span style="font-weight:400;color:var(--ink-muted)">– unten rechts, Primär rechts</span></b>
+          <div class="b-grp" style="justify-content:flex-end"><span class="wp-btn quiet b-lg" style="color:var(--accent)">Abbrechen</span><span class="wp-btn secondary b-lg">Zurück</span><span class="wp-btn b-lg">Weiter</span></div>
+        </div>
+        <div class="b-box">
+          <b style="font-size:12px">Mehr als 3 Aktionen <span style="font-weight:400;color:var(--ink-muted)">– Rest in einen Menü-Button</span></b>
+          <div class="b-grp"><span class="wp-btn b-lg">Veröffentlichen</span><span class="wp-btn tertiary b-lg" style="min-width:0">Weitere Aktionen ▾</span></div>
+        </div>
+        <div class="b-box">
+          <b style="font-size:12px">Langer Text <span style="font-weight:400;color:var(--ink-muted)">– umbrechen statt abschneiden</span></b>
+          <div class="b-grp"><span class="wp-btn" style="height:auto;padding:6px 14px;font-size:12.5px;white-space:normal;width:170px;justify-content:flex-start;text-align:left">Teilnahmebestätigung herunterladen</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<style>@keyframes spin { to { transform: rotate(360deg); } }</style>
+
+</body></html>

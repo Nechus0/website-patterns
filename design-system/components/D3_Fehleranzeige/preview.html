@@ -1,0 +1,27 @@
+<!-- @dsCard group="D · Formulare" height=120 width=760 subtitle="Fehler anzeigen: Zusammenfassung oben, Meldung am Feld" -->
+<style>
+  .f { display:flex; flex-direction:column; gap:4px; }
+  .f label { font-size:12px; font-weight:600; }
+  .f input { font:inherit; font-size:12px; color:var(--ink); background:var(--surface); border:1px solid var(--border-strong); border-radius:var(--radius-sm); padding:6px 8px; }
+  .f.err { border-left:3px solid var(--danger); padding-left:10px; }
+  .f.err input { border:2px solid var(--danger); }
+  .f .msg { font-size:12px; font-weight:600; color:var(--danger); display:flex; gap:5px; align-items:center; }
+  .sum { border:2px solid var(--danger); background:var(--danger-subtle); border-radius:var(--radius-md); padding:10px 12px; }
+  .sum h3 { margin:0 0 6px; font-size:13px; }
+  .sum a { color:var(--danger); font-size:12px; text-decoration:underline; display:block; margin-top:3px; }
+</style>
+<div class="wp">
+  <div style="max-width:440px;display:flex;flex-direction:column;gap:14px">
+    <div class="wp-label"><b class="wp-code">FV-1</b> Fehlerzusammenfassung <span>oben, Fokus springt hierher</span></div>
+    <div class="sum" role="alert" tabindex="-1">
+      <h3>Es gibt ein Problem</h3>
+      <a href="#e1">Geben Sie Ihre E-Mail-Adresse ein</a>
+      <a href="#e2">Das Datum muss in der Vergangenheit liegen</a>
+    </div>
+    <div class="wp-label"><b class="wp-code">FV-2</b> Fehlermeldung am Feld <span>gleicher Text wie oben</span></div>
+    <div class="f err"><label for="e1">E-Mail-Adresse</label><span class="msg" id="e1m"><svg class="wp-ic" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 5v3.5M8 11v.1"/></svg>Geben Sie Ihre E-Mail-Adresse ein</span><input id="e1" aria-describedby="e1m" aria-invalid="true"></div>
+    <div class="f err"><label for="e2">Datum des Termins</label><span class="msg" id="e2m"><svg class="wp-ic" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 5v3.5M8 11v.1"/></svg>Das Datum muss in der Vergangenheit liegen</span><input id="e2" value="31.12.2030" aria-describedby="e2m" aria-invalid="true" style="width:130px"></div>
+    <div class="f"><label for="e3">Telefon <span style="font-weight:400;color:var(--ink-muted)">(optional)</span></label><input id="e3"></div>
+    <span class="wp-btn" style="align-self:flex-start;height:30px;padding:0 14px;font-size:12px">Weiter</span>
+  </div>
+</div>

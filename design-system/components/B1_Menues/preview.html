@@ -1,0 +1,53 @@
+<!-- @dsCard group="B · Navigation" height=120 width=760 subtitle="Ausklappmenüs in der Hauptnavigation" -->
+<div class="wp">
+  <div class="wp-grid" style="--cols:2">
+    <div class="wp-variant">
+      <div class="wp-label"><b class="wp-code">MN-1</b> Einfaches Dropdown <span>bis ca. 7 Unterpunkte</span></div>
+      <div class="wp-frame" style="--h:200px;overflow:visible">
+        <div class="wp-hdr" style="min-height:40px"><span class="wp-logo">Logo</span><span class="wp-spacer"></span><span class="wp-nav"><span>Start</span><span class="on">Angebot ▴</span><span>Kontakt</span></span></div>
+        <div style="position:absolute;top:36px;right:44px;width:150px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);box-shadow:var(--shadow-overlay);padding:4px;display:flex;flex-direction:column;gap:1px">
+          <span class="wp-item on">Beratung</span><span class="wp-item">Workshops</span><span class="wp-item">Vorträge</span><span class="wp-item">Materialien</span>
+        </div>
+      </div>
+      <div class="wp-note">Per Klick öffnen (nicht nur Hover), mit Tastatur bedienbar, Pfeil zeigt Zustand.</div>
+    </div>
+
+    <div class="wp-variant">
+      <div class="wp-label"><b class="wp-code">MN-2</b> Mega-Menü <span>viele Bereiche, gruppiert</span></div>
+      <div class="wp-frame" style="--h:200px">
+        <div class="wp-hdr" style="min-height:40px"><span class="wp-logo">Logo</span><span class="wp-nav"><span class="on">Themen ▴</span><span>Service ▾</span><span>Über uns</span></span></div>
+        <div style="margin:0 8px;background:var(--surface);border:1px solid var(--border);border-top:0;border-radius:0 0 var(--radius-md) var(--radius-md);box-shadow:var(--shadow-overlay);padding:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+          <div style="display:flex;flex-direction:column;gap:5px"><b style="font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted)">Gruppe A</b><span>Unterpunkt</span><span>Unterpunkt</span><span>Unterpunkt</span></div>
+          <div style="display:flex;flex-direction:column;gap:5px"><b style="font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted)">Gruppe B</b><span>Unterpunkt</span><span>Unterpunkt</span><span>Unterpunkt</span></div>
+          <div class="wp-card" style="background:var(--accent-subtle);border-color:var(--accent)"><b style="color:var(--accent)">Hervorgehoben</b><div class="wp-line" style="--w:90%"></div><div class="wp-line" style="--w:70%"></div></div>
+        </div>
+      </div>
+      <div class="wp-note">Überschriften pro Gruppe, wichtigste Gruppe links, optional ein Teaser rechts.</div>
+    </div>
+
+    <div class="wp-variant">
+      <div class="wp-label"><b class="wp-code">MN-3</b> Unterstreichung / Tabs als Hauptnavigation <span>wenige Bereiche</span></div>
+      <div class="wp-frame auto">
+        <div class="wp-hdr" style="min-height:44px"><span class="wp-logo">Logo</span><span class="wp-spacer"></span>
+          <span style="display:flex;gap:2px">
+            <span class="wp-item">Start</span><span class="wp-item on">Projekte</span><span class="wp-item">Team</span><span class="wp-item">Kontakt</span>
+          </span>
+        </div>
+      </div>
+      <div class="wp-note">Aktiver Punkt immer sichtbar markiert – nicht nur per Farbe, auch Fläche oder Linie.</div>
+    </div>
+
+    <div class="wp-variant">
+      <div class="wp-label"><b class="wp-code">MN-4</b> Konto-Menü rechts <span>angemeldete Nutzer</span></div>
+      <div class="wp-frame" style="--h:150px;overflow:visible">
+        <div class="wp-hdr" style="min-height:40px"><span class="wp-logo">App</span><span class="wp-spacer"></span><button class="wp-iconbtn" aria-label="Hilfe"><svg class="wp-ic" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M6.3 6.2a1.8 1.8 0 1 1 2.5 1.7c-.5.2-.8.6-.8 1.1M8 11.5v.1"/></svg></button><span class="wp-avatar" style="outline:2px solid var(--accent);outline-offset:1px"></span></div>
+        <div style="position:absolute;top:36px;right:8px;width:160px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);box-shadow:var(--shadow-overlay);padding:4px;display:flex;flex-direction:column;gap:1px">
+          <span style="padding:4px 6px;color:var(--ink-muted)">angemeldet als Name</span>
+          <span class="wp-item">Profil</span><span class="wp-item">Einstellungen</span>
+          <span style="height:1px;background:var(--border);margin:3px 0"></span>
+          <span class="wp-item">Abmelden</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
