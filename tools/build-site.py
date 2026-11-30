@@ -275,7 +275,34 @@ def read_decision(md_path: Path) -> dict:
             a, b = codes_in(left, prefixes=True), codes_in(right, prefixes=True)
             if a and b and set(a) != set(b):
                 conflicts.append({"a": a, "b": b, "label": cells[0], "why": cells[1], "instead": cells[2]})
-    return {"styles": styles, "rows": rows, "good": good, "conflicts": conflicts}
+    packages = []
+    pm = re.search(r"## Pakete[^\n]*\n(?:[^|\n].*\n|\n)*((?:\|.*\n)+)", md)
+    if pm:
+        for line in pm.group(1).splitlines()[2:]:
+            cells = split_row(line)
+            if len(cells) >= 5:
+                packages.append({"area": cells[0], "style": cells[1], "name": cells[2],
+                                 "codes": codes_in(cells[3]), "desc": cells[4]})
+    return {"styles": styles, "rows": rows, "good": good, "conflicts": conflicts, "packages": packages}
+
+
+def sync_previews(comps: dict) -> int:
+    """docs/components/<id>/index.html aus preview.html erzeugen (Hülle + Fragment)."""
+    n = 0
+    for cid in comps:
+        frag = (DS / "components" / cid / "preview.html").read_text(encoding="utf-8")
+        head = ('<!doctype html><html lang="de" data-theme="light"><head><meta charset="utf-8">'
+                '<meta name="viewport" content="width=device-width,initial-scale=1"><title>' + cid + '</title>'
+                '<link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../../bundle.css">'
+                '<style>body{margin:0;background:var(--surface);}</style><script>try{var t=new URLSearchParams'
+                '(location.search).get("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script></head><body>\n')
+        out = head + frag.rstrip("\n") + "\n\n</body></html>\n"
+        target = DOCS / "components" / cid / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if not target.exists() or target.read_text(encoding="utf-8") != out:
+            target.write_text(out, encoding="utf-8")
+            n += 1
+    return n
 
 
 PREFIXES: set[str] = set()
@@ -385,6 +412,7 @@ def main() -> int:
          json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
     (ASSETS / "data.js").write_text(js, encoding="utf-8")
     print(f"docs/assets/data.js: {len(comps)} Komponenten, {len(codes)} Codes, {len(js)//1024} KB")
+    print(f"docs/components: {sync_previews(comps)} Vorschauseiten aktualisiert")
     return 0
 
 

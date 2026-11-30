@@ -17,10 +17,10 @@ Nicht jede Variante passt zu jeder anderen. Hier steht, **welche Bausteine zusam
 | Bereich | S1 Klassisch-ruhig | S2 Modern-markant | S3 App-kompakt |
 |---|---|---|---|
 | **A · Seitenaufteilung** | LY-1 oder LY-2 · GR-1 · GR-4 | LY-1 · GR-2 Bento · GR-3 Zickzack | AS-1 oder AS-2 · GR-4 Liste |
-| **A · Header** | HD-1 oder HD-3 (viele Bereiche) | HD-2 · HD-4 | AS-1-Kopfzeile |
-| **A · Hero** | HR-1 · HR-4 (Suche) | HR-2 · HR-3 Vollbild | – (kein Hero) |
-| **A · Footer** | FT-2 mehrspaltig | FT-3 mit Aktion | FT-1 minimal |
-| **B · Menüs** | MN-1 Dropdown · MN-2 Mega-Menü | MN-3 Tabs · MN-1 | MN-4 Konto-Menü |
+| **A · Header** | HD-1 Standard · HD-3 (viele Bereiche) · HD-5 mit Suche | HD-2 · HD-4 · HD-6 transparent über Bild | AS-1-Kopfzeile |
+| **A · Hero** | HR-1 · HR-4 (Suche) · HR-5 Vertrauenszeichen · HR-6 für Unterseiten | HR-2 · HR-3 Vollbild · HR-7 mit Formular | – (kein Hero) |
+| **A · Footer** | FT-2 mehrspaltig · FT-4 Kontakt & Öffnungszeiten | FT-3 mit Aktion · FT-5 Marken-Footer | FT-1 minimal |
+| **B · Menüs** | MN-1 Dropdown · MN-2 Mega-Menü · MN-5 flache Leiste | MN-3 Tabs · MN-1 · MN-6 Teaser mit Bildern | MN-4 Konto-Menü · MN-7 Kontextmenü |
 | **B · Navigation** | NV-1 Breadcrumbs · MB-1 Drawer | MB-3 Vollbild-Menü | SN-1/SN-2 · SN-3 Rail · MB-2 Tab-Leiste |
 | **C · Button-Stile** | BS-1 · BS-5 · BS-7 · BS-9 | BS-3 · BS-6 · BS-12 · BS-10 | BS-4 · BS-7 · BS-14 · BS-15 · BS-19 |
 | **D · Formulare** | FF-1–FF-6 · FV-1 + FV-2 | FF-1 · FF-5 (wenige Felder) | FF-1–FF-4 kompakt · FV-2 |
@@ -36,6 +36,9 @@ Nicht jede Variante passt zu jeder anderen. Hier steht, **welche Bausteine zusam
 - **HR-4 Hero mit Suche** mit **GR-4 Liste** – Service- und Verzeichnisseiten.
 - **AS-1 App-Gerüst** mit **TB-2 Seitenkopf**, **FB-1 Filterleiste** und **DL-3 Seitenpanel** – typische Web-App.
 - **MN-2 Mega-Menü** (Desktop) mit **MB-1 Drawer** (mobil) – gleiche Gliederung, zwei Bildschirmgrößen.
+- **HD-6 transparenter Header** mit **HR-3 Vollbild-Hero** – Kampagne, Veranstaltung.
+- **HR-5 Vertrauenszeichen** mit **FT-4 Kontakt & Öffnungszeiten** – Praxis, Verein, Laden.
+- **HD-5 Suche im Header** mit **HR-6 schmalem Seitenkopf** – Wissens- und Serviceseiten.
 
 ## Widerspricht sich ✗
 | Kombination | Warum nicht | Stattdessen |
@@ -49,12 +52,30 @@ Nicht jede Variante passt zu jeder anderen. Hier steht, **welche Bausteine zusam
 | HR-3 Vollbild-Hero + HD-3 zweizeiliger Header | Hero rutscht unter den Bildschirmrand | HD-1 oder HD-2 |
 | FT-1 minimal + viele Seiten | Footer fehlt als zweite Navigation | FT-2 |
 | BS-3 Pille + BS-4 eckig | zwei Rundungen in einem Projekt | eine Rundung festlegen |
+| HD-6 transparent + HR-1 nur Text | transparenter Header braucht ein Bild darunter | HD-1 oder HR-3 |
+| HD-5 Suche im Header + HR-4 Suchfeld | zwei Suchfelder übereinander | eins von beiden |
+| MN-5 flache Leiste + MN-2 Mega-Menü | entweder Untermenüs oder keine | eine Form wählen |
 | BS-10 Schatten + andere Buttons derselben Ebene | konkurrierende Hauptaktionen | Schatten nur für ein schwebendes Element |
 | IS-4/IS-5 feine Linie + IS-7/IS-8 flächig | Formensprachen mischen | ein Set (E2) |
 | Phosphor Fill als Grundstil + IC-2 „gefüllt = aktiv“ | aktiv/inaktiv nicht mehr unterscheidbar | Regular als Grundstil |
 | BT-2 Sekundär allein | Sekundär nur neben Primär (Carbon) | BT-7 Tertiär |
 | zwei BT-1 Primär nebeneinander | keine klare Hauptaktion | BT-1 + BT-7 oder BT-3 |
 | IV-1a Hamburger + IV-1b Punkte für dasselbe Menü | zwei Symbole für eine Bedeutung | eine Form festlegen |
+
+## Pakete für den Assistenten
+Wo mehrere Bausteine nur zusammen Sinn ergeben, bietet der Assistent fertige Pakete an (eines wählen).
+
+| Bereich | Stil | Paket | Codes | Beschreibung |
+|---|---|---|---|---|
+| Navigation | S1 | Kleine Website | MB-1 | Hauptmenü im Header; mobil ein Hamburger-Menü mit Drawer. Für bis zu ca. 10 Seiten. |
+| Navigation | S1 | Viele Unterseiten | NV-1 · MB-1 | Wie oben, zusätzlich Breadcrumbs, damit man auf tiefen Seiten weiß, wo man ist. |
+| Navigation | S1 | Doku / Wissensseite | SN-2 · NV-1 · MB-1 | Gruppierte Seitenleiste links, Breadcrumbs oben; mobil wird die Seitenleiste zum Drawer. |
+| Navigation | S2 | Onepager | MB-3 | Wenige Abschnitte; mobil ein großes Vollbild-Menü. |
+| Navigation | S2 | Kampagne mit Unterseiten | MB-1 | Header-Menü auf dem Desktop, mobil Drawer – unauffällig, die Inhalte stehen im Vordergrund. |
+| Navigation | S2 | Produkt mit Ansichten | NV-3 · MB-3 | Segment-Umschalter wechselt Ansichten (z. B. Monatlich/Jährlich); mobil Vollbild-Menü. |
+| Navigation | S3 | Verwaltung (Desktop zuerst) | SN-2 · MB-1 | Gruppierte Seitenleiste mit allen Bereichen; mobil als Drawer. |
+| Navigation | S3 | Viel Platz für Inhalte | SN-3 · MB-1 | Schmale Icon-Leiste (Rail) mit Tooltips; mobil als Drawer. |
+| Navigation | S3 | Mobil zuerst | SN-1 · MB-2 | Flache Seitenleiste auf großen Bildschirmen; mobil untere Tab-Leiste mit 3–5 Zielen. |
 
 ## Schritt 3 · Festhalten
 Die Auswahl als Code-Zeile notieren, z. B.:

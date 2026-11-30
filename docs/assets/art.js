@@ -274,6 +274,75 @@
     return C(106, 40, 18, "pn") + ph("bell", 96, 30, 20, "im") + Tx(106, 76, "Noch keine Einträge", 10, "tk", "middle", 700) + B(66, 84, 80) + btn(78, 96, 56, 16, "a", 3, "+ Anlegen", "ton", 7.5);
   };
 
+  /* --------------------------------------- Header (mit Beschriftung) --- */
+  var navTx = function (x, y, items, c, gap, activeIdx) {
+    var s = "", cx = x;
+    items.forEach(function (t, i) {
+      s += Tx(cx, y, t, 7, i === activeIdx ? "ta" : (c || "tk"), null, i === activeIdx ? 650 : 500);
+      if (i === activeIdx) s += R(cx, y + 4, t.length * 3.8, 1.6, "a", 0.8);
+      cx += t.length * 4.15 + (gap || 10);
+    });
+    return s;
+  };
+  var logoTx = function (x, y, t, c) { return R(x, y - 7, 8, 8, c === "tbg" ? "bg" : "k", 2) + Tx(x + 12, y, t, 8.5, c || "tk", null, 700); };
+  var heroFaint = faint(B(16, 58, 96, "k", 8) + B(16, 71, 72, "k", 8) + lines(16, 88, [110, 96]) + R(134, 52, 64, 60, "pn", 4));
+  A.HD = function (n) {
+    var base = function (y) { return R(0, y, W, 1, "bd", 0) + heroFaint; };
+    if (n === 1) return logoTx(12, 22, "Praxis") + navTx(64, 22, ["Start", "Angebot", "Kontakt"], "tk", 9, 0) + btn(168, 12, 34, 15, "a", 3, "Termin", "ton", 7) + base(36);
+    if (n === 2) return logoTx(12, 22, "Produkt") + navTx(70, 22, ["Lösungen", "Preise"], "tk", 9, 0) + ph("magnifying-glass", 140, 14, 11, "im") + btn(155, 12, 22, 15, "f", 3, "Login", "tk", 6.5) + btn(180, 12, 24, 15, "a", 3, "Start", "ton", 6.5) + base(36);
+    if (n === 3) return R(0, 0, W, 11, "sb", 0) + Tx(204, 8, "Presse · Jobs · Leichte Sprache · DE | EN", 5.5, "tm", "end") +
+      logoTx(12, 25, "Organisation") + R(130, 16, 74, 13, "f", 6.5) + ph("magnifying-glass", 134, 18.5, 8, "im") + Tx(145, 25, "Suchen …", 6, "tm") + R(0, 33, W, 1, "bd", 0) +
+      navTx(12, 44, ["Themen ▾", "Angebote ▾", "Aktuelles", "Mitmachen"], "tk", 10, 0) + R(0, 50, W, 1, "bd", 0) +
+      faint(B(16, 66, 96, "k", 8) + lines(16, 82, [110, 96]) + R(134, 60, 64, 56, "pn", 4));
+    if (n === 4) return navTx(12, 22, ["Rubriken", "Archiv"], "tk", 9) + R(92, 13, 28, 12, "k", 2) + Tx(106, 21.5, "LOGO", 7, "tbg", "middle", 800) + btn(156, 12, 46, 15, "ao", 3, "Newsletter", "ta", 6.5) + base(36);
+    if (n === 5) return logoTx(12, 22, "Amt") + R(48, 11, 84, 17, "f", 8.5) + ph("magnifying-glass", 53, 14.5, 10, "im") + Tx(67, 22.5, "Thema, Formular …", 6.5, "tm") + navTx(140, 22, ["Themen", "Service"], "tk", 6, 0) + base(36);
+    return R(0, 0, W, H, "k", 6) + Pa("M0 126 l56 -44 l28 22 l44 -38 l84 60 z", "bg o2") + C(170, 70, 11, "bg o2") +
+      logoTx(12, 20, "Marke", "tbg") + navTx(84, 20, ["Programm", "Anfahrt"], "tbg", 9) + btn(168, 10, 34, 15, "bg", 3, "Tickets", "tk", 7) + R(0, 32, W, 1, "bg o2", 0) +
+      Tx(16, 70, "Festival 2026", 15, "tbg", null, 800) + B(16, 80, 90, "bg o5") + Tx(196, 120, "beim Scrollen flächig ↓", 6, "tbg", "end");
+  };
+
+  var HR0 = A.HR;
+  A.HR = function (n) {
+    var top = R(0, 0, W, 16, "bg", 0) + logo(9, 4.5) + navBars(132, 6, 3, 22) + R(0, 16, W, 1, "bd", 0);
+    if (n === 5) return top + Tx(16, 40, "Seit 1998 für Sie da", 11, "tk", null, 750) + B(16, 48, 110) + btn(16, 58, 66, 15, "a", 3, "Termin vereinbaren", "ton", 6.5) + R(16, 84, 180, 1, "bd", 0) +
+      [["4,9 ★", "Bewertung"], ["12.000", "Patienten"], ["TÜV", "geprüft"]].map(function (k, i) { return Tx(16 + i * 62, 102, k[0], 10, "tk", null, 750) + Tx(16 + i * 62, 113, k[1], 6.5, "tm"); }).join("");
+    if (n === 6) return top + R(0, 17, W, 44, "sb", 0) + Tx(16, 30, "Start  ›  Angebote", 6.5, "tm") + Tx(16, 45, "Beratung & Therapie", 11, "tk", null, 750) + B(16, 51, 110, "km", 3) + R(0, 61, W, 1, "bd", 0) +
+      lines(16, 74, [176, 160, 170, 120], "m", 9) + R(16, 106, 84, 12, "pn", 3) + R(108, 106, 84, 12, "pn", 3);
+    if (n === 7) return top + Tx(16, 46, "In 2 Minuten", 11, "tk", null, 750) + Tx(16, 60, "startklar", 11, "tk", null, 750) + lines(16, 70, [80, 64]) +
+      R(112, 30, 88, 76, "f", 6) + B(120, 40, 40, "k") + field(120, 48, 72, 13) + Tx(124, 57, "E-Mail-Adresse", 6, "tm") + btn(120, 66, 72, 15, "a", 3, "Kostenlos testen", "ton", 6.5) + Tx(156, 94, "Keine Kreditkarte nötig", 5.5, "tm", "middle");
+    return HR0(n);
+  };
+
+  var FT0 = A.FT;
+  A.FT = function (n) {
+    if (n === 4) {
+      var cols = [["ADRESSE", "Musterstr. 1", "10115 Berlin", "Anfahrt ›"], ["SPRECHZEITEN", "Mo–Fr 8–18", "Sa 9–12", ""], ["KONTAKT", "030 123 456", "praxis@…", ""]];
+      return faint(B(16, 14, 80, "k", 7) + lines(16, 28, [170, 150])) + R(0, 46, W, 80, "sb", 0) + R(0, 46, W, 1, "bd", 0) +
+        cols.map(function (c, i) { var x = 14 + i * 66; return Tx(x, 62, c[0], 5.5, "tm", null, 700) + Tx(x, 75, c[1], 7, "tk") + Tx(x, 86, c[2], 7, "tk") + (c[3] ? Tx(x, 97, c[3], 7, "ta", null, 600) : ""); }).join("") +
+        R(14, 106, 184, 1, "bd", 0) + Tx(14, 117, "© 2026", 6, "tm") + Tx(198, 117, "Impressum · Datenschutz", 6, "tm", "end");
+    }
+    if (n === 5) return faint(B(16, 14, 80, "k", 7) + lines(16, 28, [170, 150, 160])) + R(0, 52, W, 74, "k", 0) +
+      Tx(16, 76, "Bereit loszulegen?", 13, "tbg", null, 800) + btn(16, 86, 58, 16, "bg", 8, "Jetzt starten", "tk", 7) + Tx(198, 98, "Funktionen · Preise · Blog", 6.5, "tbg", "end") + R(16, 108, 182, 1, "bg o2", 0) + Tx(16, 118, "© 2026 Marke", 6, "tbg");
+    return FT0(n);
+  };
+
+  var MN0 = A.MN;
+  A.MN = function (n) {
+    var head = function (inner) { return R(0, 0, W, 22, "bg", 0) + logoTx(10, 15, "Logo") + inner + R(0, 22, W, 1, "bd", 0); };
+    if (n === 5) return head(navTx(68, 15, ["Start", "Leistungen", "Team", "Kontakt"], "tk", 8, 0)) + faint(B(16, 40, 90, "k", 8) + lines(16, 56, [140, 120, 130]) + R(16, 80, 84, 34, "pn", 4) + R(112, 80, 84, 34, "pn", 4)) + Tx(196, 120, "alles sichtbar, keine Untermenüs", 6, "tm", "end");
+    if (n === 6) {
+      var s = head(navTx(98, 15, ["Produkte ▾", "Preise", "Hilfe"], "tk", 8, 0)) + faint(B(16, 40, 90, "k", 8) + lines(16, 56, [140, 120])) + R(10, 26, 192, 84, "f", 6);
+      ["Planer", "Team", "Berichte"].forEach(function (t, i) { var x = 18 + i * 62; s += R(x, 34, 54, 40, "pn", 4) + Pa("M" + (x + 6) + " 70 l14 -16 l10 9 l8 -6 l14 13 z", "m o5") + Tx(x, 86, t, 7.5, "tk", null, 650) + B(x, 92, 44, "m", 3); });
+      return s;
+    }
+    if (n === 7) {
+      var r = "";
+      ["Bericht März", "Bericht Februar", "Bericht Januar", "Jahresbericht"].forEach(function (t, i) { var y = 10 + i * 26; r += Tx(14, y + 12, t, 8, "tk", null, 600) + B(14, y + 16, 60, "m", 3) + R(176, y + 3, 20, 16, i === 0 ? "as" : "bg", 4) + Tx(186, y + 14, "⋯", 9, i === 0 ? "ta" : "tm", "middle", 700) + R(10, y + 24, 192, 1, "bd", 0); });
+      return r + R(124, 32, 76, 60, "bgs", 5) + Tx(132, 46, "Bearbeiten", 7, "tk") + Tx(132, 59, "Duplizieren", 7, "tk") + R(124, 66, 76, 1, "bd", 0) + Tx(132, 80, "Löschen", 7, "td", null, 600);
+    }
+    return MN0(n);
+  };
+
   /* ------------------------------------------------------------------ */
   function variant(code) {
     var m = /^([A-Z]{2})-(\d+)/.exec(code || ""); if (!m) return "";

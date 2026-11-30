@@ -81,6 +81,7 @@
   }
   function syncPicks() {
     $$("[data-pick]").forEach(function (b) { b.setAttribute("aria-pressed", picked.indexOf(b.dataset.pick) >= 0); });
+    $$("[data-pkg]").forEach(function (b) { var st = STEPS.filter(function (x) { return x.id === b.dataset.step; })[0]; var p = stepPackages(st, curStyle())[+b.dataset.pkg]; if (p) b.setAttribute("aria-pressed", pkgOn(p, st)); });
     if (typeof wizRefresh === "function") wizRefresh();
   }
   function renderTray() {
@@ -356,6 +357,26 @@
     return '<button type="button" class="opt" data-pick="' + code + '" aria-pressed="' + (picked.indexOf(code) >= 0) + '">' + art(code) + '<span class="tick">' + ic("check") + "</span>" +
       '<span class="ob"><span class="ot"><span class="chip">' + code + "</span>" + (rec ? '<span class="rec">empfohlen</span>' : "") + "</span><b>" + esc(v.title) + "</b>" + (v.desc ? "<p>" + esc(v.desc) + "</p>" : "") + "</span></button>";
   }
+  function stepPackages(st, style) {
+    return style ? (D.packages || []).filter(function (p) { return p.style === style && p.area === st.title; }) : [];
+  }
+  function pkgOn(p, st) {
+    var have = stepPicked(st);
+    return p.codes.every(function (c) { return have.indexOf(c) >= 0; }) && have.length === p.codes.length;
+  }
+  function pkgCard(p, k) {
+    var st = STEPS.filter(function (s) { return s.title === p.area; })[0];
+    return '<button type="button" class="opt pkg" data-pkg="' + k + '" data-step="' + st.id + '" aria-pressed="' + pkgOn(p, st) + '">' + art(p.codes[0]) + '<span class="tick">' + ic("check") + "</span>" +
+      '<span class="ob"><span class="ot">' + p.codes.map(function (c) { return '<span class="chip">' + c + "</span>"; }).join("") + "</span><b>" + esc(p.name) + "</b><p>" + esc(p.desc) + "</p>" +
+      '<span class="pkg-list">' + p.codes.map(function (c) { return "<span>" + c + " · " + esc((WP.codes[c] || {}).title || "") + "</span>"; }).join("") + "</span></span></button>";
+  }
+  function applyPackage(stepId, k) {
+    var st = STEPS.filter(function (s) { return s.id === stepId; })[0], pk = stepPackages(st, curStyle()), p = pk[k]; if (!p) return;
+    var on = pkgOn(p, st), mine = stepPicked(st);
+    picked = picked.filter(function (c) { return mine.indexOf(c) < 0; });
+    if (!on) p.codes.forEach(function (c) { if (picked.indexOf(c) < 0) picked.push(c); });
+    picked.sort(codeSort); store.set("picked", picked); renderTray(); syncPicks();
+  }
   function stepNotes(st) {
     var out = "", cand = st.row ? stepCandidates(st).concat(stepMore(st)) : [];
     activeConflicts().forEach(function (k) {
@@ -378,7 +399,8 @@
   }
   function viewWizard(stepId) {
     var i = Math.max(0, STEPS.map(function (s) { return s.id; }).indexOf(stepId || "stil")), st = STEPS[i], style = curStyle();
-    if (seen.indexOf(st.id) < 0) { seen.push(st.id); store.set("seen", seen); }
+    var firstVisit = seen.indexOf(st.id) < 0;
+    if (firstVisit) { seen.push(st.id); store.set("seen", seen); }
     var pct = Math.round(i / (STEPS.length - 1) * 100), body = "";
     var kicker = '<p class="wiz-kicker">Schritt ' + (i + 1) + " von " + STEPS.length + "</p>";
     if (st.id === "stil") {
@@ -399,14 +421,28 @@
         '<div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap"><a class="btn tertiary" href="#/entscheidungshilfe/stil">Von vorn durchgehen</a><button class="btn ghost" type="button" data-clear>' + ic("x") + "Auswahl leeren</button></div>";
     } else {
       var rec = style ? st.row.codes[style] : [], cand = stepCandidates(st), rest = cand.filter(function (c) { return rec.indexOf(c) < 0; }).concat(stepMore(st));
+      var pk = stepPackages(st, style), pre = "";
+      if (firstVisit && style && !stepPicked(st).length) {
+        var only = pk.length === 1 ? pk[0].codes : !pk.length && rec.length === 1 ? rec : null;
+        if (only) { only.forEach(function (c) { if (picked.indexOf(c) < 0) picked.push(c); }); picked.sort(codeSort); store.set("picked", picked); renderTray(); pre = only.join(" · "); }
+      }
+      var styleName = esc((D.styles.filter(function (x) { return x.id === style; })[0] || {}).name);
       body = kicker + '<h1>' + esc(st.title) + "</h1>" +
-        '<p class="lead">' + (style ? "Empfohlen für " + style + " " + esc((D.styles.filter(function (x) { return x.id === style; })[0] || {}).name) + ". " : "Noch keine Stilrichtung gewählt – alle Vorschläge werden gezeigt. ") + "Eine oder mehrere Varianten antippen; mit „Weiter“ geht es zum nächsten Bereich. Nichts passend? Einfach weiter.</p>" +
+        '<p class="lead">' + (pk.length ? "Für " + style + " " + styleName + " gibt es " + (pk.length === 3 ? "drei" : pk.length) + " bewährte Lösungen. Eine wählen – sie enthält alle nötigen Bausteine für Desktop und Handy." :
+          (style ? "Empfohlen für " + style + " " + styleName + ". " : "Noch keine Stilrichtung gewählt – alle Vorschläge werden gezeigt. ") + "Eine oder mehrere Varianten antippen; mit „Weiter“ geht es zum nächsten Bereich. Nichts passend? Einfach weiter.") + "</p>" +
+        (pre ? '<div class="wiz-note good">' + ic("check") + "<span><b>Vorausgewählt: " + pre + "</b> – für " + style + " ist das die einzige sinnvolle Lösung. Du kannst trotzdem abweichen.</span></div>" : "") +
         '<div id="wizNotes">' + stepNotes(st) + "</div>" +
-        (style && !rec.length ? '<div class="wiz-note info">' + ic("info") + "<span>Für " + style + " sieht die Entscheidungshilfe hier nichts vor (" + stripTags(st.row[style]) + "). Überspringen oder unten trotzdem etwas wählen.</span></div>" : "") +
-        (rec.length ? '<div class="opts">' + rec.map(function (c) { return optCard(c, true); }).join("") + "</div>" : "") +
+        (style && !rec.length && !pk.length ? '<div class="wiz-note info">' + ic("info") + "<span>Für " + style + " sieht die Entscheidungshilfe hier nichts vor (" + stripTags(st.row[style]) + "). Überspringen oder unten trotzdem etwas wählen.</span></div>" : "") +
+        (pk.length ? '<div class="opts pkgs">' + pk.map(function (p, k) { return pkgCard(p, k); }).join("") + "</div>" :
+          rec.length ? '<div class="opts">' + rec.map(function (c) { return optCard(c, true); }).join("") + "</div>" : "") +
         (st.id === "button-stile" && ROUND && style ? '<div class="wiz-note info" style="margin-top:16px">' + ic("info") + "<span><b>Rundung für " + style + ":</b> " + stripTags(ROUND[style]) + " – für alle Buttons und Felder gleich.</span></div>" : "") +
-        (rest.length ? (rec.length ? '<details class="wiz-more"' + (rest.some(function (c) { return picked.indexOf(c) >= 0; }) ? " open" : "") + "><summary>Weitere Varianten (" + rest.length + ")</summary>" : "") +
-          '<div class="opts">' + rest.map(function (c) { return optCard(c, !style && cand.indexOf(c) >= 0 && false); }).join("") + "</div>" + (rec.length ? "</details>" : "") : "");
+        (function () {
+          var more = pk.length ? cand.concat(stepMore(st)) : rest;
+          if (!more.length) return "";
+          var open = !rec.length && !pk.length;
+          return (open ? "" : '<details class="wiz-more"' + (!pk.length && rest.some(function (c) { return picked.indexOf(c) >= 0; }) ? " open" : "") + "><summary>" + (pk.length ? "Einzelne Bausteine selbst zusammenstellen (" : "Weitere Varianten (") + more.length + ")</summary>") +
+            '<div class="opts">' + more.map(function (c) { return optCard(c, false); }).join("") + "</div>" + (open ? "" : "</details>");
+        })();
     }
     return '<div class="view"><div class="wiz">' + wizSteps(st.id) + '<article class="wiz-main"><div class="wiz-progress" aria-hidden="true"><span style="width:' + pct + '%"></span></div>' + body + wizNav(i) + "</article></div></div>";
   }
@@ -826,6 +862,7 @@
       if ((b = t.closest("#menuBtn"))) return openDrawer();
       if ((b = t.closest("#searchBtn"))) return openPalette();
       if ((b = t.closest("[data-close]"))) { closeDrawer(); closePalette(); return; }
+      if ((b = t.closest("[data-pkg]"))) return applyPackage(b.dataset.step, +b.dataset.pkg);
       if ((b = t.closest("[data-pick]"))) return togglePick(b.dataset.pick);
       if ((b = t.closest("[data-unpick]"))) return togglePick(b.dataset.unpick);
       if ((b = t.closest("[data-clear]"))) { picked = []; store.set("picked", picked); renderTray(); syncPicks(); return; }

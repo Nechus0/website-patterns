@@ -7,6 +7,8 @@ Seitenaufbau: der Fußbereich am Ende jeder Seite.
 | **FT-1** | Minimal / Utility | Copyright, Impressum, Datenschutz, Barrierefreiheit, Kontakt in einer Zeile. |
 | **FT-2** | Mehrspaltig mit Gruppen | Adresse/Kontakt plus 2–4 Linkgruppen mit Überschriften, darunter eine Pflichtzeile. |
 | **FT-3** | Mit Abschluss-Aktion | Newsletter oder Kontakt-Aufforderung vor den Links. |
+| **FT-4** | Kontakt & Öffnungszeiten | Adresse, Telefon, Öffnungszeiten und Anfahrt als eigener Block vor der Pflichtzeile. |
+| **FT-5** | Marken-Footer (dunkel) | Große Abschlusszeile mit Claim auf dunkler Fläche, Links und Social Media darunter. |
 
 ---
 
@@ -22,6 +24,8 @@ Der Fußbereich am Ende jeder Seite – vom schlichten Pflicht-Footer bis zum me
 - **FT-1**: Landingpages, Apps, kleine Websites.
 - **FT-2**: Websites mit vielen Seiten und langen Seiten – Nielsen Norman Group empfiehlt umfangreiche Footer gerade dann, wenn die Hauptnavigation am Seitenende nicht mehr sichtbar ist.
 - **FT-3**: wenn es eine klare nächste Handlung gibt (abonnieren, Mitglied werden, Termin).
+- **FT-4**: wenn Menschen vorbeikommen oder anrufen – Öffnungszeiten immer aktuell halten.
+- **FT-5**: Kampagnen und Produkte – eine klare letzte Aktion, Kontrast auf dunkler Fläche prüfen.
 
 ### Do
 - Impressum und Datenschutz in jedem Footer (in Deutschland rechtlich erforderlich – im Einzelfall prüfen).

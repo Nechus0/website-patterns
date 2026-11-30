@@ -2,19 +2,23 @@
 
 Die Kopfzeile einer Website: Logo, Hauptnavigation und höchstens eine hervorgehobene Aktion.
 
-**Code:** `HD` · Varianten HD-1 bis HD-4
+**Code:** `HD` · Varianten HD-1 bis HD-6
 
 ## Varianten
 - **HD-1 · Logo links, Navigation rechts, ein Call-to-Action** – der verlässliche Standard.
 - **HD-2 · Logo links, Navigation mittig, Aktionen rechts** – wenn Suche und Anmelden dazukommen.
 - **HD-3 · Zweizeilig mit Utility-Leiste** – oben kleine Links (Presse, Sprache, Leichte Sprache), darunter Logo + Suche, dann Hauptnavigation.
 - **HD-4 · Zentriertes Logo** – markenbetont, Navigation links und rechts verteilt.
+- **HD-5 · Mit Suchfeld in der Kopfzeile** – Suche sichtbar zwischen Logo und Navigation – wenn viele Inhalte gesucht werden.
+- **HD-6 · Transparent über dem Hero** – Header liegt durchsichtig auf einem Bild; beim Scrollen wird er flächig.
 
 ## Wann einsetzen
 - **HD-1**: kleine bis mittlere Websites (Praxis, Verein, Portfolio, Projekt).
 - **HD-2**: Produkte und Dienste mit Konto.
 - **HD-3**: Organisationen mit vielen Bereichen und Zielgruppen (Verband, Partei, Behörde, Uni).
 - **HD-4**: Magazine, Marken, Gastronomie – wenn Wiedererkennung wichtiger ist als Effizienz.
+- **HD-5**: Wissensseiten, Verzeichnisse, Verwaltungen – wenn die Suche der häufigste Einstieg ist.
+- **HD-6**: Kampagnen und Veranstaltungen mit starkem Bild – nur mit HR-3; Text auf dem Bild braucht Abdunkelung.
 
 ## Do
 - Logo verlinkt immer zur Startseite.
