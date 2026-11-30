@@ -17,7 +17,7 @@ iframe{flex:1;border:0;width:100%}
 <main><header><h2 id="t"></h2><a id="doc" target="_blank" rel="noopener">Richtlinien (README)</a><button id="th">Dunkel</button></header><iframe id="f" title="Vorschau"></iframe></main>
 <script>
 var cur=null,theme="light";
-function show(c){cur=c;document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.dataset.c===c)});document.getElementById("t").textContent=c.replace("_"," · ");document.getElementById("f").src="components/"+c+"/index.html?theme="+theme;document.getElementById("doc").href="https://github.com/__REPO__/blob/main/design-system/components/"+c+"/README.md";}
+function show(c){cur=c;document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.dataset.c===c)});document.getElementById("t").textContent=c.replace("_"," · ");document.getElementById("f").src="components/"+c+"/index.html?theme="+theme;document.getElementById("doc").href="https://github.com/Nechus0/website-patterns/blob/main/design-system/components/"+c+"/README.md";}
 window.addEventListener("hashchange",function(){show(location.hash.slice(1))});
 document.getElementById("th").onclick=function(){theme=theme==="light"?"dark":"light";document.documentElement.dataset.theme=theme;this.textContent=theme==="light"?"Dunkel":"Hell";show(cur)};
 show(location.hash.slice(1)||"A1_Spalten");
