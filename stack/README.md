@@ -6,18 +6,22 @@ Wie eine Web-App mit vier Diensten gebaut, veröffentlicht und betrieben wird �
 
 ## Kurz gesagt
 
-Eine Web-App besteht aus **Code**, einer **Auslieferung** und **Daten**. Jeder der vier Dienste hat genau eine Aufgabe:
+> **Einfach gesagt:** Eine Web-App ist wie ein Laden. Es braucht einen Ort, an dem der Bauplan liegt, ein Schaufenster, durch das die Kundschaft hereinkommt, ein sicheres Lager für die Ware – und jemanden, der umbaut, wenn sich etwas ändern soll. Für jede dieser Aufgaben gibt es hier genau einen Dienst.
 
-| Dienst | Rolle in einem Satz | Was dort liegt |
-|---|---|---|
-| **GitHub** | Das Gedächtnis: jede Änderung am Code, nachvollziehbar und umkehrbar. | Quellcode, Migrationen, Doku, Verlauf (Commits, Branches, Pull Requests) |
-| **Cloudflare** | Das Schaufenster: liefert die fertige App weltweit schnell an den Browser aus. | Die gebaute App (HTML, JS, CSS) als statische Dateien, Sicherheits-Kopfzeilen |
-| **Supabase** | Der Tresor: Anmeldung und Daten, mit Zugriffsregeln direkt in der Datenbank. | Postgres-Datenbank, Konten, Zugriffsregeln (RLS), Server-Funktionen, Dateien |
-| **Claude Code** | Die Werkstatt: setzt Aufträge im Repository um und bedient die anderen drei per Kommandozeile. | nichts Dauerhaftes – arbeitet im Repository und hält sich an dessen `CLAUDE.md` |
+Eine Web-App besteht aus drei Teilen: dem **Code** (der Bauplan), der **Auslieferung** (wie die App zu den Besuchern kommt) und den **Daten** (was die Nutzer eintragen und abrufen). Jeder der vier Dienste hat genau eine Aufgabe:
 
-Merksatz: **Code lebt in GitHub, die App wohnt bei Cloudflare, die Daten bei Supabase – und Claude Code verbindet alles, aber besitzt nichts.**
+| Dienst | Rolle | Vergleich aus dem Alltag | Was dort liegt |
+|---|---|---|---|
+| **GitHub** | Das Gedächtnis | ein Ordner, der jede frühere Fassung aufhebt – man kann jederzeit zurückblättern | der Code und sein vollständiger Änderungsverlauf |
+| **Cloudflare** | Das Schaufenster | die Ladentheke: gibt die fertige App schnell an jeden Besucher aus, weltweit | die fertig gebaute App (HTML, CSS, JavaScript) |
+| **Supabase** | Der Tresor | eine Schließfachanlage mit Pförtner: lagert die Daten und prüft bei jedem Zugriff den Ausweis | Datenbank, Benutzerkonten, Zugriffsregeln, Dateien |
+| **Claude Code** | Die Werkstatt | ein Handwerker, der deine Aufträge umsetzt und sich an die Hausordnung hält | nichts Dauerhaftes – er arbeitet im Code und hält sich an dessen `CLAUDE.md` |
+
+Merksatz: **Code lebt in GitHub, die App wohnt bei Cloudflare, die Daten bei Supabase – und Claude Code verbindet alles, besitzt aber nichts.**
 
 ## Überblick
+
+> **Einfach gesagt:** Links wird gebaut, rechts wird benutzt. Du sagst Claude Code, was sich ändern soll. Claude Code speichert die Änderung in GitHub. Von dort holt sich Cloudflare die neue Fassung und zeigt sie den Besuchern. Wer die App benutzt, holt seine Daten direkt bei Supabase ab.
 
 <!-- diagram: overview -->
 ```text
@@ -37,44 +41,50 @@ Merksatz: **Code lebt in GitHub, die App wohnt bei Cloudflare, die Daten bei Sup
           └──── Migrationen (SQL) ─────▶ Supabase (Datenbank, Auth, Funktionen)
 ```
 
-- Der Browser spricht **direkt** mit Supabase. Cloudflare liefert nur die Dateien aus – es gibt keinen eigenen Server dazwischen.
-- Deshalb müssen **alle Rechte in der Datenbank** geprüft werden (Row Level Security). Was im Browser steht, kann jeder sehen und verändern.
-- Claude Code hat **keinen Zugang zum laufenden Betrieb** außer über die Werkzeuge, die du ihm erlaubst (git, `gh`, `wrangler`, Supabase-CLI oder -Connector).
+- Der Browser spricht **direkt** mit Supabase. Cloudflare liefert nur die Dateien der App aus – es gibt keinen eigenen Server dazwischen, der aufpasst.
+- Deshalb müssen **alle Rechte in der Datenbank** geprüft werden (mit „Row Level Security“, kurz RLS – mehr dazu unter „Datenbank“). Alles, was im Browser passiert, kann ein Besucher sehen und verändern.
+- Claude Code kommt an die laufende App nur über die Werkzeuge heran, die du ihm erlaubst (z. B. `git`, `gh`, `wrangler` oder die Supabase-Kommandozeile).
 
 ## Die vier Bausteine
 
+> **Einfach gesagt:** Hier steht für jeden Dienst, was er genau tut und mit welchem Werkzeug man ihn bedient. Für den ersten Überblick reicht jeweils der erste Punkt.
+
 ### GitHub
-- **Repository** pro Projekt, in der Regel **privat**. Ein Branch `main` ist der veröffentlichte Stand.
-- Neue Arbeit entsteht auf einem **eigenen Branch** (z. B. `pages-redesign`) und kommt per Merge oder Pull Request nach `main`.
-- **GitHub Pages** kann einen Ordner (z. B. `/docs`) als Website veröffentlichen – im kostenlosen Plan nur für **öffentliche** Repositories. Für private Apps ist Cloudflare die bessere Wahl.
-- Werkzeug: `gh` (GitHub-CLI) – Repository anlegen, Pull Requests, Einstellungen per `gh api`.
+- **Was es ist:** ein Online-Speicher für Code, der jede Änderung mit Datum und Beschreibung aufhebt. Ein Projekt heißt dort **Repository** („Repo“) und ist in der Regel **privat**.
+- **Branches** sind parallele Arbeitsstände. `main` ist der offizielle, veröffentlichte Stand. Neue Arbeit entsteht auf einem eigenen Branch (z. B. `neues-menue`) und wird erst nach Prüfung in `main` übernommen („Merge“, oft über einen „Pull Request“).
+- **GitHub Pages** kann einen Ordner (z. B. `/docs`) direkt als Website veröffentlichen – im kostenlosen Plan aber nur bei **öffentlichen** Repositories. Für private Apps ist Cloudflare die bessere Wahl.
+- Werkzeug: `gh` (die GitHub-Kommandozeile) – Repository anlegen, Pull Requests, Einstellungen.
 
 ### Cloudflare
-- **Workers mit statischen Assets**: Die gebaute App liegt als Dateien bei Cloudflare, ein Worker liefert sie aus. Konfiguration in `wrangler.jsonc` (oder `wrangler.toml`):
-  - `assets.directory` – Ordner mit der gebauten App (z. B. `./web/dist` oder `./public`)
-  - `not_found_handling: "single-page-application"` – unbekannte Pfade liefern `index.html` (für Apps mit eigenem Router)
-- **Veröffentlichen**, zwei Wege:
-  1. **Git-Anbindung** (empfohlen): Cloudflare beobachtet das Repository; jeder Push auf `main` baut und veröffentlicht automatisch. Andere Branches können eine Vorschau-Adresse bekommen.
-  2. **Von Hand**: `npx wrangler deploy` im Projektordner.
-- **`_headers`-Datei**: Caching (`index.html` nie cachen, `/assets/*` dauerhaft) und Sicherheits-Kopfzeilen (CSP, HSTS, X-Frame-Options …).
-- Optional **Cloudflare Access**: Seite zusätzlich nur für bestimmte Personen oder Netze freigeben.
+- **Was es ist:** ein weltweites Netz von Servern, das die fertige App in der Nähe jedes Besuchers bereithält – dadurch lädt sie schnell.
+- Technisch: **Workers mit statischen Assets**. Die gebaute App liegt als Dateien bei Cloudflare, ein kleiner „Worker“ liefert sie aus. Eingestellt wird das in der Datei `wrangler.jsonc` (oder `wrangler.toml`):
+  - `assets.directory` – der Ordner mit der gebauten App (z. B. `./web/dist` oder `./public`)
+  - `not_found_handling: "single-page-application"` – unbekannte Adressen liefern trotzdem `index.html`, damit die App selbst entscheidet, welche Seite sie zeigt
+- **Veröffentlichen** geht auf zwei Wegen:
+  1. **Git-Anbindung** (empfohlen): Cloudflare beobachtet das Repository. Jede Änderung auf `main` wird automatisch gebaut und veröffentlicht. Andere Branches können eine eigene Vorschau-Adresse bekommen.
+  2. **Von Hand:** `npx wrangler deploy` im Projektordner.
+- **`_headers`-Datei:** legt fest, was der Browser zwischenspeichern darf (`index.html` nie, `/assets/*` dauerhaft), und setzt Sicherheitsregeln (CSP, HSTS, X-Frame-Options …).
+- Optional **Cloudflare Access:** die Seite nur für bestimmte Personen freigeben – wie ein Türschloss vor der ganzen App.
 
 ### Supabase
-- **Postgres-Datenbank** mit automatisch erzeugter API: Der Browser fragt Tabellen und Funktionen direkt ab.
-- **Auth**: Anmeldung (E-Mail + Passwort, Einmalcode …). Nach dem Login hat der Browser eine **Sitzung (JWT)**, die bei jeder Abfrage mitgeht.
-- **Row Level Security (RLS)**: Regeln pro Tabelle, die mit der Sitzung entscheiden, welche Zeilen jemand sehen oder ändern darf. **Ohne RLS ist jede Tabelle offen.**
-- **RPC-Funktionen** (`create function …`): Geschäftslogik, die in der Datenbank läuft (z. B. „Buchung speichern und Summe berechnen“). Der Client schickt nur Absichten, die Datenbank rechnet.
-- **Edge Functions** (Deno/TypeScript): kleine Server-Funktionen für alles, was ein Geheimnis braucht (Konten anlegen, Mails senden, fremde APIs).
-- **Storage**: Dateien in Buckets, privat mit zeitlich begrenzten Links.
-- **Migrationen**: Jede Schemaänderung ist eine nummerierte SQL-Datei im Repository (`supabase/migrations/…`). Sie werden nur **angehängt**, nie nachträglich geändert.
+- **Was es ist:** eine fertige Datenbank mit Benutzerkonten und Zugriffsregeln. Man muss keinen eigenen Server betreiben.
+- **Postgres-Datenbank** mit automatisch erzeugter Schnittstelle: Der Browser kann Tabellen und Funktionen direkt abfragen.
+- **Auth (Anmeldung):** E-Mail + Passwort, Einmalcode usw. Nach dem Login bekommt der Browser eine **Sitzung** – einen digitalen Ausweis (technisch ein „JWT“), der bei jeder Abfrage mitgeschickt wird.
+- **Row Level Security (RLS):** Regeln pro Tabelle, die anhand dieses Ausweises entscheiden, welche Zeilen jemand sehen oder ändern darf. **Ohne RLS ist eine Tabelle für jeden offen.**
+- **RPC-Funktionen:** kleine Programme, die direkt in der Datenbank laufen (z. B. „Buchung speichern und Summe berechnen“). Der Browser sagt nur, *was* er möchte – rechnen tut die Datenbank.
+- **Edge Functions:** kleine Server-Programme für alles, was ein Geheimnis braucht (Konten anlegen, Mails senden, andere Dienste ansprechen).
+- **Storage:** Ablage für Dateien (Bilder, PDFs), auf Wunsch privat mit zeitlich begrenzten Links.
+- **Migrationen:** Jede Änderung am Aufbau der Datenbank ist eine nummerierte SQL-Datei im Repository (`supabase/migrations/…`). Neue Dateien werden nur **angehängt**, alte nie nachträglich geändert.
 
 ### Claude Code
-- Arbeitet **im Repository** auf deinem Rechner (oder in der Cloud) und liest zuerst die **`CLAUDE.md`** des Projekts – dort stehen Regeln, Befehle und Begriffe.
-- Bedient die anderen Dienste über ihre Kommandozeilen: `git`, `gh`, `npx wrangler`, `supabase` (oder einen Supabase-Connector).
-- Fragt vor allem, was schwer umkehrbar ist (Push, Veröffentlichung, Löschen, Sichtbarkeit ändern) – und arbeitet auf **eigenen Branches**, damit `main` sauber bleibt.
-- Sieht **keine Geheimnisse**, solange sie nicht im Repository liegen. Genau so soll es sein.
+- **Was es ist:** ein KI-Assistent, der direkt im Projekt arbeitet – auf deinem Rechner oder in der Cloud. Als Erstes liest er die Datei **`CLAUDE.md`** des Projekts: Dort stehen Regeln, Befehle und Begriffe.
+- Er bedient die anderen Dienste über deren Kommandozeilen: `git`, `gh`, `npx wrangler`, `supabase` (oder einen Supabase-Connector).
+- Er fragt vor allem bei Schritten nach, die sich schwer rückgängig machen lassen (veröffentlichen, löschen, Sichtbarkeit ändern), und arbeitet auf **eigenen Branches**, damit `main` sauber bleibt.
+- Er sieht **keine Geheimnisse** (Passwörter, geheime Schlüssel), solange sie nicht im Repository liegen. Genau so soll es sein.
 
 ## Weg einer Anfrage
+
+> **Einfach gesagt:** Erst holt sich der Browser die App (wie ein Formular am Empfang). Dann meldet man sich an und bekommt einen Ausweis. Mit diesem Ausweis fragt die App die Daten ab – und die Datenbank gibt nur heraus, was zu diesem Ausweis gehört.
 
 Was passiert, wenn jemand die App öffnet und Daten lädt:
 
@@ -91,10 +101,17 @@ Browser                 Cloudflare            Supabase Auth           Supabase D
    │ ◀──────────────────────────────────────── 7. nur erlaubte Zeilen ───── │
 ```
 
-- Schritt 5 nutzt den **öffentlichen** Schlüssel (publishable/anon key). Er darf im Browser stehen, weil er allein nichts erlaubt – erst RLS mit der Sitzung entscheidet.
-- Schritt 6 ist der eigentliche Schutz. Darum werden RLS-Regeln **getestet**, nicht nur geschrieben.
+1. **Seite öffnen:** Der Browser ruft die Adresse auf.
+2. **App laden:** Cloudflare schickt die Dateien der App. Ab jetzt läuft die App im Browser.
+3. **Anmelden:** Die App schickt E-Mail und Passwort an Supabase.
+4. **Ausweis erhalten:** Supabase prüft die Angaben und gibt eine Sitzung (JWT) zurück.
+5. **Daten abfragen:** Die App fragt die Datenbank – mit Ausweis und dem **öffentlichen** Schlüssel des Projekts. Dieser Schlüssel darf im Browser stehen, weil er allein nichts erlaubt; er sagt nur, *welches* Projekt gemeint ist.
+6. **Prüfen:** Die Datenbank schaut per RLS nach, wer fragt und welche Rolle diese Person hat. **Das ist der eigentliche Schutz** – darum werden RLS-Regeln getestet, nicht nur geschrieben.
+7. **Antwort:** Zurück kommen nur die Zeilen, die diese Person sehen darf.
 
 ## Von der Idee bis live
+
+> **Einfach gesagt:** Eine Änderung wird erst auf einem Nebengleis gebaut und geprüft. Erst wenn du zustimmst, wird sie in den offiziellen Stand übernommen – und dann automatisch veröffentlicht.
 
 <!-- diagram: workflow -->
 ```text
@@ -105,15 +122,17 @@ Browser                 Cloudflare            Supabase Auth           Supabase D
 ```
 
 1. **Auftrag** in normalen Worten: was soll anders sein, für wen, warum.
-2. **Branch** anlegen – nie direkt auf `main` arbeiten.
-3. **Ändern** – Code, Doku und ggf. Migration im selben Schritt.
-4. **Prüfen** – Typprüfung, Tests und Build müssen grün sein, sonst kein Push.
-5. **Commit** mit einer Nachricht aus Nutzersicht (deutsch, kurz, was sich ändert).
-6. **Push** zu GitHub; optional Vorschau-Adresse von Cloudflare ansehen.
-7. **Merge in `main`** – das ist die bewusste Freigabe.
-8. **Live** – Cloudflare baut und veröffentlicht automatisch (oder `npx wrangler deploy`).
+2. **Branch** anlegen – ein eigener Arbeitsstand, nie direkt auf `main` arbeiten.
+3. **Ändern** – Code, Doku und ggf. Datenbank im selben Schritt.
+4. **Prüfen** – automatische Prüfungen (Typprüfung, Tests, Build) müssen fehlerfrei durchlaufen, sonst geht es nicht weiter.
+5. **Commit** – die Änderung wird mit einer kurzen Beschreibung festgehalten (deutsch, aus Sicht der Nutzer).
+6. **Push** – die Änderung wird zu GitHub hochgeladen. Optional gibt es dafür eine Vorschau-Adresse bei Cloudflare.
+7. **Merge in `main`** – die Änderung wird in den offiziellen Stand übernommen. Das ist **deine bewusste Freigabe**.
+8. **Live** – Cloudflare baut und veröffentlicht automatisch (oder von Hand mit `npx wrangler deploy`).
 
 ## Datenbank ändern
+
+> **Einfach gesagt:** Soll die Datenbank z. B. eine neue Spalte bekommen, schreibt man das als kleine Bauanleitung in eine neue Datei (eine „Migration“). Die wird erst an einer Test-Datenbank ausprobiert und erst danach – mit deinem OK – an der echten Datenbank ausgeführt.
 
 <!-- diagram: migration -->
 ```text
@@ -122,11 +141,13 @@ Browser                 Cloudflare            Supabase Auth           Supabase D
   0007_preise_mit_datum.sql                                                                    oder Connector
 ```
 
-- **Eine Änderung = eine neue Datei.** Alte Migrationen bleiben unverändert, damit jede Datenbank (Test, Produktion, neues Konto) daraus identisch entsteht.
-- **Erst Test, dann Produktion.** Schritt 5 ist schwer umkehrbar – nur nach ausdrücklichem OK.
-- Die App muss mit dem **alten und neuen** Schema kurz zusammen funktionieren, wenn Datenbank und App nicht gleichzeitig umgestellt werden.
+- **Eine Änderung = eine neue Datei.** Alte Migrationen bleiben unverändert. So entsteht jede Datenbank (Test, echter Betrieb, neues Konto) aus denselben Dateien immer gleich.
+- **Erst Test, dann echter Betrieb.** Schritt 5 lässt sich schwer rückgängig machen – nur nach ausdrücklichem OK.
+- Werden Datenbank und App nicht im selben Moment umgestellt, muss die App kurz mit dem **alten und dem neuen** Aufbau funktionieren.
 
 ## Schlüssel und Geheimnisse
+
+> **Einfach gesagt:** Es gibt Schlüssel, die jeder sehen darf (wie eine Hausnummer), und Schlüssel, die niemand sehen darf (wie der Generalschlüssel). Öffentliche Schlüssel dürfen in den Code. Geheime gehören nur in die geschützten Einstellungen beim Dienst selbst – nie in den Code, nie in einen Chat.
 
 <!-- diagram: secrets -->
 ```text
@@ -139,12 +160,14 @@ Browser                 Cloudflare            Supabase Auth           Supabase D
 
 | Schlüssel | Wo er hingehört | Warum |
 |---|---|---|
-| Supabase-URL, publishable/anon key | `config.js` oder `.env.production` – darf ins Repository | steht ohnehin im Browser; schützt nichts, RLS schützt |
-| Supabase **secret / service_role** key | nur als Secret der Edge Function | umgeht RLS vollständig – wer ihn hat, darf alles |
-| Fremde API-Schlüssel (DeepL, Mail …) | Secret in Supabase oder Cloudflare | sonst kann jeder sie auslesen und auf deine Kosten nutzen |
-| GitHub-, Cloudflare-, Supabase-Anmeldung | in den jeweiligen CLIs (`gh auth login`, `wrangler login`, `supabase login`) | nie in Dateien oder Commits |
+| Supabase-URL, publishable/anon key | `config.js` oder `.env.production` – darf ins Repository | steht ohnehin im Browser; er schützt nichts, RLS schützt |
+| Supabase **secret / service_role** key | nur als Secret der Edge Function | umgeht alle Zugriffsregeln – wer ihn hat, darf alles |
+| Schlüssel fremder Dienste (DeepL, Mail …) | als Secret in Supabase oder Cloudflare | sonst kann jeder sie auslesen und auf deine Kosten nutzen |
+| Anmeldung bei GitHub, Cloudflare, Supabase | in den jeweiligen Kommandozeilen (`gh auth login`, `wrangler login`, `supabase login`) | nie in Dateien oder Commits |
 
 ## Rechte in der Datenbank (RLS)
+
+> **Einfach gesagt:** Jede Tabelle hat einen Pförtner. Bei jeder Abfrage schaut er auf den Ausweis und gibt nur die Zeilen heraus, die dieser Person gehören. Eine Verwalterin (Admin) darf mehr sehen. Ohne Pförtner steht die Tür für alle offen.
 
 <!-- diagram: rls -->
 ```text
@@ -153,12 +176,14 @@ Abfrage mit Sitzung ─▶ Regel der Tabelle ───────────�
                                     or ist_admin() )                         (Admin: alle)
 ```
 
-- Für **jede** Tabelle RLS einschalten (`alter table … enable row level security`) und Regeln für `select`, `insert`, `update`, `delete` festlegen.
-- Rollen als Funktion (`ist_admin()`, `current_role_is(…)`) mit `security definer` und festem `search_path`.
-- Wichtige Abläufe nur über **RPC-Funktionen** erlauben; direkte `update`/`delete`-Rechte sparsam vergeben.
-- Für jede Rolle einen **Test**: „darf lesen“, „darf nicht fremde ändern“, „darf keine Preise manipulieren“.
+- Für **jede** Tabelle RLS einschalten (`alter table … enable row level security`) und Regeln für Lesen, Anlegen, Ändern und Löschen festlegen (`select`, `insert`, `update`, `delete`).
+- Rollen als Funktion prüfen (`ist_admin()`, `current_role_is(…)`) – technisch mit `security definer` und festem `search_path`.
+- Wichtige Abläufe nur über **RPC-Funktionen** erlauben; direktes Ändern oder Löschen sparsam freigeben.
+- Für jede Rolle einen **Test**: „darf lesen“, „darf nicht fremde Einträge ändern“, „darf keine Preise manipulieren“.
 
 ## Repository-Vorlage
+
+> **Einfach gesagt:** So sind die Ordner in einem neuen Projekt aufgeteilt. Jeder Ordner hat eine klare Aufgabe – dann findet sich jeder (Mensch wie KI) sofort zurecht.
 
 ```text
 projekt/
@@ -167,27 +192,31 @@ projekt/
   docs/                   oberflaeche.md · architektur.md · sicherheit-und-betrieb.md
   src/                    Kernlogik ohne Oberfläche und ohne Supabase (gut testbar)
   web/                    Oberfläche (z. B. Vite + TypeScript), public/_headers
-    src/data/             EINZIGER Ort, der mit Supabase spricht (Schnittstelle + Demo-Daten)
+    src/data/             EINZIGER Ort, der mit Supabase spricht
   supabase/
     migrations/           nummerierte SQL-Dateien, nur anhängen
     functions/            Edge Functions (Geheimnisse nur hier)
   tests/                  Unit-Tests + Datenbank-/RLS-Tests
-  wrangler.jsonc          Cloudflare: assets.directory, SPA-Fallback
-  .github/workflows/      optional: Prüfungen bei jedem Push
+  wrangler.jsonc          Cloudflare: Ordner der App, Fallback auf index.html
+  .github/workflows/      optional: automatische Prüfungen bei jedem Push
 ```
 
 ## Checkliste: neues Projekt
 
+> **Einfach gesagt:** Die Reihenfolge, in der ein neues Projekt eingerichtet wird. Jeder Schritt baut auf dem vorigen auf.
+
 1. **GitHub:** privates Repository anlegen (`gh repo create <name> --private`), Branch `main`.
 2. **`CLAUDE.md`** und `README.md` schreiben – Zweck, Regeln, Befehle, Begriffe.
-3. **Supabase:** Projekt anlegen (Region Frankfurt), erste Migration mit Tabellen **und** RLS, Auth-Einstellungen festlegen.
+3. **Supabase:** Projekt anlegen (Region Frankfurt), erste Migration mit Tabellen **und** RLS, Anmelde-Einstellungen festlegen.
 4. **Schlüssel:** URL + publishable key in die App-Konfiguration; geheime Schlüssel nur als Secrets.
 5. **Cloudflare:** `wrangler.jsonc` mit `assets.directory`, Repository verbinden (Git-Anbindung) oder `npx wrangler deploy`.
-6. **`_headers`:** Caching und Sicherheits-Kopfzeilen.
+6. **`_headers`:** Zwischenspeichern und Sicherheitsregeln festlegen.
 7. **Tests:** mindestens Kernlogik und RLS je Rolle.
 8. **Gestaltung:** Stilrichtung und Codes aus Website-Patterns wählen und als Code-Zeile in `docs/oberflaeche.md` festhalten.
 
 ## Regeln für Claude Code
+
+> **Einfach gesagt:** Die Hausordnung für Claude Code. Sie sorgt dafür, dass nichts ohne dein OK veröffentlicht oder gelöscht wird und keine Geheimnisse im Code landen.
 
 Diese Regeln gelten in jedem Projekt dieses Kontos, solange dessen `CLAUDE.md` nichts anderes sagt:
 
@@ -204,6 +233,8 @@ Diese Regeln gelten in jedem Projekt dieses Kontos, solange dessen `CLAUDE.md` n
 
 ## Häufige Fehler
 
+> **Einfach gesagt:** Die Fehler, die in solchen Projekten am häufigsten passieren – und was man stattdessen tut.
+
 | Fehler | Folge | Richtig |
 |---|---|---|
 | Tabelle ohne RLS | jeder mit dem öffentlichen Schlüssel liest alles | RLS einschalten, Regeln schreiben, testen |
@@ -216,9 +247,15 @@ Diese Regeln gelten in jedem Projekt dieses Kontos, solange dessen `CLAUDE.md` n
 
 ## Begriffe
 
+> **Einfach gesagt:** Die Fachwörter dieser Seite in einem Satz erklärt.
+
 | Begriff | Bedeutung |
 |---|---|
-| **Repository** | Projektordner mit vollständigem Änderungsverlauf (bei GitHub) |
+| **Repository (Repo)** | Projektordner mit vollständigem Änderungsverlauf (bei GitHub) |
+| **Kommandozeile (CLI)** | Programm, das man mit getippten Befehlen bedient statt mit der Maus (z. B. `gh`, `wrangler`, `supabase`) |
+| **Server** | Rechner im Internet, der Anfragen beantwortet; was dort läuft, sehen Besucher nicht |
+| **API / Schnittstelle** | Vereinbarte Art, wie Programme miteinander reden – z. B. der Browser mit der Datenbank |
+| **Build** | Der Schritt, der aus dem Quellcode die fertigen Dateien der App erzeugt |
 | **Branch** | Parallele Arbeitslinie; `main` ist der veröffentlichte Stand |
 | **Commit / Push** | Änderung festhalten / zu GitHub hochladen |
 | **Pull Request / Merge** | Änderung zur Übernahme vorschlagen / übernehmen |
@@ -230,4 +267,6 @@ Diese Regeln gelten in jedem Projekt dieses Kontos, solange dessen `CLAUDE.md` n
 | **Edge Function** | Kleine Server-Funktion bei Supabase, darf Geheimnisse nutzen |
 | **Migration** | Nummerierte SQL-Datei, die das Datenbankschema ändert |
 | **Secret** | Geheimer Wert, der nur auf dem Server gespeichert ist |
+| **Publishable / anon key** | Öffentlicher Schlüssel eines Supabase-Projekts; sagt nur, welches Projekt gemeint ist, erlaubt allein nichts |
+| **service_role / secret key** | Generalschlüssel für Supabase; umgeht alle Zugriffsregeln, gehört nie in den Browser |
 | **`CLAUDE.md`** | Arbeitsanweisung für Claude Code im Projekt |
