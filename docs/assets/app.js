@@ -557,7 +557,7 @@
       '<p class="lead">GitHub, Cloudflare, Supabase und Claude Code – wer was macht, wie eine Anfrage läuft und wie eine Änderung live geht.</p>' +
       '<div class="actions"><a class="btn sm tertiary" href="' + ghUrl("stack/README.md") + '" target="_blank" rel="noopener">' + ic("doc") + "Als Markdown (für KI)</a></div></header>" +
       tabsHtml(SGROUPS.map(function (x) { return ["#/zusammenspiel/" + x.id, x.title, x.id]; }), g.id) +
-      '<p class="stack-lead"><span class="part">Teil' + (i + 1) + " von " + SGROUPS.length + "</span>" + esc(g.lead || "") +
+      '<p class="stack-lead"><span class="part">Teil&nbsp;' + (i + 1) + "&nbsp;von&nbsp;" + SGROUPS.length + "</span>" + esc(g.lead || "") +
         (g.id !== "begriffe" ? ' <a href="#/zusammenspiel/begriffe">Fachwort unklar? Zu den Begriffen →</a>' : "") + "</p>" +
       '<div class="prose wide stack">' + secs.map(function (s) { return '<h2 id="' + s.id + '">' + esc(s.title) + "</h2>" + s.html; }).join("") + "</div>" +
       subpager(link(SGROUPS[i - 1]), link(SGROUPS[i + 1])) + "</article></div></div>";
